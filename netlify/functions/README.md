@@ -5,7 +5,9 @@
 `elevenlabs-call-alert.mjs` verifies the ElevenLabs HMAC signature (`ELEVENLABS_WEBHOOK_SECRET`) and forwards lead alerts with a Bearer header (`FRONTDESK_ALERT_WEBHOOK_AUTH`).
 Webhook URL: /.netlify/functions/elevenlabs-call-alert
 
-After a verified `post_call_transcription`, it also upserts a prospect in the internal pipeline (stage `new`, source `inbound call`) and dedupes by phone. A save failure is logged and does not change the alert response.
+After a verified `post_call_transcription`, it also upserts a prospect in the internal pipeline and dedupes by phone. A phone call is stage `new`, source `inbound call`. A website widget conversation is source `website chat` when `conversation_initiation_client_data.dynamic_variables.channel` is `web`, or the initiation source is `widget`, and the payload has no `metadata.phone_call`. Phone metadata wins, so a real call is never labeled as a chat. A save failure is logged and does not change the alert response.
+
+Calls whose caller id or collected callback is on the ignore list do not create or update a prospect. The alert is still forwarded. `+18163846282` is always ignored. Set `FRONTDESK_IGNORED_CALLERS` to a comma-separated list to ignore more numbers (for example `+19135550100,+18165550199`). The caller id is `metadata.phone_call.external_number`, or `system__caller_id` when that is missing.
 
 ## admin.mjs
 
@@ -47,3 +49,50 @@ curl -X POST https://frontdeskkc.com/.netlify/functions/admin-booking \
 ```
 
 Set `FRONTDESK_BOOKING_SYNC_TOKEN` in the Netlify UI. Do not commit it.
+
+## lead-ingest.mjs
+
+`POST https://frontdeskkc.com/.netlify/functions/lead-ingest` adds or updates a prospect from an email lead or an outreach reply. Other methods return 405.
+
+Auth is `Authorization: Bearer <token>`, compared in constant time with `FRONTDESK_LEAD_INGEST_TOKEN`. A wrong or missing token is 401. If that env var is unset, the function returns 503. Every response sends `Cache-Control: no-store` and `X-Robots-Tag: noindex, nofollow, noarchive`. The body must be JSON and at most 100,000 characters.
+
+```json
+{
+  "name": "Pat Example",
+  "business": "Summit Plumbing",
+  "email": "owner@summit.example",
+  "phone": "913-555-0101",
+  "trade": "Plumbing",
+  "city": "Olathe, KS",
+  "website": "https://summit.example",
+  "source": "email",
+  "stage": "replied",
+  "notes": "Asked for pricing.",
+  "externalId": "msg_123"
+}
+```
+
+`source` is required: `call`, `email`, `booking`, `form`, `outreach`, or `widget`. Those are stored as `inbound call`, `email`, `booking`, `form`, `outreach`, and `website chat`. At least one of `name`, `business`, `email`, `phone`, or `externalId` is required. `stage`, when sent, must be `new`, `contacted`, `replied`, `demo booked`, `won`, or `lost`.
+
+It finds an existing prospect by `externalId`, then email (case-insensitive), then a phone number that belongs to only one prospect, then business name. A person `name` is used for that last step only when `business` was not sent. Placeholder titles (`Inbound caller`, `Inbound lead`) are not name matches.
+
+Empty fields are filled in. A different email, phone, website, business, or external id is appended once as `Alternate email`, `Alternate phone`, `Alternate website`, `Alternate business`, or `Alternate external id`. A person name that is not already the business name is appended once as `Name`. `notes` is appended once, prefixed with the source label (`Email`, `Outreach reply`, `Call`, `Booking`, `Form`, or `Website chat`). An existing source is left as-is.
+
+`won` and `lost` never change, even if `stage` is sent. When `stage` is omitted, `email` and `outreach` are replies: a new prospect is created at `replied`, and an existing `new` or `contacted` prospect moves to `replied`. `replied` and `demo booked` stay where they are. Send `"stage": "new"` for an email lead that should sit in New. Any other source creates at `new` and does not change an existing stage unless `stage` is sent.
+
+An identical replay returns `action: "unchanged"`.
+
+```json
+{ "ok": true, "action": "created", "id": "prospect-uuid" }
+```
+
+`action` is `created`, `updated`, or `unchanged`.
+
+```bash
+curl -X POST https://frontdeskkc.com/.netlify/functions/lead-ingest \
+  -H "Authorization: Bearer $FRONTDESK_LEAD_INGEST_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"business":"Summit Plumbing","email":"owner@summit.example","source":"outreach","notes":"Replied yes to Thursday."}'
+```
+
+Set `FRONTDESK_LEAD_INGEST_TOKEN` in the Netlify UI (Functions scope). Do not commit it. Changing it requires a redeploy. This endpoint does not add a form to the website.
