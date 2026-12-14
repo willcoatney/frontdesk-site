@@ -4,7 +4,20 @@ export const STORE_NAME = 'frontdesk-pipeline'
 export const STORE_KEY = 'prospects'
 export const RESEARCH_SOURCE = 'kc_research'
 export const INBOUND_SOURCE = 'inbound call'
+export const WIDGET_SOURCE = 'website chat'
+// Will's handset. Always ignored, even when FRONTDESK_IGNORED_CALLERS adds more.
+export const DEFAULT_IGNORED_CALLER = '+18163846282'
 export const STAGES = ['new', 'contacted', 'replied', 'demo booked', 'won', 'lost']
+
+const LEAD_SOURCE_LABELS = {
+  call: INBOUND_SOURCE,
+  email: 'email',
+  booking: 'booking',
+  form: 'form',
+  outreach: 'outreach',
+  widget: WIDGET_SOURCE,
+}
+const REPLY_SOURCES = new Set(['email', 'outreach'])
 
 const MAX_PROSPECTS = 5000
 const ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -97,6 +110,7 @@ function blankProspect(now) {
     demoAt: '',
     demoEventId: '',
     conversationId: '',
+    externalId: '',
     doNotContact: false,
     heardAboutUs: '',
     outcome: '',
@@ -124,6 +138,7 @@ function normalizeStored(raw) {
     demoAt: typeof raw.demoAt === 'string' ? raw.demoAt : '',
     demoEventId: String(raw.demoEventId || ''),
     conversationId: String(raw.conversationId || ''),
+    externalId: String(raw.externalId || '').trim(),
     doNotContact: raw.doNotContact === true || String(raw.doNotContact || '').trim().toLowerCase() === 'true',
     heardAboutUs: String(raw.heardAboutUs || '').trim(),
     outcome: String(raw.outcome || '').trim(),
@@ -436,7 +451,7 @@ function callNote(alert) {
   const trade = alertText(alert.trade, 120)
   const heardAboutUs = alertText(alert.heard_about_us, 200)
   const outcome = alertText(alert.outcome, 300)
-  const lines = ['Inbound call']
+  const lines = [alert.channel === 'web' ? 'Website chat' : 'Inbound call']
   if (isDoNotContact(alert.do_not_contact)) lines.push('DO NOT CONTACT')
   if (alert.caller_name) lines.push(`Name: ${alert.caller_name}`)
   if (alert.business_name) lines.push(`Business: ${alert.business_name}`)
@@ -467,6 +482,7 @@ export function applyInbound(list, alert, now = new Date()) {
   const heardAboutUs = alertText(alert?.heard_about_us, 200)
   const outcome = alertText(alert?.outcome, 300)
   const doNotContact = isDoNotContact(alert?.do_not_contact)
+  const source = alert?.channel === 'web' ? WIDGET_SOURCE : INBOUND_SOURCE
 
   let index = -1
   if (key) index = list.findIndex((prospect) => phoneKey(prospect.phone) === key)
@@ -486,7 +502,7 @@ export function applyInbound(list, alert, now = new Date()) {
       heardAboutUs,
       email: String(alert?.email || '').trim(),
       phone,
-      source: INBOUND_SOURCE,
+      source,
     })
     // Latest call outcome replaces an older one. An empty outcome leaves the stored value.
     if (outcome) current.outcome = outcome
@@ -509,7 +525,7 @@ export function applyInbound(list, alert, now = new Date()) {
   prospect.outcome = outcome
   prospect.doNotContact = doNotContact
   prospect.stage = 'new'
-  prospect.source = INBOUND_SOURCE
+  prospect.source = source
   prospect.phone = phone
   prospect.email = String(alert?.email || '').trim()
   prospect.notes = note
@@ -618,9 +634,263 @@ export function applyBooking(list, input, now = new Date()) {
   return { prospects, action: 'updated', id: current.id }
 }
 
-export async function upsertFromCallAlert(alert, store) {
+function phoneKeysIn(value) {
+  if (typeof value === 'number' && Number.isFinite(value)) value = String(value)
+  if (typeof value !== 'string' || !value.trim()) return []
+  const found = []
+  const seen = new Set()
+  const add = (key) => {
+    if (!key || seen.has(key)) return
+    seen.add(key)
+    found.push(key)
+  }
+  add(phoneKey(value))
+  for (const match of value.match(/\d[\d\s().+-]{6,}\d/g) || []) add(phoneKey(match))
+  return found
+}
+
+export function ignoredCallerKeys(configured) {
+  const keys = new Set()
+  const addList = (text) => {
+    for (const part of String(text || '').split(',')) {
+      for (const key of phoneKeysIn(part)) keys.add(key)
+    }
+  }
+  addList(DEFAULT_IGNORED_CALLER)
+  if (typeof configured === 'string') addList(configured)
+  return keys
+}
+
+// True when the caller id or any collected callback is on the ignore list.
+export function callIsIgnored(alert, configured) {
+  if (!alert || typeof alert !== 'object') return false
+  const ignored = ignoredCallerKeys(configured)
+  for (const value of [alert.callback_number, alert.caller_id]) {
+    for (const key of phoneKeysIn(value)) {
+      if (ignored.has(key)) return true
+    }
+  }
+  return false
+}
+
+export async function upsertFromCallAlert(alert, store, options = {}) {
+  if (callIsIgnored(alert, options.ignoredCallers)) return { ignored: true, created: false }
   const db = store || (await openBlobStore())
   return updateProspects(db, (list) => applyInbound(list, alert))
+}
+
+function readText(input, key, max, check) {
+  if (!(key in input) || input[key] == null) return { value: '' }
+  if (typeof input[key] !== 'string') return { error: 'Invalid lead' }
+  const value = input[key].trim()
+  if (value.length > max) return { error: 'A field is too long' }
+  if (check) {
+    const problem = check(value)
+    if (problem) return { error: problem }
+  }
+  return { value }
+}
+
+function isPlaceholderName(name) {
+  const key = nameKey(name)
+  return !key || key === 'inbound caller' || key === 'inbound lead'
+}
+
+function leadNote(lead) {
+  if (!lead.notes) return ''
+  const labels = {
+    email: 'Email',
+    outreach: 'Outreach reply',
+    call: 'Call',
+    booking: 'Booking',
+    form: 'Form',
+    widget: 'Website chat',
+  }
+  return `${labels[lead.sourceKey] || 'Lead'}\n${lead.notes}`
+}
+
+export function validateLead(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return { error: 'Invalid lead' }
+  const name = readText(input, 'name', 200)
+  if (name.error) return name
+  const business = readText(input, 'business', 200)
+  if (business.error) return business
+  const email = readText(input, 'email', 200, (value) => (value && !/^[^\s@]+@[^\s@]+$/.test(value) ? 'Email looks invalid' : ''))
+  if (email.error) return email
+  const phone = readText(input, 'phone', 160, (value) => (value && /[\r\n]/.test(value) ? 'Phone looks invalid' : ''))
+  if (phone.error) return phone
+  const trade = readText(input, 'trade', 120)
+  if (trade.error) return trade
+  const city = readText(input, 'city', 120)
+  if (city.error) return city
+  const website = readText(input, 'website', 500, (value) => (value && /^(javascript|data):/i.test(value) ? 'Website looks invalid' : ''))
+  if (website.error) return website
+  const notes = readText(input, 'notes', 20000)
+  if (notes.error) return notes
+  const externalId = readText(input, 'externalId', 200, (value) => (value && /[\r\n]/.test(value) ? 'External id looks invalid' : ''))
+  if (externalId.error) return externalId
+  if (!('source' in input) || input.source == null || input.source === '') return { error: 'Source is required' }
+  if (typeof input.source !== 'string') return { error: 'Invalid lead' }
+  const sourceKey = input.source.trim().toLowerCase()
+  if (!LEAD_SOURCE_LABELS[sourceKey]) return { error: 'Source is invalid' }
+  let stage = ''
+  if ('stage' in input && input.stage != null && input.stage !== '') {
+    if (typeof input.stage !== 'string') return { error: 'Invalid lead' }
+    stage = input.stage.trim().toLowerCase()
+    if (!STAGES.includes(stage)) return { error: 'Stage is invalid' }
+  }
+  if (!name.value && !business.value && !email.value && !phone.value && !externalId.value) {
+    return { error: 'A name, business, email, phone, or external id is required' }
+  }
+  return {
+    lead: {
+      name: name.value,
+      business: business.value,
+      email: email.value,
+      phone: phone.value,
+      trade: trade.value,
+      city: city.value,
+      website: website.value,
+      notes: notes.value,
+      externalId: externalId.value,
+      sourceKey,
+      storedSource: LEAD_SOURCE_LABELS[sourceKey],
+      stage,
+    },
+  }
+}
+
+function findLead(list, lead) {
+  if (lead.externalId) {
+    const index = list.findIndex((prospect) => prospect.externalId && prospect.externalId === lead.externalId)
+    if (index >= 0) return index
+  }
+  if (lead.email) {
+    const email = lead.email.toLowerCase()
+    const index = list.findIndex((prospect) => prospect.email && prospect.email.toLowerCase() === email)
+    if (index >= 0) return index
+  }
+  const key = phoneKey(lead.phone)
+  if (key) {
+    const matches = []
+    list.forEach((prospect, index) => {
+      if (phoneKey(prospect.phone) === key) matches.push(index)
+    })
+    if (matches.length === 1) return matches[0]
+  }
+  const label = lead.business || lead.name
+  if (!label || isPlaceholderName(label)) return -1
+  const name = nameKey(label)
+  return list.findIndex((prospect) => name && nameKey(prospect.businessName) === name)
+}
+
+function rememberEmail(prospect, email) {
+  if (!email) return
+  if (!prospect.email) {
+    prospect.email = email
+    return
+  }
+  if (prospect.email.toLowerCase() === email.toLowerCase()) return
+  prospect.notes = appendUnique(prospect.notes, `Alternate email: ${email}`)
+}
+
+function rememberPhone(prospect, phone) {
+  if (!phone) return
+  if (!prospect.phone) {
+    prospect.phone = phone
+    return
+  }
+  const have = phoneKey(prospect.phone)
+  const next = phoneKey(phone)
+  if ((have && next && have === next) || prospect.phone === phone) return
+  prospect.notes = appendUnique(prospect.notes, `Alternate phone: ${phone}`)
+}
+
+function rememberWebsite(prospect, website) {
+  if (!website) return
+  if (!prospect.website) {
+    prospect.website = website
+    return
+  }
+  if (prospect.website === website) return
+  prospect.notes = appendUnique(prospect.notes, `Alternate website: ${website}`)
+}
+
+function rememberExternalId(prospect, externalId) {
+  if (!externalId) return
+  if (!prospect.externalId) {
+    prospect.externalId = externalId
+    return
+  }
+  if (prospect.externalId === externalId) return
+  prospect.notes = appendUnique(prospect.notes, `Alternate external id: ${externalId}`)
+}
+
+function rememberBusiness(prospect, business, name) {
+  if (business) {
+    if (isPlaceholderName(prospect.businessName)) prospect.businessName = business
+    else if (nameKey(prospect.businessName) !== nameKey(business)) {
+      prospect.notes = appendUnique(prospect.notes, `Alternate business: ${business}`)
+    }
+  } else if (name && isPlaceholderName(prospect.businessName)) {
+    prospect.businessName = name
+  }
+  if (name && nameKey(name) !== nameKey(prospect.businessName)) {
+    prospect.notes = appendUnique(prospect.notes, `Name: ${name}`)
+  }
+}
+
+// Omitted stage: email and outreach replies land on replied. new and contacted
+// move there; replied and demo booked stay. won and lost never move.
+function resolveStage(currentStage, lead, isNew) {
+  if (!isNew && (currentStage === 'won' || currentStage === 'lost')) return currentStage
+  if (lead.stage) return lead.stage
+  if (REPLY_SOURCES.has(lead.sourceKey) && (isNew || currentStage === 'new' || currentStage === 'contacted')) return 'replied'
+  return isNew ? 'new' : currentStage
+}
+
+export function applyLead(list, input, now = new Date()) {
+  const clean = validateLead(input)
+  if (clean.error) return clean
+  const lead = clean.lead
+  const iso = nowIso(now)
+  const index = findLead(list, lead)
+
+  if (index < 0) {
+    if (list.length >= MAX_PROSPECTS) return { error: 'Too many prospects' }
+    const prospect = blankProspect(now)
+    const business = isPlaceholderName(lead.business) ? '' : lead.business
+    prospect.businessName = business || lead.name || lead.email || lead.phone || 'Inbound lead'
+    prospect.trade = lead.trade
+    prospect.city = lead.city
+    prospect.phone = lead.phone
+    prospect.email = lead.email
+    prospect.website = lead.website
+    prospect.source = lead.storedSource
+    prospect.externalId = lead.externalId
+    prospect.stage = resolveStage('new', lead, true)
+    if (lead.name && nameKey(lead.name) !== nameKey(prospect.businessName)) {
+      prospect.notes = appendUnique(prospect.notes, `Name: ${lead.name}`)
+    }
+    prospect.notes = appendUnique(prospect.notes, leadNote(lead))
+    return { prospects: [...list, prospect], action: 'created', id: prospect.id }
+  }
+
+  const current = { ...list[index] }
+  const before = JSON.stringify(current)
+  rememberBusiness(current, lead.business, lead.name)
+  fillEmpty(current, { trade: lead.trade, city: lead.city, source: lead.storedSource })
+  rememberEmail(current, lead.email)
+  rememberPhone(current, lead.phone)
+  rememberWebsite(current, lead.website)
+  rememberExternalId(current, lead.externalId)
+  current.notes = appendUnique(current.notes, leadNote(lead))
+  current.stage = resolveStage(current.stage, lead, false)
+  if (JSON.stringify(current) === before) return { prospects: list, action: 'unchanged', id: current.id }
+  current.updatedAt = iso
+  const prospects = list.slice()
+  prospects[index] = current
+  return { prospects, action: 'updated', id: current.id }
 }
 
 export async function openBlobStore() {

@@ -34,3 +34,9 @@ for = "/.netlify/functions/admin-booking"
 [headers.values]
   X-Robots-Tag = "noindex, nofollow, noarchive"
   Cache-Control = "no-store"
+
+[[headers]]
+for = "/.netlify/functions/lead-ingest"
+[headers.values]
+  X-Robots-Tag = "noindex, nofollow, noarchive"
+  Cache-Control = "no-store"

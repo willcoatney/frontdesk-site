@@ -8,12 +8,16 @@ import { handleRequest } from '../netlify/functions/admin.mjs'
 import {
   INBOUND_SOURCE,
   RESEARCH_SOURCE,
+  WIDGET_SOURCE,
   applyInbound,
+  callIsIgnored,
+  createProspectRecord,
   importRecords,
   listProspects,
   memoryStore,
   phoneKey,
   updateProspectRecord,
+  updateProspects,
   upsertFromCallAlert,
 } from '../netlify/functions/_shared/prospects.mjs'
 
@@ -493,6 +497,8 @@ test('call relay still forwards and also saves the prospect', async () => {
   assert.equal(response.status, 200)
   assert.equal((await response.json()).forwarded, true)
   assert.equal(forwarded.business_name, 'Example Roofing')
+  assert.equal(forwarded.caller_id, undefined)
+  assert.equal(forwarded.channel, undefined)
   assert.match(forwarded.text, /Riley Example/)
   const { listProspects } = await import('../netlify/functions/_shared/prospects.mjs')
   const prospects = await listProspects(store)
@@ -543,6 +549,175 @@ test('unsigned webhooks are still rejected before any save', async () => {
   )
   assert.equal(response.status, 401)
   assert.equal(saved, false)
+})
+
+function signedCall(payload, secret = 'webhook-secret') {
+  const raw = JSON.stringify(payload)
+  const t = Math.floor(Date.now() / 1000)
+  const sig = createHmac('sha256', secret).update(`${t}.${raw}`).digest('hex')
+  return new Request('https://frontdeskkc.com/.netlify/functions/elevenlabs-call-alert', {
+    method: 'POST',
+    headers: { 'elevenlabs-signature': `t=${t},v0=${sig}` },
+    body: raw,
+  })
+}
+
+test('the test handset is ignored, and FRONTDESK_IGNORED_CALLERS adds numbers', () => {
+  assert.equal(callIsIgnored({ callback_number: '+1 (816) 384-6282' }), true)
+  assert.equal(callIsIgnored({ caller_id: '816.384.6282', callback_number: '913-555-0101' }), true)
+  assert.equal(callIsIgnored({ callback_number: '913-555-0100 / 816-384-6282' }), true)
+  assert.equal(callIsIgnored({ callback_number: '913-555-0100' }, 'nope,,'), false)
+  assert.equal(callIsIgnored({ callback_number: '(913) 555-0199' }, '+19135550199'), true)
+  assert.equal(callIsIgnored({ callback_number: '+18163846282' }, '+19135550199'), true)
+})
+
+test('an ignored caller does not create or update a pipeline prospect', async () => {
+  const store = memoryStore()
+  const seeded = createProspectRecord([], { businessName: 'Keep Me', phone: '(816) 384-6282', stage: 'contacted' })
+  const saved = await updateProspects(store, () => seeded)
+  assert.equal(saved.error, undefined)
+
+  const skipped = await upsertFromCallAlert(
+    {
+      callback_number: '+1 816-384-6282',
+      business_name: 'Changed',
+      summary: 'This was a test.',
+      conversation_id: 'conv_test_line',
+    },
+    store,
+  )
+  assert.equal(skipped.ignored, true)
+  const [prospect] = await listProspects(store)
+  assert.equal(prospect.businessName, 'Keep Me')
+  assert.equal(prospect.stage, 'contacted')
+  assert.equal(prospect.notes, '')
+
+  const extra = await upsertFromCallAlert(
+    { callback_number: '913-555-0199', business_name: 'Also skip', conversation_id: 'conv_extra' },
+    store,
+    { ignoredCallers: '913-555-0199' },
+  )
+  assert.equal(extra.ignored, true)
+  assert.equal((await listProspects(store)).length, 1)
+})
+
+test('the call relay skips ignored callers and still forwards the alert', async () => {
+  const secret = 'webhook-secret'
+  const payload = {
+    type: 'post_call_transcription',
+    data: {
+      conversation_id: 'conv_will',
+      metadata: { phone_call: { external_number: '+18163846282' } },
+      analysis: {
+        data_collection_results: {
+          business_name: { value: 'Test Co' },
+          callback_number: { value: '913-555-0100' },
+        },
+      },
+    },
+  }
+  let saved = false
+  let forwarded
+  const response = await handle(
+    signedCall(payload, secret),
+    { ELEVENLABS_WEBHOOK_SECRET: secret, FRONTDESK_ALERT_WEBHOOK_AUTH: 'token', FRONTDESK_IGNORED_CALLERS: '+19135550199' },
+    async (_url, init) => {
+      forwarded = JSON.parse(init.body)
+      return new Response('ok', { status: 200 })
+    },
+    {
+      upsertProspect: async () => {
+        saved = true
+      },
+    },
+  )
+  assert.equal(response.status, 200)
+  assert.equal((await response.json()).forwarded, true)
+  assert.equal(saved, false)
+  assert.equal(forwarded.business_name, 'Test Co')
+  assert.equal(forwarded.caller_id, undefined)
+  assert.equal(forwarded.channel, undefined)
+
+  const store = memoryStore()
+  let normalSaved = false
+  const normal = await handle(
+    signedCall(
+      {
+        type: 'post_call_transcription',
+        data: {
+          conversation_id: 'conv_real',
+          analysis: { data_collection_results: { callback_number: { value: '816-555-0177' }, business_name: { value: 'Real Co' } } },
+        },
+      },
+      secret,
+    ),
+    { ELEVENLABS_WEBHOOK_SECRET: secret, FRONTDESK_ALERT_WEBHOOK_AUTH: 'token', FRONTDESK_IGNORED_CALLERS: '+19135550199' },
+    async () => new Response('ok', { status: 200 }),
+    { upsertProspect: (alert) => upsertFromCallAlert(alert, store).then(() => { normalSaved = true }) },
+  )
+  assert.equal(normal.status, 200)
+  assert.equal(normalSaved, true)
+  const [prospect] = await listProspects(store)
+  assert.equal(prospect.businessName, 'Real Co')
+  assert.equal(prospect.source, INBOUND_SOURCE)
+})
+
+test('website chats are stored separately from phone calls', () => {
+  const widget = buildAlert({
+    data: {
+      conversation_id: 'conv_web',
+      metadata: { conversation_initiation_source: 'widget' },
+      conversation_initiation_client_data: { dynamic_variables: { channel: 'web' } },
+      analysis: {
+        transcript_summary: 'Asked about missed-call text back.',
+        data_collection_results: {
+          caller_name: { value: 'Pat Example' },
+          business_name: { value: 'Chat Co' },
+        },
+      },
+    },
+  })
+  assert.equal(widget.channel, 'web')
+  assert.equal(widget.caller_id, null)
+  assert.match(widget.text, /Channel: website chat/)
+  const created = applyInbound([], widget, new Date('2026-10-15T12:00:00Z'))
+  assert.equal(created.prospect.source, WIDGET_SOURCE)
+  assert.match(created.prospect.notes, /^Website chat/)
+  assert.match(created.prospect.notes, /Pat Example/)
+
+  const phone = buildAlert({
+    data: {
+      conversation_id: 'conv_phone',
+      metadata: {
+        phone_call: { external_number: '+19135550148' },
+        conversation_initiation_source: 'twilio',
+      },
+      conversation_initiation_client_data: {
+        dynamic_variables: { channel: 'web', system__caller_id: '+18165550100' },
+      },
+      analysis: {
+        data_collection_results: {
+          callback_number: { value: '913-555-0148' },
+          business_name: { value: 'Phone Co' },
+        },
+      },
+    },
+  })
+  assert.equal(phone.channel, 'phone')
+  assert.equal(phone.caller_id, '+19135550148')
+  assert.equal(phone.text.includes('Channel: website chat'), false)
+  const called = applyInbound([], phone)
+  assert.equal(called.prospect.source, INBOUND_SOURCE)
+  assert.match(called.prospect.notes, /^Inbound call/)
+
+  const fromVariable = buildAlert({
+    data: {
+      conversation_initiation_client_data: { dynamic_variables: { system__caller_id: '+1 816-384-6282' } },
+      analysis: { data_collection_results: { business_name: { value: 'Nope' } } },
+    },
+  })
+  assert.equal(fromVariable.caller_id, '+1 816-384-6282')
+  assert.equal(callIsIgnored(fromVariable), true)
 })
 
 test('expired sessions are rejected', async () => {

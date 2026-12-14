@@ -1,6 +1,7 @@
 // Relays ElevenLabs post-call webhooks (HMAC-verified) to the FrontDesk lead-alert automation.
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { readEnvValue } from './_shared/env.mjs'
+import { callIsIgnored, upsertFromCallAlert } from './_shared/prospects.mjs'
 
 const RECEIVER_URL = 'https://api2.cursor.sh/automations/webhook/e896c6f2-aba2-5924-8836-ae15718618c1'
 const MAX_AGE_SECONDS = 30 * 60
@@ -73,10 +74,41 @@ const lastAgentMessage = (transcript) => {
   return null
 }
 
+function dynamicVariables(data) {
+  const vars = data?.conversation_initiation_client_data?.dynamic_variables
+  if (!vars || typeof vars !== 'object' || Array.isArray(vars)) return {}
+  return vars
+}
+
+function stringValue(value) {
+  if (typeof value === 'string') return value.trim()
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value)
+  return ''
+}
+
+// Phone metadata wins. Otherwise the widget's channel=web variable, or a widget initiation, is a website chat.
+export function conversationChannel(data) {
+  const channel = stringValue(dynamicVariables(data).channel).toLowerCase()
+  const initiation = stringValue(data?.metadata?.conversation_initiation_source).toLowerCase()
+  const phoneCall = data?.metadata?.phone_call
+  if (phoneCall && typeof phoneCall === 'object') return 'phone'
+  if (channel === 'web' || initiation === 'widget') return 'web'
+  return 'phone'
+}
+
+function callerIdFrom(data) {
+  const phoneCall = data?.metadata?.phone_call
+  const external = phoneCall && typeof phoneCall === 'object' ? stringValue(phoneCall.external_number) : ''
+  if (external) return external
+  return stringValue(dynamicVariables(data).system__caller_id)
+}
+
 export function buildAlert(payload) {
   const d = payload.data || {}
   const a = d.analysis || {}
   const r = a.data_collection_results || {}
+  const channel = conversationChannel(d)
+  const callerId = callerIdFrom(d)
   const lead = {
     caller_name: val(r, 'caller_name'),
     business_name: val(r, 'business_name'),
@@ -99,6 +131,7 @@ export function buildAlert(payload) {
   const lines = [
     lead.do_not_contact === true ? 'DO NOT CONTACT' : null,
     `New FrontDesk call${lead.is_lead === false || lead.is_lead === 'false' ? ' (not flagged as a lead)' : ' lead'}`,
+    channel === 'web' ? 'Channel: website chat' : null,
     lead.lead_temperature ? `Lead temperature: ${lead.lead_temperature}` : null,
     `Caller: ${lead.caller_name || 'unknown'}${lead.business_name ? ` (${lead.business_name}` + (lead.business_type ? `, ${lead.business_type})` : ')') : ''}`,
     `Callback: ${lead.callback_number || 'not given'}${lead.email ? ` | ${lead.email}` : ''}`,
@@ -113,7 +146,23 @@ export function buildAlert(payload) {
     summary ? `Auto-summary (may be inaccurate on booking status): ${summary}` : null,
     `Conversation: ${d.conversation_id || 'unknown'}`,
   ].filter(Boolean)
-  return { source: 'elevenlabs', conversation_id: d.conversation_id || null, ...lead, call_duration_secs: duration, summary, text: lines.join('\n') }
+  return {
+    source: 'elevenlabs',
+    conversation_id: d.conversation_id || null,
+    ...lead,
+    call_duration_secs: duration,
+    summary,
+    text: lines.join('\n'),
+    caller_id: callerId || null,
+    channel,
+  }
+}
+
+function alertForForward(alert) {
+  const forwarded = { ...alert }
+  delete forwarded.caller_id
+  delete forwarded.channel
+  return forwarded
 }
 
 export async function handle(request, env = process.env, fetchImpl = fetch, hooks = {}) {
@@ -131,14 +180,15 @@ export async function handle(request, env = process.env, fetchImpl = fetch, hook
   if (payload.type !== 'post_call_transcription') return json(200, { ignored: payload.type || 'unknown' })
 
   const alert = buildAlert(payload)
-  try {
-    if (hooks.upsertProspect) await hooks.upsertProspect(alert)
-    else {
-      const { upsertFromCallAlert } = await import('./_shared/prospects.mjs')
-      await upsertFromCallAlert(alert)
+  if (callIsIgnored(alert, env.FRONTDESK_IGNORED_CALLERS)) {
+    console.info('skipped ignored caller')
+  } else {
+    try {
+      if (hooks.upsertProspect) await hooks.upsertProspect(alert)
+      else await upsertFromCallAlert(alert, undefined, { ignoredCallers: env.FRONTDESK_IGNORED_CALLERS })
+    } catch (error) {
+      console.error('prospect upsert failed', error)
     }
-  } catch (error) {
-    console.error('prospect upsert failed', error)
   }
 
   let auth = env.FRONTDESK_ALERT_WEBHOOK_AUTH || ''
@@ -148,7 +198,7 @@ export async function handle(request, env = process.env, fetchImpl = fetch, hook
     const res = await fetchImpl(RECEIVER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: auth },
-      body: JSON.stringify(alert),
+      body: JSON.stringify(alertForForward(alert)),
     })
     if (!res.ok) return json(502, { error: 'receiver rejected', status: res.status })
     return json(200, { forwarded: true })
@@ -161,4 +211,5 @@ export default async (request) =>
   handle(request, {
     ELEVENLABS_WEBHOOK_SECRET: readEnvValue('ELEVENLABS_WEBHOOK_SECRET'),
     FRONTDESK_ALERT_WEBHOOK_AUTH: readEnvValue('FRONTDESK_ALERT_WEBHOOK_AUTH'),
+    FRONTDESK_IGNORED_CALLERS: readEnvValue('FRONTDESK_IGNORED_CALLERS'),
   })
