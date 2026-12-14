@@ -22,6 +22,9 @@ type Prospect = {
   score_1to5?: string
   demoAt?: string
   demoEventId?: string
+  doNotContact?: boolean
+  heardAboutUs?: string
+  outcome?: string
   createdAt: string
   updatedAt: string
 }
@@ -735,6 +738,11 @@ function ProspectCard({
       onDragEnd={canDrag ? onDragEnd : undefined}
       className={`min-w-0 rounded-2xl border border-[#DDD5C8] bg-[#FBF8F3] p-3 ${canDrag ? 'cursor-grab active:cursor-grabbing' : ''} ${dragging ? 'opacity-60' : ''}`}
     >
+      {prospect.doNotContact ? (
+        <p className="mb-2 rounded-full bg-[#8C3A2F] px-3 py-1 text-center text-sm font-bold tracking-wide text-white">
+          DO NOT CONTACT
+        </p>
+      ) : null}
       <div className="flex items-start gap-2">
         {canDrag ? (
           <span className="mt-1 shrink-0 text-[#8A8175]" aria-hidden="true" title="Drag to another column">

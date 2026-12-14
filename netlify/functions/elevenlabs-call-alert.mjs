@@ -35,6 +35,29 @@ const val = (r, k) => {
   return v === undefined || v === null || v === '' ? null : v
 }
 
+// ElevenLabs sends each result as a raw value or { value, rationale }.
+// Booleans sometimes arrive as the strings "true" / "false".
+const textField = (record, key) => {
+  const value = val(record, key)
+  if (typeof value === 'string') {
+    const text = value.trim()
+    return text || null
+  }
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value)
+  return null
+}
+
+const flagField = (record, key) => {
+  const value = val(record, key)
+  if (value === true || value === false) return value
+  if (typeof value === 'string') {
+    const text = value.trim().toLowerCase()
+    if (text === 'true') return true
+    if (text === 'false') return false
+  }
+  return null
+}
+
 // Last spoken agent turn. Tool-only turns often store null/None and are skipped.
 const lastAgentMessage = (transcript) => {
   if (!Array.isArray(transcript)) return null
@@ -64,15 +87,25 @@ export function buildAlert(payload) {
     preferred_time: val(r, 'preferred_time'),
     is_lead: val(r, 'is_lead'),
     lead_temperature: val(r, 'lead_temperature'),
+    city: textField(r, 'city'),
+    trade: textField(r, 'trade'),
+    heard_about_us: textField(r, 'heard_about_us'),
+    do_not_contact: flagField(r, 'do_not_contact'),
+    outcome: textField(r, 'outcome'),
   }
   const duration = d.metadata?.call_duration_secs ?? null
   const summary = a.transcript_summary || null
   const closing = lastAgentMessage(d.transcript)
   const lines = [
+    lead.do_not_contact === true ? 'DO NOT CONTACT' : null,
     `New FrontDesk call${lead.is_lead === false || lead.is_lead === 'false' ? ' (not flagged as a lead)' : ' lead'}`,
     lead.lead_temperature ? `Lead temperature: ${lead.lead_temperature}` : null,
     `Caller: ${lead.caller_name || 'unknown'}${lead.business_name ? ` (${lead.business_name}` + (lead.business_type ? `, ${lead.business_type})` : ')') : ''}`,
     `Callback: ${lead.callback_number || 'not given'}${lead.email ? ` | ${lead.email}` : ''}`,
+    lead.city ? `City: ${lead.city}` : null,
+    lead.trade ? `Trade: ${lead.trade}` : null,
+    lead.heard_about_us ? `Heard about us: ${lead.heard_about_us}` : null,
+    lead.outcome ? `Outcome: ${lead.outcome}` : null,
     lead.interest ? `Interest: ${lead.interest}` : null,
     lead.preferred_time ? `Preferred time: ${lead.preferred_time}` : null,
     duration != null ? `Duration: ${duration}s` : null,
