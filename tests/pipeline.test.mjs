@@ -3,16 +3,18 @@ import { createHmac } from 'node:crypto'
 import test from 'node:test'
 import { COOKIE_NAME, passwordsMatch, signSession, verifySession } from '../netlify/functions/_shared/auth.mjs'
 import { parseCsv } from '../netlify/functions/_shared/csv.mjs'
-import { handle } from '../netlify/functions/elevenlabs-call-alert.mjs'
+import { buildAlert, handle } from '../netlify/functions/elevenlabs-call-alert.mjs'
 import { handleRequest } from '../netlify/functions/admin.mjs'
 import {
   INBOUND_SOURCE,
   RESEARCH_SOURCE,
   applyInbound,
   importRecords,
+  listProspects,
   memoryStore,
   phoneKey,
   updateProspectRecord,
+  upsertFromCallAlert,
 } from '../netlify/functions/_shared/prospects.mjs'
 
 const env = { ADMIN_PASSWORD: 'correct horse battery', ADMIN_SESSION_SECRET: 'test-session-secret-value' }
@@ -212,6 +214,24 @@ test('stored score_1to5 is returned and kept when the stage changes', async () =
   assert.equal(saved.prospect.score_1to5, '4')
 })
 
+test('csv import does not clear a sticky do-not-contact flag or an existing city', () => {
+  const created = applyInbound([], {
+    business_name: 'Example HVAC',
+    callback_number: '913-555-0148',
+    city: 'Overland Park',
+    trade: 'HVAC',
+    do_not_contact: true,
+    conversation_id: 'conv_keep',
+  })
+  const imported = importRecords(created.prospects, {
+    prospectsCsv: 'business_name,trade,city,phone\nExample HVAC,Plumbing,Lenexa,913-555-0148\n',
+  })
+  const prospect = imported.prospects.find((item) => item.businessName === 'Example HVAC')
+  assert.equal(prospect.doNotContact, true)
+  assert.equal(prospect.city, 'Overland Park')
+  assert.equal(prospect.trade, 'HVAC')
+})
+
 test('quoted csv cells survive commas and newlines', () => {
   const parsed = parseCsv('business_name,note\n"Acme, LLC","line one\nline two"\n')
   assert.equal(parsed.rows[0].business_name, 'Acme, LLC')
@@ -238,6 +258,9 @@ test('inbound calls create a new prospect and dedupe by phone without resetting 
   assert.equal(created.created, true)
   assert.equal(created.prospect.stage, 'new')
   assert.equal(created.prospect.source, INBOUND_SOURCE)
+  assert.equal(created.prospect.trade, 'HVAC')
+  assert.equal(created.prospect.city, '')
+  assert.equal(created.prospect.doNotContact, false)
   assert.match(created.prospect.notes, /Pat Example/)
   assert.match(created.prospect.notes, /Wants a demo next Tuesday/)
   assert.match(created.prospect.notes, /913\) 555-0148/)
@@ -256,6 +279,178 @@ test('inbound calls create a new prospect and dedupe by phone without resetting 
   const retry = applyInbound(again.prospects, { ...alert, callback_number: '+1-913-555-0148' }, new Date('2026-10-16T16:00:00Z'))
   assert.equal(retry.prospects.length, 1)
   assert.equal(retry.prospect.notes.split('Inbound call').length - 1, 2)
+})
+
+test('buildAlert reads collection fields and puts do-not-contact at the top', () => {
+  const alert = buildAlert({
+    data: {
+      conversation_id: 'conv_dnc',
+      metadata: { call_duration_secs: 88 },
+      analysis: {
+        transcript_summary: 'Asked not to be called.',
+        data_collection_results: {
+          caller_name: { value: 'Pat Example', rationale: 'gave a name' },
+          business_name: { value: 'Example HVAC', rationale: '' },
+          business_type: { value: 'contractor', rationale: '' },
+          callback_number: { value: '913-555-0148', rationale: '' },
+          email: { value: 'pat@example.test', rationale: '' },
+          interest: { value: 'missed-call text back', rationale: '' },
+          preferred_time: { value: 'Tuesday', rationale: '' },
+          is_lead: { value: true, rationale: '' },
+          lead_temperature: { value: 'warm', rationale: '' },
+          city: { value: '  Overland Park  ', rationale: 'said Overland Park' },
+          trade: { value: 'HVAC', rationale: 'installs furnaces' },
+          heard_about_us: { value: 'Google', rationale: 'searched for it' },
+          do_not_contact: { value: 'true', rationale: 'asked not to be contacted' },
+          outcome: { value: 'callback requested', rationale: '' },
+        },
+      },
+    },
+  })
+  assert.equal(alert.caller_name, 'Pat Example')
+  assert.equal(alert.business_name, 'Example HVAC')
+  assert.equal(alert.city, 'Overland Park')
+  assert.equal(alert.trade, 'HVAC')
+  assert.equal(alert.heard_about_us, 'Google')
+  assert.equal(alert.do_not_contact, true)
+  assert.equal(alert.outcome, 'callback requested')
+  assert.equal(alert.text.startsWith('DO NOT CONTACT\n'), true)
+  assert.match(alert.text, /City: Overland Park/)
+  assert.match(alert.text, /Trade: HVAC/)
+  assert.match(alert.text, /Heard about us: Google/)
+  assert.match(alert.text, /Outcome: callback requested/)
+  assert.match(alert.text, /Pat Example/)
+
+  const rawTrue = buildAlert({
+    data: { analysis: { data_collection_results: { do_not_contact: true, city: "Lee's Summit" } } },
+  })
+  assert.equal(rawTrue.do_not_contact, true)
+  assert.equal(rawTrue.city, "Lee's Summit")
+  assert.equal(rawTrue.text.startsWith('DO NOT CONTACT\n'), true)
+
+  const padded = buildAlert({
+    data: { analysis: { data_collection_results: { do_not_contact: { value: ' TRUE ', rationale: 'caps' } } } },
+  })
+  assert.equal(padded.do_not_contact, true)
+  assert.equal(padded.text.startsWith('DO NOT CONTACT\n'), true)
+})
+
+test('buildAlert tolerates missing fields and a false do-not-contact flag', () => {
+  const missing = buildAlert({ data: { analysis: { data_collection_results: { caller_name: 'Sam' } } } })
+  assert.equal(missing.city, null)
+  assert.equal(missing.trade, null)
+  assert.equal(missing.heard_about_us, null)
+  assert.equal(missing.outcome, null)
+  assert.equal(missing.do_not_contact, null)
+  assert.equal(missing.caller_name, 'Sam')
+  assert.equal(missing.text.includes('DO NOT CONTACT'), false)
+  assert.match(missing.text, /^New FrontDesk call lead/)
+
+  const noValue = buildAlert({
+    data: {
+      analysis: {
+        data_collection_results: {
+          city: { rationale: 'not mentioned' },
+          do_not_contact: { value: false, rationale: 'happy to be called' },
+        },
+      },
+    },
+  })
+  assert.equal(noValue.city, null)
+  assert.equal(noValue.do_not_contact, false)
+  assert.equal(noValue.text.includes('DO NOT CONTACT'), false)
+
+  const stringFalse = buildAlert({
+    data: { analysis: { data_collection_results: { do_not_contact: 'false' } } },
+  })
+  assert.equal(stringFalse.do_not_contact, false)
+  assert.equal(stringFalse.text.includes('DO NOT CONTACT'), false)
+
+  const empty = buildAlert({})
+  assert.equal(empty.do_not_contact, null)
+  assert.equal(empty.text.includes('DO NOT CONTACT'), false)
+  assert.match(empty.text, /unknown/)
+})
+
+test('do-not-contact sticks on the prospect and later calls do not clear it', async () => {
+  const store = memoryStore()
+  const alert = {
+    caller_name: 'Pat Example',
+    business_name: 'Example HVAC',
+    business_type: 'contractor',
+    callback_number: '(913) 555-0148',
+    city: 'Overland Park',
+    trade: 'HVAC',
+    heard_about_us: 'Google',
+    do_not_contact: 'true',
+    outcome: 'asked for a callback',
+    conversation_id: 'conv_dnc',
+    summary: 'Wants pricing.',
+  }
+  const created = await upsertFromCallAlert(alert, store)
+  assert.equal(created.created, true)
+  assert.equal(created.prospect.doNotContact, true)
+  assert.equal(created.prospect.city, 'Overland Park')
+  assert.equal(created.prospect.trade, 'HVAC')
+  assert.equal(created.prospect.heardAboutUs, 'Google')
+  assert.equal(created.prospect.outcome, 'asked for a callback')
+  assert.equal(created.prospect.stage, 'new')
+  assert.match(created.prospect.notes, /DO NOT CONTACT/)
+  assert.match(created.prospect.notes, /Heard about us: Google/)
+
+  const again = await upsertFromCallAlert(
+    {
+      ...alert,
+      conversation_id: 'conv_dnc_2',
+      do_not_contact: false,
+      city: 'Lenexa',
+      trade: 'Plumbing',
+      heard_about_us: 'Referral',
+      outcome: 'not interested',
+      summary: 'Called again.',
+    },
+    store,
+  )
+  assert.equal(again.created, false)
+  assert.equal(again.prospects.length, 1)
+  assert.equal(again.prospect.stage, 'new')
+  assert.equal(again.prospect.doNotContact, true)
+  assert.equal(again.prospect.city, 'Overland Park')
+  assert.equal(again.prospect.trade, 'HVAC')
+  assert.equal(again.prospect.heardAboutUs, 'Google')
+  assert.equal(again.prospect.outcome, 'not interested')
+
+  const [stored] = await listProspects(store)
+  assert.equal(stored.doNotContact, true)
+  assert.equal(stored.city, 'Overland Park')
+  assert.equal(stored.heardAboutUs, 'Google')
+  assert.equal(stored.outcome, 'not interested')
+
+  const moved = updateProspectRecord(again.prospects, again.prospect.id, { stage: 'contacted' })
+  assert.equal(moved.prospect.stage, 'contacted')
+  assert.equal(moved.prospect.doNotContact, true)
+  assert.equal(moved.prospect.city, 'Overland Park')
+  assert.equal(moved.prospect.outcome, 'not interested')
+
+  const filled = applyInbound(
+    [],
+    { business_name: 'No City Co', business_type: 'Electrical', callback_number: '8165550199', conversation_id: 'conv_a' },
+    new Date('2026-10-15T12:00:00Z'),
+  )
+  assert.equal(filled.prospect.trade, 'Electrical')
+  assert.equal(filled.prospect.city, '')
+  assert.equal(filled.prospect.doNotContact, false)
+  const withCity = applyInbound(
+    filled.prospects,
+    { callback_number: '816-555-0199', city: 'Kansas City', heard_about_us: 'Yard sign', conversation_id: 'conv_b' },
+    new Date('2026-10-16T12:00:00Z'),
+  )
+  assert.equal(withCity.prospects.length, 1)
+  assert.equal(withCity.prospect.trade, 'Electrical')
+  assert.equal(withCity.prospect.city, 'Kansas City')
+  assert.equal(withCity.prospect.heardAboutUs, 'Yard sign')
+  assert.equal(withCity.prospect.doNotContact, false)
+  assert.equal(withCity.prospect.stage, 'new')
 })
 
 test('call relay still forwards and also saves the prospect', async () => {

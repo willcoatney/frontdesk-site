@@ -66,6 +66,9 @@ export function toPublic(prospect) {
     score_1to5: cleanScore(prospect.score_1to5),
     demoAt: typeof prospect.demoAt === 'string' ? prospect.demoAt : '',
     demoEventId: String(prospect.demoEventId || ''),
+    doNotContact: prospect.doNotContact === true,
+    heardAboutUs: typeof prospect.heardAboutUs === 'string' ? prospect.heardAboutUs : '',
+    outcome: typeof prospect.outcome === 'string' ? prospect.outcome : '',
     createdAt: prospect.createdAt,
     updatedAt: prospect.updatedAt,
   }
@@ -94,6 +97,9 @@ function blankProspect(now) {
     demoAt: '',
     demoEventId: '',
     conversationId: '',
+    doNotContact: false,
+    heardAboutUs: '',
+    outcome: '',
     createdAt: iso,
     updatedAt: iso,
   }
@@ -118,6 +124,9 @@ function normalizeStored(raw) {
     demoAt: typeof raw.demoAt === 'string' ? raw.demoAt : '',
     demoEventId: String(raw.demoEventId || ''),
     conversationId: String(raw.conversationId || ''),
+    doNotContact: raw.doNotContact === true || String(raw.doNotContact || '').trim().toLowerCase() === 'true',
+    heardAboutUs: String(raw.heardAboutUs || '').trim(),
+    outcome: String(raw.outcome || '').trim(),
     createdAt: String(raw.createdAt || ''),
     updatedAt: String(raw.updatedAt || ''),
   }
@@ -242,6 +251,9 @@ export function updateProspectRecord(list, id, input, now = new Date()) {
     conversationId: list[index].conversationId,
     demoAt: list[index].demoAt,
     demoEventId: list[index].demoEventId,
+    doNotContact: list[index].doNotContact === true,
+    heardAboutUs: typeof list[index].heardAboutUs === 'string' ? list[index].heardAboutUs : '',
+    outcome: typeof list[index].outcome === 'string' ? list[index].outcome : '',
     createdAt: list[index].createdAt,
     updatedAt: nowIso(now),
   }
@@ -405,13 +417,35 @@ export function importRecords(existing, input, now = new Date()) {
   return { prospects, created, updated, emailsMerged }
 }
 
+function alertText(value, max) {
+  if (typeof value === 'number' && Number.isFinite(value)) value = String(value)
+  if (typeof value !== 'string') return ''
+  const text = value.trim()
+  return text ? text.slice(0, max) : ''
+}
+
+// True only for a real boolean or the string "true". A missing or "false" value is not an opt-out.
+function isDoNotContact(value) {
+  if (value === true) return true
+  return typeof value === 'string' && value.trim().toLowerCase() === 'true'
+}
+
 function callNote(alert) {
   const phone = String(alert.callback_number || '').trim()
+  const city = alertText(alert.city, 120)
+  const trade = alertText(alert.trade, 120)
+  const heardAboutUs = alertText(alert.heard_about_us, 200)
+  const outcome = alertText(alert.outcome, 300)
   const lines = ['Inbound call']
+  if (isDoNotContact(alert.do_not_contact)) lines.push('DO NOT CONTACT')
   if (alert.caller_name) lines.push(`Name: ${alert.caller_name}`)
   if (alert.business_name) lines.push(`Business: ${alert.business_name}`)
   if (phone) lines.push(`Phone: ${phone}`)
   if (alert.email) lines.push(`Email: ${alert.email}`)
+  if (city) lines.push(`City: ${city}`)
+  if (trade) lines.push(`Trade: ${trade}`)
+  if (heardAboutUs) lines.push(`Heard about us: ${heardAboutUs}`)
+  if (outcome) lines.push(`Outcome: ${outcome}`)
   if (alert.lead_temperature) lines.push(`Lead temperature: ${alert.lead_temperature}`)
   if (alert.is_lead === false || alert.is_lead === 'false') lines.push('Not flagged as a lead')
   if (alert.interest) lines.push(`Interest: ${alert.interest}`)
@@ -428,6 +462,11 @@ export function applyInbound(list, alert, now = new Date()) {
   const businessName = String(alert?.business_name || alert?.caller_name || 'Inbound caller').trim() || 'Inbound caller'
   const note = callNote(alert || {})
   const iso = nowIso(now)
+  const trade = alertText(alert?.trade, 120) || alertText(alert?.business_type, 120)
+  const city = alertText(alert?.city, 120)
+  const heardAboutUs = alertText(alert?.heard_about_us, 200)
+  const outcome = alertText(alert?.outcome, 300)
+  const doNotContact = isDoNotContact(alert?.do_not_contact)
 
   let index = -1
   if (key) index = list.findIndex((prospect) => phoneKey(prospect.phone) === key)
@@ -442,11 +481,17 @@ export function applyInbound(list, alert, now = new Date()) {
       current.businessName = String(alert.business_name).trim()
     }
     fillEmpty(current, {
-      trade: String(alert?.business_type || '').trim(),
+      trade,
+      city,
+      heardAboutUs,
       email: String(alert?.email || '').trim(),
       phone,
       source: INBOUND_SOURCE,
     })
+    // Latest call outcome replaces an older one. An empty outcome leaves the stored value.
+    if (outcome) current.outcome = outcome
+    // Once set, a later call that is not an opt-out must not clear this.
+    if (doNotContact) current.doNotContact = true
     if (conversationId && !current.conversationId) current.conversationId = conversationId
     const seen = conversationId && current.notes.includes(`Conversation: ${conversationId}`)
     if (!seen) current.notes = appendUnique(current.notes, note)
@@ -458,7 +503,11 @@ export function applyInbound(list, alert, now = new Date()) {
 
   const prospect = blankProspect(now)
   prospect.businessName = businessName
-  prospect.trade = String(alert?.business_type || '').trim()
+  prospect.trade = trade
+  prospect.city = city
+  prospect.heardAboutUs = heardAboutUs
+  prospect.outcome = outcome
+  prospect.doNotContact = doNotContact
   prospect.stage = 'new'
   prospect.source = INBOUND_SOURCE
   prospect.phone = phone
