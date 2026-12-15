@@ -1,3 +1,4 @@
+import { foundingPartnerFaq } from '@/content/founding-partner'
 import { GO_LIVE } from '@/content/offer-timing'
 import { costFaq, editsFaq, pageOneFaq, workingFaq } from '@/content/pricing'
 import { missedCallCalculator } from '@/content/missed-call'
@@ -250,8 +251,5 @@ export const homeFaqs = [
     q: 'Do you cover both sides of the state line?',
     a: 'Yes. FrontDesk is run from Olathe for the Kansas City metro, including Overland Park, Shawnee, Lenexa, Leawood, Prairie Village, Lee’s Summit, Independence, Liberty, and Blue Springs. Will is local. You can call him, and he can meet you.',
   },
-  {
-    q: 'What is the founding-client rate?',
-    a: 'The first five clients can ask about a founding-client rate on the demo. We do not publish that price. It is an offer, not a fourth plan, and it is not a discount we have invented a number for on this page.',
-  },
+  foundingPartnerFaq(),
 ]

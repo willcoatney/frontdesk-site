@@ -4,6 +4,8 @@ import { LeadFlow } from '@/components/trade/lead-flow'
 import { PlanCards } from '@/components/trade/plan-cards'
 import { SampleReport } from '@/components/trade/sample-report'
 import { FaqSchema, PricingOffers } from '@/components/trade/schema'
+import { FoundingPartner } from '@/components/trade/founding-partner'
+import { foundingPartnerFaq } from '@/content/founding-partner'
 import { SEO_EDIT_NOTE, seoScopeAnswer } from '@/data/plan-scope'
 import { costFaq, editsFaq, pageOneFaq, receptionistCostFaq, workingFaq } from '@/content/pricing'
 import { pageMeta } from '@/lib/page-meta'
@@ -36,6 +38,7 @@ const faqs = [
     q: 'Do you cover 816 and 913 numbers?',
     a: 'Yes. FrontDesk is run from Olathe and works on both sides of the state line. We forward the number already on the truck, the site, and the Google listing, whether it is 913 or 816. If you would rather add a local number, we can.',
   },
+  foundingPartnerFaq(),
   {
     q: 'What if my company does not fit a published plan?',
     a: 'Then the price is a custom quote after the 15-minute demo. We would rather say that than stretch a plan past what it includes.',
@@ -78,6 +81,7 @@ export default function PricingPage() {
             lede="Starter catches the lead. Pro finds, converts and tracks it. Growth grows it every month. None of them charge per minute."
           />
           <PlanCards />
+          <FoundingPartner />
           <SampleReport />
         </div>
       </section>

@@ -75,6 +75,7 @@ export const PLAN_BULLETS: Record<PlanId, readonly string[]> = {
     'Every call answered by an AI receptionist that takes a message and texts you the lead',
     'Missed-call text-back, so a call you could not take still gets a reply',
     'Every form request sent straight to your phone',
+    'Monthly summary: calls answered, missed calls texted back, and form requests',
     editsLine(starter.siteEditsPerMonth),
   ],
   pro: [

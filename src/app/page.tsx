@@ -8,6 +8,7 @@ import { PHONE, PHONE_HREF } from '@/components/trade/constants'
 import { ProductDemos } from '@/components/trade/demos'
 import { SiteFooter } from '@/components/trade/footer'
 import { FaqList } from '@/components/trade/faq'
+import { FoundingPartner } from '@/components/trade/founding-partner'
 import { LeadFlow } from '@/components/trade/lead-flow'
 import { BookDemo, CallWill } from '@/components/trade/links'
 import { PlanCards } from '@/components/trade/plan-cards'
@@ -382,14 +383,8 @@ export default function Page() {
               lede="Starter is $197 a month. Pro is $397 a month. Growth starts at $797 a month and is quoted up from there. Setup is one-time. This is the summary. The pricing page is the full version."
             />
             <PlanCards />
+            <FoundingPartner />
             <SampleReport />
-            <aside className={`${styles.card} mt-4 p-5`}>
-              <p className={styles.kicker}>First five clients</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#3C3832]">
-                You can ask about a founding-client rate on the demo. The price is not published here. It is an offer,
-                not a fourth plan.
-              </p>
-            </aside>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <SeePricing className="w-full sm:w-auto" />
               <BookDemo className="w-full sm:w-auto" />
