@@ -7,19 +7,21 @@ const trade: TradeConfig = {
   vehicle: 'van',
   keepDoing: 'on driveways',
   metadata: {
-    title: 'AI Receptionist for Mobile Detailing in KC | FrontDesk AI',
+    title: 'Mobile Detailing Website + AI Receptionist, KC | FrontDesk',
     description:
-      'AI receptionist for Kansas City mobile detailers. Answers while you are buffing a car. Maintenance details can sit in a band. Paint correction is a look.',
-    ogTitle: 'AI Receptionist for Mobile Detailing in KC | FrontDesk AI',
+      'Mobile Detailing website and AI receptionist for Kansas City. Get found on Google, turn visits into booked details, see every lead tracked. From $197/mo.',
+    ogTitle: 'Mobile Detailing Website + AI Receptionist, KC | FrontDesk',
     ogDescription:
-      'AI receptionist for Kansas City mobile detailers. Answers while you are buffing a car. Maintenance details can sit in a band. Paint correction is a look.',
+      'Mobile Detailing website and AI receptionist for Kansas City. Get found on Google, turn visits into booked details, see every lead tracked. From $197/mo.',
     ogImage: '/og/mobile-detailing.png',
-    ogAlt: 'FrontDesk AI for Kansas City mobile detailers: the phone is answered while you are on a driveway.',
+    ogAlt: 'A mobile detailing website in Kansas City that turns Google searches into booked details.',
   },
+  answeredHeading: 'The phone gets answered while you are on a driveway.',
+  offerTitle: 'Everything a mobile detailing company needs to turn a search into a booked job.',
   hero: {
     kicker: 'For Kansas City mobile detailers',
-    title: 'The phone gets answered while you are on a driveway.',
-    lede: 'The buffer is in your hand, the music is on, and the next customer is calling from their own driveway. Will builds the front office from Olathe. Starter takes the message and texts you the lead. Pro asks the vehicle, quotes a maintenance detail inside your bands, and books the arrival window. Growth adds the dashboard and is where a membership book starts to be visible.',
+    title: 'A mobile detailing website in Kansas City that turns Google searches into booked details.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for mobile detailers picks up while you are on a driveway. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   heroAside: {
     kicker: 'While the paint is wet',
@@ -206,7 +208,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for mobile detailers around Kansas City. You are on a driveway with a buffer in your hand when the next customer calls. They book the van that answers.',
-    'The demo is half an hour, on a detailing company, with your menu and the jobs you will not price until you see the paint. If it is not a fit, say so.',
+    'The demo is 15 minutes, on a detailing company, with your menu and the jobs you will not price until you see the paint. If it is not a fit, say so.',
   ],
   faqs: withSharedFaqs(
     [
@@ -232,7 +234,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it on a Saturday you are already booked.',
   finalBody:
-    'Thirty minutes with Will. A detailing menu on the screen, your driveway rules in the conversation. If it is not a fit, you still leave knowing what the missed bookings are worth.',
+    'Fifteen minutes with Will. A detailing menu on the screen, your driveway rules in the conversation. If it is not a fit, you still leave knowing what the missed bookings are worth.',
 }
 
 export default trade

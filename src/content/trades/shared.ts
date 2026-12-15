@@ -1,3 +1,4 @@
+import { GO_LIVE } from '@/content/offer-timing'
 import { costFaq, editsFaq } from '../pricing'
 import type { CalculatorConfig, Stat } from './types'
 
@@ -47,7 +48,7 @@ export function phoneFaq(vehicle: string) {
 export function setupFaq(keepDoing: string) {
   return {
     q: 'How long does setup take?',
-    a: `Plan on about two weeks to be live. That covers the demo, the rules for how calls should be handled, the website, test calls you listen to, and the first days of real calls while we tighten the wording. You keep ${keepDoing} while that happens.`,
+    a: `Plan on ${GO_LIVE} to be live. That covers the demo, the rules for how calls should be handled, the website, test calls you listen to, and the first days of real calls while we tighten the wording. You keep ${keepDoing} while that happens.`,
   }
 }
 

@@ -7,19 +7,21 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'on the roof',
   metadata: {
-    title: 'AI Receptionist for Roofing Companies in KC | FrontDesk AI',
+    title: 'Roofing Website + AI Receptionist, Kansas City | FrontDesk',
     description:
-      'AI receptionist for Kansas City roofing companies. After hail, the line takes the address and the leak. No invented replacement price or insurance number.',
-    ogTitle: 'AI Receptionist for Roofing Companies in KC | FrontDesk AI',
+      'Roofing website and AI receptionist for Kansas City. Get found on Google, turn visits into booked inspections, see every lead tracked. From $197/mo.',
+    ogTitle: 'Roofing Website + AI Receptionist, Kansas City | FrontDesk',
     ogDescription:
-      'AI receptionist for Kansas City roofing companies. After hail, the line takes the address and the leak. No invented replacement price or insurance number.',
+      'Roofing website and AI receptionist for Kansas City. Get found on Google, turn visits into booked inspections, see every lead tracked. From $197/mo.',
     ogImage: '/og/roofing.png',
-    ogAlt: 'FrontDesk AI for Kansas City roofers: the phone is answered while you are on the roof, including after hail.',
+    ogAlt: 'A roofing website in Kansas City that turns Google searches into booked inspections.',
   },
+  answeredHeading: 'The phone gets answered while you are on the roof.',
+  offerTitle: 'Everything a roofing company needs to turn a search into a booked job.',
   hero: {
-    kicker: 'For Kansas City roofers',
-    title: 'The phone gets answered while you are on the roof.',
-    lede: 'You are on a slope, or the hail just came through Overland Park and Lee’s Summit and the phone will not stop. Will builds the front office from Olathe, for 913 and 816 numbers. Starter takes the message and texts you the lead. Pro books the inspection. Neither one invents a replacement price, an insurance payout, or a “free roof.”',
+    kicker: 'For Kansas City roofing companies',
+    title: 'A roofing website in Kansas City that turns Google searches into booked inspections.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for roofing picks up while you are on the roof. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   heroAside: {
     kicker: 'Hail season, and the ordinary Tuesdays',
@@ -203,7 +205,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for roofers around Kansas City. You are on a roof when the next homeowner calls, and after hail you are on a roof while a lot of them call. They book the company that answers. I am in Olathe, and the work is for both 913 and 816.',
-    'The demo is half an hour, on a roofing company, with the rule that a roof is priced after someone sees it. If it is not a fit, say so. I would rather you hear the line refuse a bad price than sit through a pitch.',
+    'The demo is 15 minutes, on a roofing company, with the rule that a roof is priced after someone sees it. If it is not a fit, say so. I would rather you hear the line refuse a bad price than sit through a pitch.',
   ],
   faqs: withSharedFaqs(
     [
@@ -233,7 +235,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it before the next storm week.',
   finalBody:
-    'Thirty minutes with Will in Olathe. A roofing company on the screen, and the rule that the roof is priced after someone sees it. If it is not a fit, you still leave knowing what the missed inspections are worth.',
+    'Fifteen minutes with Will in Olathe. A roofing company on the screen, and the rule that the roof is priced after someone sees it. If it is not a fit, you still leave knowing what the missed inspections are worth.',
 }
 
 export default trade

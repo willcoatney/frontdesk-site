@@ -7,19 +7,21 @@ const trade: TradeConfig = {
   vehicle: 'truck',
   keepDoing: 'on the tools',
   metadata: {
-    title: 'AI Receptionist for Handymen in Kansas City | FrontDesk AI',
+    title: 'Handyman Website + AI Receptionist, Kansas City | FrontDesk',
     description:
-      'AI receptionist for Kansas City handymen. The line answers while you are under a sink or on a drywall patch. Small jobs can sit in a band. Built in Olathe.',
-    ogTitle: 'AI Receptionist for Handymen in Kansas City | FrontDesk AI',
+      'Handyman website and AI receptionist for Kansas City. Get found on Google, turn visits into booked jobs, see every lead tracked. From $197/mo.',
+    ogTitle: 'Handyman Website + AI Receptionist, Kansas City | FrontDesk',
     ogDescription:
-      'AI receptionist for Kansas City handymen. The line answers while you are under a sink or on a drywall patch. Small jobs can sit in a band. Built in Olathe.',
+      'Handyman website and AI receptionist for Kansas City. Get found on Google, turn visits into booked jobs, see every lead tracked. From $197/mo.',
     ogImage: '/og/handyman.png',
-    ogAlt: 'FrontDesk AI for Kansas City handymen: the phone is answered while you are mid-repair.',
+    ogAlt: 'A handyman website in Kansas City that turns Google searches into booked jobs.',
   },
+  answeredHeading: 'The punch list can wait. The phone should not.',
+  offerTitle: 'Everything a handyman needs to turn a search into a booked job.',
   hero: {
     kicker: 'For Kansas City handymen',
-    title: 'The punch list can wait. The phone should not.',
-    lede: 'You are under a sink, holding a fixture, or halfway through a drywall patch. There is no office. Will builds the front office from Olathe. Starter takes the message and texts you the lead. Pro quotes the small jobs inside your bands and books the visit. Growth adds a dashboard for the lists that turn into the next call.',
+    title: 'A handyman website in Kansas City that turns Google searches into booked jobs.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for handymen picks up while you are mid-repair. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   heroAside: {
     kicker: 'One person, both hands full',
@@ -206,7 +208,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for handymen around Kansas City. You are under a sink or on a patch when the next list calls. There is no one in an office. They call the next person who answers.',
-    'The demo is half an hour, on a handyman company, with the visits you will price from a list and the ones you will only price in the driveway. If it is not a fit, say so.',
+    'The demo is 15 minutes, on a handyman company, with the visits you will price from a list and the ones you will only price in the driveway. If it is not a fit, say so.',
   ],
   faqs: withSharedFaqs(
     [
@@ -232,7 +234,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it on a list you are already in the middle of.',
   finalBody:
-    'Thirty minutes with Will. A handyman company on the screen, your bands and the jobs you do not take. If it is not a fit, you still leave knowing what the missed calls are worth.',
+    'Fifteen minutes with Will. A handyman company on the screen, your bands and the jobs you do not take. If it is not a fit, you still leave knowing what the missed calls are worth.',
 }
 
 export default trade

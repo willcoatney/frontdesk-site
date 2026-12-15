@@ -7,19 +7,21 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'painting',
   metadata: {
-    title: 'AI Receptionist for Painters in Kansas City | FrontDesk AI',
+    title: 'Painter Website + AI Receptionist, Kansas City | FrontDesk',
     description:
-      'AI receptionist for Kansas City painters. The line answers on a ladder or while cutting in. Straightforward rooms can sit in a band. Bad walls get a walk.',
-    ogTitle: 'AI Receptionist for Painters in Kansas City | FrontDesk AI',
+      'Painter website and AI receptionist for Kansas City. Get found on Google, turn visits into booked estimates, see every lead tracked. From $197/mo.',
+    ogTitle: 'Painter Website + AI Receptionist, Kansas City | FrontDesk',
     ogDescription:
-      'AI receptionist for Kansas City painters. The line answers on a ladder or while cutting in. Straightforward rooms can sit in a band. Bad walls get a walk.',
+      'Painter website and AI receptionist for Kansas City. Get found on Google, turn visits into booked estimates, see every lead tracked. From $197/mo.',
     ogImage: '/og/painters.png',
-    ogAlt: 'FrontDesk AI for Kansas City painters: the phone is answered while the brush is in your hand.',
+    ogAlt: 'A painter website in Kansas City that turns Google searches into booked estimates.',
   },
+  answeredHeading: 'The phone gets answered while the brush is in your hand.',
+  offerTitle: 'Everything a painting company needs to turn a search into a booked job.',
   hero: {
     kicker: 'For Kansas City painters',
-    title: 'The phone gets answered while the brush is in your hand.',
-    lede: 'You are on a ladder or cutting in a line, and the next estimate is calling someone who picks up. Will builds the front office from Olathe. Starter takes the message and texts you the lead. Pro asks about rooms, ceilings, and condition, quotes inside your bands, and books the walk when the walls are a mess. Growth adds the dashboard.',
+    title: 'A painter website in Kansas City that turns Google searches into booked estimates.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for painters picks up while the brush is in your hand. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   heroAside: {
     kicker: 'While the wall is wet',
@@ -197,7 +199,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for painters around Kansas City. You are on a ladder or cutting in when the next estimate calls. They do not leave a voicemail. They book the painter who answers.',
-    'The demo is half an hour, on a painting company, with the rooms you will price from a description and the jobs you will only price in person. If it is not a fit, say so.',
+    'The demo is 15 minutes, on a painting company, with the rooms you will price from a description and the jobs you will only price in person. If it is not a fit, say so.',
   ],
   faqs: withSharedFaqs(
     [
@@ -223,7 +225,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it on a wall you are already painting.',
   finalBody:
-    'Thirty minutes with Will. A painting company on the screen, your bands and your walk rules in the conversation. If it is not a fit, you still leave knowing what the missed estimates are worth.',
+    'Fifteen minutes with Will. A painting company on the screen, your bands and your walk rules in the conversation. If it is not a fit, you still leave knowing what the missed estimates are worth.',
 }
 
 export default trade

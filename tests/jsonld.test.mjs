@@ -127,9 +127,13 @@ test('HVAC and roofing H1s are unique and trade-specific', () => {
   const hvac = h1Text(readFileSync(pagePath(files, 'hvac'), 'utf8'), pagePath(files, 'hvac'))
   const roofing = h1Text(readFileSync(pagePath(files, 'roofing'), 'utf8'), pagePath(files, 'roofing'))
 
-  assert.equal(hvac, 'The phone gets answered while you are in the attic.')
-  assert.equal(roofing, 'The phone gets answered while you are on the roof.')
+  assert.equal(hvac, 'An HVAC website in Kansas City that turns Google searches into booked service calls.')
+  assert.equal(roofing, 'A roofing website in Kansas City that turns Google searches into booked inspections.')
   assert.notEqual(hvac, roofing)
+  const hvacHtml = readFileSync(pagePath(files, 'hvac'), 'utf8')
+  const roofingHtml = readFileSync(pagePath(files, 'roofing'), 'utf8')
+  assert.match(hvacHtml, /The phone gets answered while you are in the attic/)
+  assert.match(roofingHtml, /The phone gets answered while you are on the roof/)
 })
 
 test('keyword pages keep FAQ schema and add Service plus LocalBusiness', () => {

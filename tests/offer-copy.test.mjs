@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import test from 'node:test'
+
+const SRC = new URL('../src/', import.meta.url)
+
+function files(dir, found = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name)
+    if (entry.isDirectory()) files(path, found)
+    else if (/\.(ts|tsx)$/.test(entry.name)) found.push(path)
+  }
+  return found
+}
+
+test('prices stay on the published plans', () => {
+  const pricing = readFileSync(new URL('../src/content/pricing.ts', import.meta.url), 'utf8')
+  assert.match(pricing, /price: 197/)
+  assert.match(pricing, /price: 397/)
+  assert.match(pricing, /price: 797/)
+  assert.match(pricing, /setup: 297/)
+  assert.match(pricing, /setup: 497/)
+  assert.match(pricing, /setup: 997/)
+})
+
+test('plan scope uses the SEO brief quantities', () => {
+  const scope = readFileSync(new URL('../src/data/plan-scope.ts', import.meta.url), 'utf8')
+  assert.match(scope, /pagesOptimized: 1/)
+  assert.match(scope, /pagesAtLaunch: 6/)
+  assert.match(scope, /pagesRefreshedPerQuarter: 2/)
+  assert.match(scope, /googlePostsPerMonth: 2/)
+  assert.match(scope, /keywordsResearched: 25/)
+  assert.match(scope, /keywordsTracked: 10/)
+  assert.match(scope, /pagesAtLaunch: 10/)
+  assert.match(scope, /googlePostsPerMonth: 4/)
+  assert.match(scope, /websitePostsPerMonth: 2/)
+  assert.match(scope, /serviceAreaPagesAtLaunch: 3/)
+  assert.match(scope, /citationsFirst90Days: 25/)
+  assert.match(scope, /linkOutreachAttemptsPerMonth: 3/)
+  assert.match(scope, /strategyCallMinutes: 30/)
+})
+
+test('demo length and go-live live in the draft timing file', () => {
+  const timing = readFileSync(new URL('../src/content/offer-timing.ts', import.meta.url), 'utf8')
+  assert.match(timing, /DRAFT pending Will/)
+  assert.match(timing, /DEMO_MINUTES = 15/)
+  assert.match(timing, /GO_LIVE = 'about two weeks'/)
+})
+
+test('body copy does not keep the old demo or go-live answers', () => {
+  const banned = [/30-minute/i, /thirty minutes/i, /half an hour/i, /about a week/i]
+  for (const file of files(SRC.pathname)) {
+    const text = readFileSync(file, 'utf8')
+    for (const pattern of banned) {
+      assert.equal(pattern.test(text), false, `${file} still matches ${pattern}`)
+    }
+  }
+})
+
+test('llms.txt copy has no dollar amounts', () => {
+  const llms = readFileSync(new URL('../src/content/llms.ts', import.meta.url), 'utf8')
+  assert.equal(/\$\d/.test(llms), false)
+})

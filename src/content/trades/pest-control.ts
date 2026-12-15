@@ -7,19 +7,21 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'on routes',
   metadata: {
-    title: 'AI Receptionist for Pest Control in KC | FrontDesk AI',
+    title: 'Pest Control Website + AI Receptionist, Kansas City | FrontDesk',
     description:
-      'AI receptionist for Kansas City pest control companies. The line answers in a crawlspace. General pest can sit in a band. Termites are an inspection.',
-    ogTitle: 'AI Receptionist for Pest Control in KC | FrontDesk AI',
+      'Pest Control website and AI receptionist for Kansas City. Get found on Google, turn visits into booked visits, see every lead tracked. From $197/mo.',
+    ogTitle: 'Pest Control Website + AI Receptionist, Kansas City | FrontDesk',
     ogDescription:
-      'AI receptionist for Kansas City pest control companies. The line answers in a crawlspace. General pest can sit in a band. Termites are an inspection.',
+      'Pest Control website and AI receptionist for Kansas City. Get found on Google, turn visits into booked visits, see every lead tracked. From $197/mo.',
     ogImage: '/og/pest-control.png',
-    ogAlt: 'FrontDesk AI for Kansas City pest control: the phone is answered while you are under the house.',
+    ogAlt: 'A pest control website in Kansas City that turns Google searches into booked service visits.',
   },
+  answeredHeading: 'The phone gets answered while you are under the house.',
+  offerTitle: 'Everything a pest control company needs to turn a search into a booked job.',
   hero: {
     kicker: 'For Kansas City pest control companies',
-    title: 'The phone gets answered while you are under the house.',
-    lede: 'You are in a crawlspace or treating a kitchen, and a homeowner with ants will call the next company that picks up. Will builds the front office from Olathe. Starter takes the message and texts you the lead. Pro asks the pest, quotes an initial visit inside your bands, and can describe the plan you actually sell. Growth adds the dashboard. Termite prices wait until an inspection.',
+    title: 'A pest control website in Kansas City that turns Google searches into booked service visits.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for pest control picks up while you are under the house. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   heroAside: {
     kicker: 'While you are in the crawlspace',
@@ -206,7 +208,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for pest control owners around Kansas City. You are in a crawlspace or a kitchen when the next customer calls. They do not wait. They book the company that answers.',
-    'The demo is half an hour, on a pest company, with your initial bands and the pests you will not price before an inspection. If it is not a fit, say so.',
+    'The demo is 15 minutes, on a pest company, with your initial bands and the pests you will not price before an inspection. If it is not a fit, say so.',
   ],
   faqs: withSharedFaqs(
     [
@@ -232,7 +234,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it on a route you are already running.',
   finalBody:
-    'Thirty minutes with Will. A pest company on the screen, your bands and the inspections you will not price early. If it is not a fit, you still leave knowing what the missed calls are worth.',
+    'Fifteen minutes with Will. A pest company on the screen, your bands and the inspections you will not price early. If it is not a fit, you still leave knowing what the missed calls are worth.',
 }
 
 export default trade

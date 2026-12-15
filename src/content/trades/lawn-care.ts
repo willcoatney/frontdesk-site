@@ -7,19 +7,21 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'mowing',
   metadata: {
-    title: 'AI Receptionist for Lawn Care in Kansas City | FrontDesk AI',
+    title: 'Lawn Care Website + AI Receptionist, Kansas City | FrontDesk',
     description:
-      'AI receptionist for Kansas City lawn care companies. The line answers while you mow. Mow routes can sit in a band. Landscape installs are a walk.',
-    ogTitle: 'AI Receptionist for Lawn Care in Kansas City | FrontDesk AI',
+      'Lawn Care website and AI receptionist for Kansas City. Get found on Google, turn visits into booked routes, see every lead tracked. From $197/mo.',
+    ogTitle: 'Lawn Care Website + AI Receptionist, Kansas City | FrontDesk',
     ogDescription:
-      'AI receptionist for Kansas City lawn care companies. The line answers while you mow. Mow routes can sit in a band. Landscape installs are a walk.',
+      'Lawn Care website and AI receptionist for Kansas City. Get found on Google, turn visits into booked routes, see every lead tracked. From $197/mo.',
     ogImage: '/og/lawn-care.png',
-    ogAlt: 'FrontDesk AI for Kansas City lawn care: the phone is answered while you are on the mower.',
+    ogAlt: 'A lawn care website in Kansas City that turns Google searches into booked routes.',
   },
+  answeredHeading: 'The phone gets answered while you are on the mower.',
+  offerTitle: 'Everything a lawn care company needs to turn a search into a booked job.',
   hero: {
-    kicker: 'For Kansas City lawn companies',
-    title: 'The phone gets answered while you are on the mower.',
-    lede: 'Ear protection on, a route to finish before the rain, and a new lawn calling the next truck. Will builds the front office from Olathe. Starter takes the message and texts you the lead. Pro asks the lot, quotes a mow inside your bands, and books the first visit. Growth adds the dashboard for the route.',
+    kicker: 'For Kansas City lawn care companies',
+    title: 'A lawn care website in Kansas City that turns Google searches into booked routes.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for lawn care picks up while you are on the mower. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   heroAside: {
     kicker: 'While the mower is running',
@@ -206,7 +208,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for lawn companies around Kansas City. You are on a mower, with the hearing protection on, when the next lawn calls. They hire the truck that answers.',
-    'The demo is half an hour, on a lawn company, with your mow bands and the jobs you will only price in the yard. If it is not a fit, say so.',
+    'The demo is 15 minutes, on a lawn company, with your mow bands and the jobs you will only price in the yard. If it is not a fit, say so.',
   ],
   faqs: withSharedFaqs(
     [
@@ -232,7 +234,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it on a route you are already running.',
   finalBody:
-    'Thirty minutes with Will. A lawn company on the screen, your mow bands and your walk rules. If it is not a fit, you still leave knowing what the missed lawns are worth.',
+    'Fifteen minutes with Will. A lawn company on the screen, your mow bands and your walk rules. If it is not a fit, you still leave knowing what the missed lawns are worth.',
 }
 
 export default trade

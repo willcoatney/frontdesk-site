@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: 'Do you have a reply rate for the text?',
-    a: 'No. We are not publishing a text-back reply rate, a conversion rate, or a claim that a text recovers the same jobs as a live answer. The calculator on this page does not measure that. It is an illustrative model of missed contacts, with a booking assumption you can read in the math.',
+    a: 'No. We are not publishing a text-back reply rate, a conversion rate, or a claim that a text recovers the same jobs as a live answer. The calculator on this page does not measure that. It is an illustrative model of missed contacts, with a booking assumption you can read in the math. Reply rate: [placeholder needing real data].',
   },
   {
     q: 'What does the calculator assume?',
@@ -38,12 +38,12 @@ const faqs = [
 
 export const metadata = pageMeta({
   path: PATH,
-  title: 'Missed-call text-back for Kansas City service businesses — FrontDesk AI',
+  title: 'Missed-Call Text-Back for Kansas City Businesses | FrontDesk',
   description:
-    'When a call goes unanswered, FrontDesk can text the caller back. Starter includes it at $197 a month. The calculator on this page is illustrative. It is not a reply-rate study.',
-  ogTitle: 'The call you missed can text back.',
+    'Turn a missed call into a lead with an automatic text back. Included on every FrontDesk plan from $197/mo. Built in Olathe for Kansas City businesses.',
+  ogTitle: 'Missed-Call Text-Back for Kansas City Businesses | FrontDesk',
   ogDescription:
-    'Missed-call text-back is on every FrontDesk plan, starting at $197 a month. The calculator is illustrative, not a conversion study.',
+    'Turn a missed call into a lead with an automatic text back. Included on every FrontDesk plan from $197/mo. Built in Olathe for Kansas City businesses.',
   ogImage: '/og/missed-call-text-back.png',
   ogAlt: 'FrontDesk AI missed-call text-back: an unanswered call can get a text instead of a dead end.',
 })
@@ -53,8 +53,8 @@ export default function MissedCallPage() {
     <PaperPage
       currentHref={PATH}
       kicker="Missed-call text-back"
-      title="The call you could not take can still get a text."
-      lede="You are on a job, the phone rings, and the caller gets voicemail. Missed-call text-back sends them a text so the lead is not a dead end. It is included on Starter at $197 a month, and on Pro and Growth. We are not claiming a reply rate for that text."
+      title="Missed-call text-back: turn the call you could not take into a lead."
+      lede="Someone finds you on Google, taps your number, and you are on a job. Without a reply they call the next company. With missed-call text-back, they get a text right away and the lead stays alive. It is included on Starter at $197 a month, and on Pro and Growth. We do not publish a reply rate for the text, because we do not have one yet."
       schema={
         <>
           <FaqSchema path={PATH} faqs={faqs} />
@@ -71,15 +71,15 @@ export default function MissedCallPage() {
         <div className="mx-auto max-w-6xl">
           <PaperHeading
             kicker="What it is"
-            title="A text after the missed call. Not a magic close rate."
-            lede="The voice line still answers when it can. The text is what goes out when it cannot. Starter takes a message and texts you the lead. Pro and Growth can quote and book on the calls they do answer. None of that is a published conversion percentage."
+            title="A reply to every missed call, so the lead is not a dead end."
+            lede="The voice line still answers when it can. The text is what goes out when it cannot. Starter takes a message and texts you the lead. Pro and Growth can quote and book on the calls they do answer."
           />
           <dl className="mt-8 grid gap-3 sm:grid-cols-3">
             {[
               {
                 stat: '62%',
                 label: 'of calls in one small-business study did not reach a live person',
-                context: UNANSWERED_STUDY,
+                context: `${UNANSWERED_STUDY} This is step 3 of the lead flow: your Google profile and website bring the call in, and the text-back makes sure it is not lost.`,
               },
               {
                 stat: 'Next',

@@ -7,19 +7,21 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'climbing',
   metadata: {
-    title: 'AI Receptionist for Tree Service in KC | FrontDesk AI',
+    title: 'Tree Service Website + AI Receptionist, Kansas City | FrontDesk',
     description:
-      'AI receptionist for Kansas City tree service companies. The line answers while you are in a bucket or running a saw. Removals are booked as a look.',
-    ogTitle: 'AI Receptionist for Tree Service in KC | FrontDesk AI',
+      'Tree Service website and AI receptionist for Kansas City. Get found on Google, turn visits into booked estimates, see every lead tracked. From $197/mo.',
+    ogTitle: 'Tree Service Website + AI Receptionist, Kansas City | FrontDesk',
     ogDescription:
-      'AI receptionist for Kansas City tree service companies. The line answers while you are in a bucket or running a saw. Removals are booked as a look.',
+      'Tree Service website and AI receptionist for Kansas City. Get found on Google, turn visits into booked estimates, see every lead tracked. From $197/mo.',
     ogImage: '/og/tree-service.png',
-    ogAlt: 'FrontDesk AI for Kansas City tree service: the phone is answered while you are in the tree.',
+    ogAlt: 'A tree service website in Kansas City that turns Google searches into booked estimates.',
   },
+  answeredHeading: 'The phone gets answered while you are in the tree.',
+  offerTitle: 'Everything a tree service needs to turn a search into a booked job.',
   hero: {
-    kicker: 'For Kansas City tree companies',
-    title: 'The phone gets answered while you are in the tree.',
-    lede: 'You are in a bucket, or the saw is running, and a homeowner with a limb on the garage is not leaving a voicemail. Will builds the front office from Olathe. Starter takes the message and texts you the lead. Pro books the climb assessment and quotes only the small jobs you have priced in advance. Growth adds the dashboard.',
+    kicker: 'For Kansas City tree service companies',
+    title: 'A tree service website in Kansas City that turns Google searches into booked estimates.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for tree service picks up while you are in the tree. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   heroAside: {
     kicker: 'While you are aloft',
@@ -199,7 +201,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for tree companies around Kansas City. You are in a bucket or the saw is running when the next customer calls. They do not wait. They call the next truck that answers.',
-    'The demo is half an hour, on a tree company, with the jobs you will price on the phone and the jobs you will not. If it is not a fit, say so.',
+    'The demo is 15 minutes, on a tree company, with the jobs you will price on the phone and the jobs you will not. If it is not a fit, say so.',
   ],
   faqs: withSharedFaqs(
     [
@@ -225,7 +227,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it on a day you are already in the air.',
   finalBody:
-    'Thirty minutes with Will. A tree company on the screen, your climb rules in the conversation. If it is not a fit, you still leave knowing what the missed calls are worth.',
+    'Fifteen minutes with Will. A tree company on the screen, your climb rules in the conversation. If it is not a fit, you still leave knowing what the missed calls are worth.',
 }
 
 export default trade

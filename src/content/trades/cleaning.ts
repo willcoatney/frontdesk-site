@@ -7,20 +7,21 @@ const trade: TradeConfig = {
   vehicle: 'vans',
   keepDoing: 'cleaning',
   metadata: {
-    title: 'AI Receptionist for Cleaning Companies in KC | FrontDesk AI',
+    title: 'Cleaning Website + AI Receptionist, Kansas City | FrontDesk',
     description:
-      'AI receptionist for Kansas City cleaning companies. The line answers while you are in a house. Starter takes the message. Pro quotes and books.',
-    ogTitle: 'AI Receptionist for Cleaning Companies in KC | FrontDesk AI',
+      'Cleaning website and AI receptionist for Kansas City. Get found on Google, turn visits into booked cleans, see every lead tracked. From $197/mo.',
+    ogTitle: 'Cleaning Website + AI Receptionist, Kansas City | FrontDesk',
     ogDescription:
-      'AI receptionist for Kansas City cleaning companies. The line answers while you are in a house. Starter takes the message. Pro quotes and books.',
+      'Cleaning website and AI receptionist for Kansas City. Get found on Google, turn visits into booked cleans, see every lead tracked. From $197/mo.',
     ogImage: '/og/cleaning.png',
-    ogAlt:
-      'FrontDesk AI for cleaning companies: more booked cleans, without hiring a receptionist. Every call and message answered instantly.',
+    ogAlt: 'A cleaning company website in Kansas City that turns Google searches into booked cleans.',
   },
+  answeredHeading: 'More booked cleans, without hiring a receptionist.',
+  offerTitle: 'Everything a cleaning company needs to turn a search into a booked job.',
   hero: {
     kicker: 'For Kansas City cleaning companies',
-    title: 'More booked cleans, without hiring a receptionist.',
-    lede: 'Will builds the front office from Olathe. A site for the services you sell, and a voice line that answers while you are in a house. Starter takes the message and texts you the lead. Pro quotes and books, with chat, text, and a GoHighLevel pipeline. Growth adds the crew dashboard.',
+    title: 'A cleaning company website in Kansas City that turns Google searches into booked cleans.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for cleaning companies picks up while the crew is in a house. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   film: {
     src: '/videos/frontdesk-cleaning-v2-film.mp4',
@@ -210,7 +211,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for cleaning company owners around Kansas City. You are usually in a house, or on a floor, when the next customer calls. They do not leave a voicemail. They call the next company.',
-    'The demo is half an hour, on a cleaning company, with your services and your crews. If it is not a fit, say so. I would rather you know what the missed calls are worth than sit through a pitch.',
+    'The demo is 15 minutes, on a cleaning company, with your services and your crews. If it is not a fit, say so. I would rather you know what the missed calls are worth than sit through a pitch.',
   ],
   faqs: withSharedFaqs(
     [
@@ -236,7 +237,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it on your routes.',
   finalBody:
-    'Thirty minutes with Will. A cleaning company on the screen, your services in the conversation. If it is not a fit, you still leave knowing what the missed calls are worth.',
+    'Fifteen minutes with Will. A cleaning company on the screen, your services in the conversation. If it is not a fit, you still leave knowing what the missed calls are worth.',
 }
 
 export default trade
