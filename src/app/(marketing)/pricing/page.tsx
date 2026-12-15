@@ -4,7 +4,7 @@ import { LeadFlow } from '@/components/trade/lead-flow'
 import { PlanCards } from '@/components/trade/plan-cards'
 import { SampleReport } from '@/components/trade/sample-report'
 import { FaqSchema, PricingOffers } from '@/components/trade/schema'
-import { seoScopeAnswer } from '@/data/plan-scope'
+import { SEO_EDIT_NOTE, seoScopeAnswer } from '@/data/plan-scope'
 import { costFaq, editsFaq, pageOneFaq, receptionistCostFaq, workingFaq } from '@/content/pricing'
 import { pageMeta } from '@/lib/page-meta'
 
@@ -94,7 +94,7 @@ export default function PricingPage() {
             <li>No paid links, link networks, or link swaps. Outreach is the deliverable. A placement is not guaranteed.</li>
             <li>No ad management, social media management, video, or photo shoots.</li>
             <li>Extra posts or pages past the counts on the card are quoted before the work starts.</li>
-            <li>Edits past the monthly allowance are billed hourly or quoted before the work starts. Whether the SEO and content work on the card counts against that allowance is [DRAFT pending Will].</li>
+            <li>Edits past the monthly allowance are billed hourly or quoted before the work starts. {SEO_EDIT_NOTE}</li>
             <li>Google Business Profile suspensions, reinstatements, and Google’s verification timing are outside our control.</li>
             <li>If the company sits outside these three plans, the price is a custom quote after the demo.</li>
           </ul>

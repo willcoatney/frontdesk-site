@@ -73,6 +73,8 @@ Kansas City metro, both sides of the state line (913 and 816). Built and run fro
 - Missed-call text-back on every plan. Chat and two-way text are on Pro and Growth.
 - Call and form tracking with a monthly report on Pro and Growth. Starter texts every lead. No ranking report.
 - GoHighLevel CRM with pipeline and review requests on Pro and Growth. Growth adds automated review requests after a finished job, citations, link outreach with no placement guarantee, and a monthly strategy call.
+- Growth includes 2 website posts a month, written by FrontDesk, plus 4 Google posts a month.
+- Site edits: up to 2 a month on Starter, up to 5 a month on Pro and Growth. SEO work doesn't count toward the monthly edit limit. Edits past the allowance are quoted before the work starts.
 - Custom dashboard on Growth, fed by the voice line and the CRM.
 
 Plan quantities are on ${SITE}/pricing. Prices are on that page and are not repeated here.

@@ -1,4 +1,4 @@
-import { PLAN_BULLETS, PLAN_TAGLINE, type PlanId } from '@/data/plan-scope'
+import { PLAN_BULLETS, PLAN_TAGLINE, SEO_EDIT_NOTE, type PlanId } from '@/data/plan-scope'
 import { DEMO_LABEL } from '@/content/offer-timing'
 
 export type Plan = {
@@ -115,6 +115,6 @@ export function costFaq() {
 export function editsFaq() {
   return {
     q: 'What if I need more site edits than the plan includes?',
-    a: 'Starter includes up to 2 site edits a month. Pro and Growth include up to 5. Edits beyond that allowance are billed hourly or quoted before the work starts.',
+    a: `Starter includes up to 2 site edits a month. Pro and Growth include up to 5. Edits beyond that allowance are billed hourly or quoted before the work starts. ${SEO_EDIT_NOTE}`,
   }
 }

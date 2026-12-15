@@ -3,9 +3,17 @@
  * Prices stay in src/content/pricing.ts. Change a quantity here and the
  * rendered line changes with it.
  *
- * Source: SEO brief section 3 (Dec 14, 2026). Section 5 questions are still
- * open for Will. These figures are the working scope until he answers them.
+ * Source: SEO brief section 3 (Dec 14, 2026). Will answered two of those
+ * questions on Dec 15, 2026: FrontDesk writes Growth's website posts, and
+ * SEO work does not count toward the monthly edit limit.
  */
+
+/** Public sentence. SEO and the posts on the card are outside the edit cap. */
+export const SEO_EDIT_NOTE = "SEO work doesn't count toward your monthly edit limit."
+
+function editsLine(n: number) {
+  return `Up to ${n} site edits a month. ${SEO_EDIT_NOTE}`
+}
 
 export const PLAN_IDS = ['starter', 'pro', 'growth'] as const
 
@@ -59,7 +67,7 @@ export const PLAN_BULLETS: Record<PlanId, readonly string[]> = {
     'Every call answered by an AI receptionist that takes a message and texts you the lead',
     'Missed-call text-back, so a call you could not take still gets a reply',
     'Every form request sent straight to your phone',
-    `Up to ${starter.siteEditsPerMonth} site edits a month`,
+    editsLine(starter.siteEditsPerMonth),
   ],
   pro: [
     `Up to ${pro.pagesAtLaunch} pages with internal links and FAQ schema, ${pro.pagesRefreshedPerQuarter} pages refreshed per quarter`,
@@ -68,11 +76,11 @@ export const PLAN_BULLETS: Record<PlanId, readonly string[]> = {
     'An AI receptionist that quotes inside your bands and books the window, plus chat and text',
     'GoHighLevel CRM with pipeline and review requests',
     'Monthly report of calls, forms, booked appointments, and Google profile actions',
-    `Up to ${pro.siteEditsPerMonth} site edits a month`,
+    editsLine(pro.siteEditsPerMonth),
   ],
   growth: [
     `Up to ${growth.pagesAtLaunch} pages, ${growth.pagesRefreshedPerQuarter} refreshed per quarter`,
-    `${growth.googlePostsPerMonth} Google posts/month and ${growth.websitePostsPerMonth} website posts/month`,
+    `${growth.googlePostsPerMonth} Google posts/month, plus ${growth.websitePostsPerMonth} website posts/month, written by FrontDesk`,
     `${growth.serviceAreaPagesAtLaunch} service-area pages at launch, then ${growth.serviceAreaPagesPerMonth}/month`,
     `${growth.citationsFirst90Days} citations in the first 90 days`,
     `Up to ${growth.linkOutreachAttemptsPerMonth} link outreach attempts/month (no paid links, no placement guarantee)`,
@@ -81,6 +89,7 @@ export const PLAN_BULLETS: Record<PlanId, readonly string[]> = {
     'Automated review requests after each finished job',
     'Custom dashboard fed by the voice line and the CRM',
     `${growth.strategyCallMinutes}-minute strategy call monthly`,
+    editsLine(growth.siteEditsPerMonth),
     'Priority support and turnaround',
   ],
 }
