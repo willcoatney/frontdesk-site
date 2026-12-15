@@ -32,6 +32,12 @@ const rows: { topic: string; front: string; service: string }[] = [
       'Usually a monthly fee, a per-minute fee, or both. We do not list their rates. We also do not claim FrontDesk is always the cheaper option. Compare the invoice you were quoted with the prices on this page.',
   },
   {
+    topic: 'How you see results',
+    front:
+      'Pro and Growth: a monthly report of calls answered, missed calls texted back, forms, and booked appointments, showing which calls came from the Google profile and the website. Starter: every lead texted to you.',
+    service: 'Ask what reporting they provide. We do not describe a vendor we have not named.',
+  },
+  {
     topic: 'A person on staff',
     front: RECEPTIONIST_COMPARE,
     service:
@@ -75,12 +81,12 @@ const faqs = [
 
 export const metadata = pageMeta({
   path: PATH,
-  title: 'AI receptionist vs answering service — an honest comparison | FrontDesk KC',
+  title: 'AI Receptionist vs Answering Service: Honest Comparison | FrontDesk',
   description:
-    'How FrontDesk AI compares with an answering service: who answers, whether a website is included, and the prices we publish. No competitor names and no invented rates.',
-  ogTitle: 'An AI receptionist and an answering service.',
+    'AI receptionist vs answering service for Kansas City businesses: who answers, what it costs, and how you see results. An honest comparison.',
+  ogTitle: 'AI Receptionist vs Answering Service: Honest Comparison | FrontDesk',
   ogDescription:
-    'An honest comparison. FrontDesk prices are published. Answering-service rates are not listed here, and we do not claim we are always cheaper.',
+    'AI receptionist vs answering service for Kansas City businesses: who answers, what it costs, and how you see results. An honest comparison.',
   ogImage: '/og/ai-receptionist-vs-answering-service.png',
   ogAlt: 'FrontDesk AI compared with an answering service, without competitor prices.',
 })
@@ -90,8 +96,8 @@ export default function ComparisonPage() {
     <PaperPage
       currentHref={PATH}
       kicker="Compare"
-      title="An AI receptionist and an answering service are not the same product."
-      lede="One is software on your number, with a website included, at a published monthly price. The other is a person, usually priced by the month, the minute, or both. This page says what FrontDesk sells. It does not invent the other side’s rates, and it does not claim we are always cheaper."
+      title="AI receptionist vs answering service: which one turns your calls into booked jobs?"
+      lede="The real question is what happens after the phone rings: does the call become a booked job, and can you see it? FrontDesk pairs an AI receptionist with the website and Google profile work that bring the calls in, at published prices. An answering service is a person on your line, priced by the month, the minute, or both. This page says what FrontDesk sells. It does not invent the other side’s rates, and it does not claim we are always cheaper."
       schema={
         <>
           <FaqSchema path={PATH} faqs={faqs} />
@@ -106,6 +112,12 @@ export default function ComparisonPage() {
     >
       <section className="border-t border-[#E7E0D4] px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
+          <PaperHeading
+            kicker="Before the table"
+            title="Why the website matters more than the phone."
+            lede="Most calls start with a search or a Google listing. A site and profile that make the call worth making matter as much as who answers it."
+          />
+          <div className="mt-10">
           <PaperHeading
             kicker="Side by side"
             title="What we will say, and what we will not."
@@ -135,7 +147,15 @@ export default function ComparisonPage() {
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#5C564E]">
             No company is named in that table on purpose. If you have a quote in hand, use these published prices next to it. Starter $197, Pro $397, Growth from $797, plus the one-time setup on that plan.
           </p>
+          <div className="mt-10 max-w-3xl">
+            <PaperHeading
+              kicker="When software is the wrong desk"
+              title="When an answering service is the better fit."
+              lede="A call that needs judgment you have not written down should go to a person. If you want a person on every call and you will pay for that coverage, an answering service is built for it. FrontDesk is not a claim that software is always the right desk."
+            />
+          </div>
           <RelatedLinks omit={PATH} />
+          </div>
         </div>
       </section>
 

@@ -50,7 +50,7 @@ export function BeforeAfter({ before, after }: { before: string[]; after: string
           </ul>
         </article>
         <article className={`${side === 'after' ? 'block' : 'hidden'} rounded-2xl border border-[#C9DDD2] bg-[#F4FAF6] p-5 md:block sm:p-6`}>
-          <h3 className="text-lg font-semibold text-[#1B4332]">The same day, with a front office</h3>
+          <h3 className="text-lg font-semibold text-[#1B4332]">The same day, with the lead flow running</h3>
           <ul className="mt-4 space-y-3">
             {after.map((item) => (
               <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[#1C1915]">

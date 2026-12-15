@@ -8,7 +8,11 @@ import { PHONE, PHONE_HREF } from '@/components/trade/constants'
 import { ProductDemos } from '@/components/trade/demos'
 import { SiteFooter } from '@/components/trade/footer'
 import { FaqList } from '@/components/trade/faq'
+import { FoundingPartner } from '@/components/trade/founding-partner'
+import { LeadFlow } from '@/components/trade/lead-flow'
 import { BookDemo, CallWill } from '@/components/trade/links'
+import { PlanCards } from '@/components/trade/plan-cards'
+import { SampleReport } from '@/components/trade/sample-report'
 import { HomeSchema } from '@/components/trade/schema'
 import { StickyCta } from '@/components/trade/sticky'
 import styles from '@/components/trade/trade.module.css'
@@ -30,7 +34,8 @@ import {
   included,
   tradePicks,
 } from '@/content/home'
-import { PLANS, PRICING_NOTE } from '@/content/pricing'
+import { DEMO_REASSURANCE } from '@/content/offer-timing'
+import { PLANS } from '@/content/pricing'
 import { siteNav } from '@/content/site-nav'
 import { pageMeta } from '@/lib/page-meta'
 
@@ -90,6 +95,9 @@ export default function Page() {
               <a href="#who-its-for" className="hover:text-[#1B4332]">
                 Trades
               </a>
+              <a href="#lead-flow" className="hover:text-[#1B4332]">
+                The flow
+              </a>
               <a href="#how-it-works" className="hover:text-[#1B4332]">
                 How it works
               </a>
@@ -113,49 +121,23 @@ export default function Page() {
             className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-8 pb-12 sm:px-6 sm:pt-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12 lg:pt-14 lg:pb-16"
           >
             <div>
-              <p className={styles.kicker}>Kansas City owner-operators</p>
+              <p className={styles.kicker}>Website + AI receptionist for Kansas City service businesses</p>
               <h1
-                className={`${styles.display} mt-3 text-[2.15rem] leading-[1.05] font-medium tracking-[-0.03em] text-[#1C1915] sm:text-5xl lg:text-[3.35rem]`}
+                className={`${styles.display} mt-3 text-[1.85rem] leading-[1.08] font-medium tracking-[-0.03em] text-balance text-[#1C1915] sm:text-5xl lg:text-[3.15rem]`}
               >
-                An AI receptionist for Kansas City businesses.
+                Your website becomes a lead generator that actually produces leads.
               </h1>
-              <p
-                className={`${styles.display} mt-2 text-[1.75rem] leading-[1.15] font-medium tracking-[-0.03em] text-[#1C1915] sm:text-4xl`}
-              >
-                Never miss a call or a lead.
-              </p>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#3C3832] sm:text-lg">
-                An AI receptionist for Kansas City service businesses. The{' '}
-                <Link href="/websites" className="font-semibold text-[#1B4332] underline underline-offset-4">
-                  website
-                </Link>
-                , the phone answering, and the follow-up, handled for{' '}
-                <Link href="/pricing" className="font-semibold text-[#1B4332] underline underline-offset-4">
-                  one monthly price
-                </Link>
-                . Residential or commercial. Will Coatney builds it from Olathe, and he is in Kansas City when you need a
-                person. A{' '}
-                <Link href="/missed-call-text-back" className="font-semibold text-[#1B4332] underline underline-offset-4">
-                  missed call can still get a text back
-                </Link>
-                . An{' '}
-                <Link
-                  href="/ai-receptionist-vs-answering-service"
-                  className="font-semibold text-[#1B4332] underline underline-offset-4"
-                >
-                  AI receptionist is not the same as an answering service
-                </Link>
-                .
+                Your Google profile gets people to your door. Your website turns them into calls and booking requests. The
+                AI receptionist answers the phone when you cannot. FrontDesk builds and runs all three for Kansas City
+                service businesses, from one desk in Olathe. Will meets you in person.
               </p>
               <div id="top-cta" className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <BookDemo className="w-full sm:w-auto" />
                 <CallWill className="w-full sm:w-auto" />
                 <SeePricing className="w-full sm:w-auto" />
               </div>
-              <p className="mt-4 text-sm text-[#5C564E]">
-                15 minutes <span aria-hidden>·</span> You keep your number <span aria-hidden>·</span> About a week to go
-                live
-              </p>
+              <p className="mt-4 text-sm text-[#5C564E]">{DEMO_REASSURANCE}</p>
             </div>
 
             <aside className={`${styles.card} p-5 sm:p-7`}>
@@ -185,12 +167,14 @@ export default function Page() {
           </section>
         </div>
 
+        <LeadFlow />
+
         <section id="who-its-for" className="scroll-mt-24 border-t border-[#E7E0D4] px-4 py-14 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <PaperHeading
               kicker="Pick your trade"
-              title="Start with the work you actually do."
-              lede="Same offer, written around the calls that trade gets. Residential or commercial. If yours is not listed, the demo is where we say whether it fits."
+              title="Pick your trade and see the lead flow for it."
+              lede="Same lead flow, written around the searches and calls your trade gets. Residential or commercial. If yours is not listed, the demo is where we say whether it fits."
             />
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {tradePicks.map((trade) => (
@@ -214,7 +198,7 @@ export default function Page() {
             <PaperHeading
               kicker="The problem"
               title="The call comes in while the work is in your hands."
-              lede="You are on a roof, under a sink, or with a customer in front of you. The phone rings. Voicemail does not book the job, and the next company that answers often gets it."
+              lede="Most of the people who find you on Google are ready to call. The only question is who picks up. You are on a roof, under a sink, or with a customer in front of you. Voicemail does not book the job, and the next company that answers often gets it."
             />
             <dl className="mt-8 grid gap-3 sm:grid-cols-3">
               {homeStats.map((item) => (
@@ -231,14 +215,15 @@ export default function Page() {
             <div className={`${styles.card} mt-6 p-5 sm:p-7`}>
               <p className={styles.kicker}>The offer</p>
               <h3 className={`${styles.display} mt-2 text-2xl text-[#1C1915] sm:text-3xl`}>
-                One price covers the site, the answering, and the follow-up.
+                One monthly price. Found on Google, turned into a lead, answered every time.
               </h3>
               <ul className="mt-4 space-y-3">
                 {[
-                  'A website, so the number people call has a page behind it.',
-                  'An AI voice receptionist on the number you already publish. Starter texts you the lead. Pro and Growth can quote and book inside rules you set.',
+                  'A website built to turn a visit into a call or a booking request, so the people your Google profile brings in have somewhere to land.',
+                  'An AI receptionist on the number you already publish, so the calls you cannot take still become leads. Starter texts you the lead. Pro and Growth can quote and book inside rules you set.',
                   'Missed-call text-back, so a call you could not take still gets an answer.',
-                  'GoHighLevel on Pro and Growth. The custom dashboard is Growth. Will sets it up from Olathe.',
+                  'Pro and Growth add call and form tracking, a CRM, review requests and a monthly lead report. Growth adds a custom dashboard. Will sets it up from Olathe.',
+                  'Google Business Profile help on Pro and Growth, so more of the right people find you.',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[#3C3832] sm:text-base">
                     <Check className="mt-0.5 size-4 shrink-0 text-[#1B4332]" aria-hidden />
@@ -277,7 +262,7 @@ export default function Page() {
           <div className="mx-auto max-w-6xl">
             <PaperHeading
               kicker="How it works"
-              title="About a week to go live."
+              title="From first call to leads coming in."
               lede="Three steps. You keep working. Nothing answers a customer until you have heard a test call."
             />
             <ol className="mt-8 max-w-3xl">
@@ -305,8 +290,8 @@ export default function Page() {
           <div className="mx-auto max-w-6xl">
             <PaperHeading
               kicker="What's included"
-              title="The front office, not a login."
-              lede="Website, voice receptionist, follow-up, and the CRM or dashboard the plan actually includes. Edits past the monthly cap are billed hourly or quoted before the work starts."
+              title="Everything that turns a search into a booked job."
+              lede="The website that converts, the receptionist that answers, the follow-up that does not drop the lead, and the CRM or dashboard the plan includes. Edits past the monthly cap are billed hourly or quoted before the work starts."
             />
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {included.map((item) => (
@@ -320,7 +305,6 @@ export default function Page() {
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#3C3832]">
               Nothing says unprofessional like a Gmail address listed as a business email.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-[#5C564E]">{PRICING_NOTE}</p>
           </div>
         </section>
 
@@ -398,50 +382,9 @@ export default function Page() {
               title="The prices are the prices."
               lede="Starter is $197 a month. Pro is $397 a month. Growth starts at $797 a month and is quoted up from there. Setup is one-time. This is the summary. The pricing page is the full version."
             />
-            <div className="mt-8 grid gap-4 lg:grid-cols-3">
-              {PLANS.map((plan) => (
-                <article
-                  key={plan.name}
-                  className={`flex flex-col rounded-2xl border p-5 sm:p-6 ${
-                    plan.highlight ? 'border-[#1B4332] bg-[#F4FAF6]' : 'border-[#DDD5C8] bg-[#FBF8F3]'
-                  }`}
-                >
-                  {plan.badge ? (
-                    <p className="mb-3 text-[11px] font-semibold tracking-[0.14em] text-[#1B4332] uppercase">
-                      {plan.badge}
-                    </p>
-                  ) : (
-                    <p className="mb-3 text-[11px] font-semibold tracking-[0.14em] text-transparent uppercase" aria-hidden>
-                      Plan
-                    </p>
-                  )}
-                  <h3 className="text-xl font-semibold">{plan.name}</h3>
-                  <p className="mt-2 flex items-baseline gap-1">
-                    <span className={`${styles.nums} text-4xl font-semibold tracking-tight`}>{plan.priceLabel}</span>
-                    <span className="text-sm text-[#5C564E]">{plan.period}</span>
-                  </p>
-                  <p className="mt-1 text-sm text-[#5C564E]">One-time setup {plan.setupLabel}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#3C3832]">{plan.desc}</p>
-                  <ul className="mt-4 space-y-2">
-                    {plan.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-2 text-sm text-[#1C1915]">
-                        <Check className="mt-0.5 size-4 shrink-0 text-[#1B4332]" aria-hidden />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <BookDemo className="mt-6 w-full" />
-                </article>
-              ))}
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-[#5C564E]">{PRICING_NOTE}</p>
-            <aside className={`${styles.card} mt-4 p-5`}>
-              <p className={styles.kicker}>First five clients</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#3C3832]">
-                You can ask about a founding-client rate on the demo. The price is not published here. It is an offer,
-                not a fourth plan.
-              </p>
-            </aside>
+            <PlanCards />
+            <FoundingPartner />
+            <SampleReport />
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <SeePricing className="w-full sm:w-auto" />
               <BookDemo className="w-full sm:w-auto" />
@@ -471,8 +414,8 @@ export default function Page() {
               Fifteen minutes. Your number. Your week.
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#D7E6DC] sm:text-lg">
-              Bring the calls you missed this week. On the demo we say which plan fits, or that it does not. No slide deck,
-              and no invented close rate.
+              Bring the calls you missed this week. In 15 minutes, on a call or in person in the metro, we show what they
+              were worth and say which plan fits, or that it does not. No slide deck, and no invented close rate.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <BookDemo tone="inverse" className="w-full sm:w-auto" />

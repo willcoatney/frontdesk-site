@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import { CLOSING_TITLE, DEMO_LABEL } from '@/content/offer-timing'
 import { siteNav } from '@/content/site-nav'
 import { SiteFooter } from '@/components/trade/footer'
 import { BookDemo, CallWill } from '@/components/trade/links'
@@ -117,10 +118,11 @@ export function PaperPage({
       <section id="final-cta" className="scroll-mt-24 px-4 pb-16 sm:px-6">
         <div className="mx-auto max-w-6xl rounded-3xl bg-[#1B4332] px-5 py-10 text-[#F6F3EC] sm:px-10 sm:py-14">
           <h2 className={`${styles.display} text-[2rem] leading-[1.1] font-medium tracking-[-0.03em] sm:text-5xl`}>
-            Thirty minutes. Your number. Your week.
+            {CLOSING_TITLE}
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#D7E6DC] sm:text-lg">
-            The demo is where we match a plan to the calls you actually get. No slide deck, and no invented close rate.
+            The {DEMO_LABEL} is where we match a plan to the calls you actually get, on a call or in person in the metro.
+            No slide deck, and no invented close rate.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <BookDemo tone="inverse" className="w-full sm:w-auto" />

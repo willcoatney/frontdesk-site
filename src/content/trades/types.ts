@@ -104,6 +104,10 @@ export type TradeConfig = {
     title: string
     lede: string
   }
+  /** Old scene line, reused as the Answered step heading. */
+  answeredHeading: string
+  /** Lead-flow heading for the package section. */
+  offerTitle: string
   film?: {
     src: string
     poster: string

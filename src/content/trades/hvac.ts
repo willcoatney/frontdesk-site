@@ -9,17 +9,19 @@ const trade: TradeConfig = {
   metadata: {
     title: 'AI Receptionist for HVAC Companies in KC | FrontDesk AI',
     description:
-      'AI receptionist for Kansas City HVAC companies, for 913 and 816. Answers on a roof or in an attic. Maintenance can sit in a band. A replacement is a look.',
+      'HVAC website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
     ogTitle: 'AI Receptionist for HVAC Companies in KC | FrontDesk AI',
     ogDescription:
-      'AI receptionist for Kansas City HVAC companies, for 913 and 816. Answers on a roof or in an attic. Maintenance can sit in a band. A replacement is a look.',
+      'HVAC website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
     ogImage: '/og/hvac.png',
-    ogAlt: 'FrontDesk AI for Kansas City HVAC: the phone is answered while you are on the roof.',
+    ogAlt: 'An HVAC website in Kansas City that turns Google searches into booked service calls.',
   },
+  answeredHeading: 'The phone gets answered while you are in the attic.',
+  offerTitle: 'Everything an HVAC company needs to turn a search into a booked job.',
   hero: {
-    kicker: 'For Kansas City heating and air',
-    title: 'The phone gets answered while you are in the attic.',
-    lede: 'An attic in July, or a furnace on the first cold week. You cannot pick up, and a house without air or heat calls the next company. Will builds the front office from Olathe, for 913 and 816 numbers. Starter takes the message and texts you the lead. Pro can quote a diagnostic or a maintenance visit inside your bands. A system replacement is booked as a look.',
+    kicker: 'For Kansas City HVAC companies',
+    title: 'An HVAC website in Kansas City that turns Google searches into booked service calls.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for HVAC picks up while you are in the attic. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   heroAside: {
     kicker: 'While you are in the attic or on the roof',
@@ -206,7 +208,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for heating and air companies around Kansas City. You are on a roof or in an attic when the next house calls. In July that is no air. On the first cold week it is no heat. They call the next truck.',
-    'The demo is half an hour, on an HVAC company, with your diagnostic bands and the replacements you will only price on site. If it is not a fit, say so. I am in Olathe.',
+    'The demo is 15 minutes, on an HVAC company, with your diagnostic bands and the replacements you will only price on site. If it is not a fit, say so. I am in Olathe.',
   ],
   faqs: withSharedFaqs(
     [
@@ -236,7 +238,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it on a roof you are already on.',
   finalBody:
-    'Thirty minutes with Will in Olathe. A heating and air company on the screen, your diagnostic bands in the conversation. If it is not a fit, you still leave knowing what the missed calls are worth.',
+    'Fifteen minutes with Will in Olathe. A heating and air company on the screen, your diagnostic bands in the conversation. If it is not a fit, you still leave knowing what the missed calls are worth.',
 }
 
 export default trade

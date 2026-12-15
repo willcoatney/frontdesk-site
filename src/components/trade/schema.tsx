@@ -113,6 +113,7 @@ export function TradeSchema({ trade }: { trade: TradeConfig }) {
         '@id': `${url}#service`,
         name: `FrontDesk AI for ${trade.navLabel.toLowerCase()}`,
         serviceType: 'AI receptionist and marketing site',
+        description: trade.hero.title,
         url,
         areaServed: {
           '@type': 'AdministrativeArea',

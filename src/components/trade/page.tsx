@@ -1,13 +1,15 @@
 import Link from 'next/link'
 import { Check } from 'lucide-react'
-import { PLANS, PRICING_NOTE } from '@/content/pricing'
+import { DEMO_LABEL, DEMO_REASSURANCE, GO_LIVE, TRADE_CLOSING_BODY, TRADE_CLOSING_TITLE } from '@/content/offer-timing'
 import type { StepExtra, TradeConfig } from '@/content/trades/types'
 import { BeforeAfter } from './compare'
 import { LeakCalculator } from './calculator'
 import { SiteFooter } from './footer'
 import { ProductDemos } from './demos'
 import { FaqList } from './faq'
+import { LeadFlow } from './lead-flow'
 import { BookDemo, CallWill } from './links'
+import { PlanCards } from './plan-cards'
 import { TradeSchema } from './schema'
 import { StickyCta } from './sticky'
 import styles from './trade.module.css'
@@ -24,16 +26,16 @@ function timeline(keepDoing: string) {
   return [
     {
       when: 'Day one',
-      title: 'A 30-minute demo',
+      title: `A ${DEMO_LABEL}`,
       body: 'Your services, your price bands, and how you want calls handled. No slide deck. You leave knowing whether it fits.',
     },
     {
       when: 'The days after',
       title: 'We build it around the company',
-      body: 'The number is forwarded, the site goes up, and the rules are loaded. You listen to test calls before a customer does.',
+      body: 'The number is forwarded, the site goes up, and the rules are loaded. On Pro and Growth we also tune the Google Business Profile and set up call and form tracking. You listen to test calls before a customer does.',
     },
     {
-      when: 'About two weeks',
+      when: GO_LIVE[0].toUpperCase() + GO_LIVE.slice(1),
       title: 'Live, then tuned',
       body: `Real calls come in. We tighten the wording on the first jobs while you keep ${keepDoing}.`,
     },
@@ -128,9 +130,7 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
               <BookDemo className="w-full sm:w-auto" />
               <CallWill className="w-full sm:w-auto" />
             </div>
-            <p className="mt-4 text-sm text-[#5C564E]">
-              30-minute demo <span aria-hidden>·</span> You keep your number <span aria-hidden>·</span> Live in about 2 weeks
-            </p>
+            <p className="mt-4 text-sm text-[#5C564E]">{DEMO_REASSURANCE}</p>
           </div>
 
           {trade.film ? (
@@ -168,6 +168,8 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
           ) : null}
         </section>
       </div>
+
+      <LeadFlow answeredHeading={trade.answeredHeading} />
 
       <section id="leak" className="scroll-mt-24 border-t border-[#E7E0D4] px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
@@ -258,8 +260,8 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             kicker="The package"
-            title="A front office, done for you."
-            lede="Not a login and a tutorial. Will sets it up around your company. Live in about two weeks. The plan decides whether the line quotes, and whether you get the CRM or the custom dashboard."
+            title={trade.offerTitle}
+            lede={`The website and your Google profile get you found and get the call. The AI receptionist answers it. Will sets it all up from Olathe, and the plan you pick decides how much we run for you each month. Plan on ${GO_LIVE}.`}
           />
 
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
@@ -288,44 +290,10 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
           <div className="mt-10">
             <h3 className={`${styles.display} text-2xl sm:text-3xl`}>Published plans</h3>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-[#3C3832]">
-              The same three plans on every FrontDesk page. The demo confirms which one fits. If the company sits
-              outside them, the price is a custom quote after the 30-minute demo.
+              The same three plans on every FrontDesk page. The {DEMO_LABEL} confirms which one fits. If the company sits
+              outside them, the price is a custom quote after the demo.
             </p>
-            <div className="mt-6 grid gap-4 lg:grid-cols-3">
-              {PLANS.map((plan) => (
-                <article
-                  key={plan.name}
-                  className={`flex flex-col rounded-2xl border p-5 sm:p-6 ${
-                    plan.highlight ? 'border-[#1B4332] bg-[#F4FAF6]' : 'border-[#DDD5C8] bg-[#FBF8F3]'
-                  }`}
-                >
-                  {plan.badge ? (
-                    <p className="mb-3 text-[11px] font-semibold tracking-[0.14em] text-[#1B4332] uppercase">{plan.badge}</p>
-                  ) : (
-                    <p className="mb-3 text-[11px] font-semibold tracking-[0.14em] text-transparent uppercase" aria-hidden>
-                      Plan
-                    </p>
-                  )}
-                  <h3 className="text-xl font-semibold">{plan.name}</h3>
-                  <p className="mt-2 flex items-baseline gap-1">
-                    <span className={`${styles.nums} text-4xl font-semibold tracking-tight`}>{plan.priceLabel}</span>
-                    <span className="text-sm text-[#5C564E]">{plan.period}</span>
-                  </p>
-                  <p className="mt-1 text-sm text-[#5C564E]">One-time setup {plan.setupLabel}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#3C3832]">{plan.desc}</p>
-                  <ul className="mt-4 space-y-2">
-                    {plan.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-2 text-sm text-[#1C1915]">
-                        <Check className="mt-0.5 size-4 shrink-0 text-[#1B4332]" aria-hidden />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <BookDemo className="mt-6 w-full" />
-                </article>
-              ))}
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-[#5C564E]">{PRICING_NOTE}</p>
+            <PlanCards />
           </div>
         </div>
       </section>
@@ -378,9 +346,9 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
       <section id="final-cta" className="scroll-mt-24 px-4 pb-16 sm:px-6">
         <div className="mx-auto max-w-6xl rounded-3xl bg-[#1B4332] px-5 py-10 text-[#F6F3EC] sm:px-10 sm:py-14">
           <h2 className={`${styles.display} text-[2rem] leading-[1.1] font-medium tracking-[-0.03em] sm:text-5xl`}>
-            {trade.finalTitle}
+            {TRADE_CLOSING_TITLE}
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#D7E6DC] sm:text-lg">{trade.finalBody}</p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#D7E6DC] sm:text-lg">{TRADE_CLOSING_BODY}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <BookDemo tone="inverse" className="w-full sm:w-auto" />
             <CallWill tone="inverse" className="w-full sm:w-auto" />

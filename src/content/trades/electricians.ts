@@ -9,17 +9,19 @@ const trade: TradeConfig = {
   metadata: {
     title: 'AI Receptionist for Electricians in KC | FrontDesk AI',
     description:
-      'AI receptionist for Kansas City electricians. Answers on a ladder or in a panel. Starter texts the lead. Pro quotes service work and books the visit.',
+      'Electrician website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
     ogTitle: 'AI Receptionist for Electricians in KC | FrontDesk AI',
     ogDescription:
-      'AI receptionist for Kansas City electricians. Answers on a ladder or in a panel. Starter texts the lead. Pro quotes service work and books the visit.',
+      'Electrician website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
     ogImage: '/og/electricians.png',
-    ogAlt: 'FrontDesk AI for Kansas City electricians: the phone is answered while you are on the ladder.',
+    ogAlt: 'An electrician website in Kansas City that turns Google searches into booked service calls.',
   },
+  answeredHeading: 'The phone gets answered while you are on the ladder.',
+  offerTitle: 'Everything an electrician needs to turn a search into a booked job.',
   hero: {
     kicker: 'For Kansas City electricians',
-    title: 'The phone gets answered while you are on the ladder.',
-    lede: 'A panel, an attic, a crawlspace. You cannot pick up, and a homeowner with the lights out will not wait on voicemail. Will builds the front office from Olathe: Starter takes the message and texts you the lead. Pro quotes inside your service-call bands and books the window. Growth adds a dashboard fed by the line and the CRM.',
+    title: 'An electrician website in Kansas City that turns Google searches into booked service calls.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for electricians picks up while you are on a ladder. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   heroAside: {
     kicker: 'While the tools are in your hands',
@@ -198,7 +200,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for electricians around Kansas City. You are usually on a ladder, in a panel, or under a house when the next customer calls. They do not leave a voicemail. They call the next truck.',
-    'The demo is half an hour, on an electrical company, with your service-call bands and the jobs you refuse to price blind. If it is not a fit, say so.',
+    'The demo is 15 minutes, on an electrical company, with your service-call bands and the jobs you refuse to price blind. If it is not a fit, say so.',
   ],
   faqs: withSharedFaqs(
     [
@@ -224,7 +226,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it on a night you are already booked.',
   finalBody:
-    'Thirty minutes with Will. An electrical company on the screen, your service calls in the conversation. If it is not a fit, you still leave knowing what the missed calls are worth.',
+    'Fifteen minutes with Will. An electrical company on the screen, your service calls in the conversation. If it is not a fit, you still leave knowing what the missed calls are worth.',
 }
 
 export default trade

@@ -1,4 +1,6 @@
-import { costFaq, editsFaq } from '@/content/pricing'
+import { foundingPartnerFaq } from '@/content/founding-partner'
+import { GO_LIVE } from '@/content/offer-timing'
+import { costFaq, editsFaq, pageOneFaq, workingFaq } from '@/content/pricing'
 import { missedCallCalculator } from '@/content/missed-call'
 import { tradeStats } from '@/content/trades/shared'
 import { tradeNav } from '@/content/trades/nav'
@@ -6,10 +8,10 @@ import type { DemoConfig } from '@/content/trades/types'
 
 export const HOME_PATH = '/'
 
-export const HOME_TITLE = 'AI Receptionist for Kansas City Businesses | FrontDesk AI'
+export const HOME_TITLE = 'Website + AI Receptionist for Kansas City | FrontDesk AI'
 
 export const HOME_DESCRIPTION =
-  'AI receptionist for Kansas City businesses. An AI answering service for small business: the website, phone answering, and follow-up for one monthly price.'
+  'A website that turns Google searches into leads, plus an AI receptionist that answers every call. Built in Olathe for Kansas City businesses. From $197/mo.'
 
 export const HOME_OG_TITLE = HOME_TITLE
 
@@ -18,20 +20,20 @@ export const HOME_OG_DESCRIPTION = HOME_DESCRIPTION
 export const HOME_OG_IMAGE = '/og/home.png'
 
 export const HOME_OG_ALT =
-  'FrontDesk AI: your front desk, working 24/7 for Kansas City service businesses.'
+  'FrontDesk AI for Kansas City service businesses. The graphic shows a call answered, a text sent, and a visit on the board.'
 
 const tradeLines = {
-  cleaning: 'Recurring cleans and move-outs, booked while the crew is in a house.',
-  electricians: 'The line answers while you are on a ladder.',
-  'tree-service': 'Removals and storm calls, without a price invented from the ground.',
-  painters: 'The estimate is captured while the brush is in your hand.',
-  handyman: 'Punch lists sorted while you are mid-repair.',
-  'mobile-detailing': 'Driveway jobs booked while you are on a vehicle.',
-  'lawn-care': 'Route calls answered while you are on the mower.',
-  'pest-control': 'The pest is named before a price is.',
-  plumbers: 'Answered while you are under the sink.',
-  hvac: 'A no-cool call is a diagnostic, not a system price.',
-  roofing: 'Storm calls book an inspection, not a roof price.',
+  cleaning: 'More recurring cleans and move-outs booked, even while the crew is in a house.',
+  electricians: 'Service calls booked, even while you are on a ladder.',
+  'tree-service': 'Removal and storm-damage estimates booked, with no price guessed from the ground.',
+  painters: 'Estimate requests captured, even while the brush is in your hand.',
+  handyman: 'More punch-list jobs booked, even mid-repair.',
+  'mobile-detailing': 'More driveway details booked, even while you are on a vehicle.',
+  'lawn-care': 'New lawns added to your route, even while you are on the mower.',
+  'pest-control': 'More service visits booked, with the pest named before any price.',
+  plumbers: 'Service calls booked, even while you are under the sink.',
+  hvac: 'No-cool and no-heat calls booked as a diagnostic, not a guessed system price.',
+  roofing: 'Storm calls booked as inspections, not a guessed roof price.',
 } as const satisfies Record<(typeof tradeNav)[number]['slug'], string>
 
 export const tradePicks = tradeNav.map((trade) => ({
@@ -56,11 +58,11 @@ export const howSteps = [
   },
   {
     title: 'We build it around the company',
-    body: 'The site goes up, your existing number is forwarded, and the rules are loaded. You hear test calls before a customer does. Starter texts you the lead. Pro and Growth can quote inside bands you set and book the window.',
+    body: 'The site goes up, your existing number is forwarded, and the rules are loaded. You hear test calls before a customer does. On Pro and Growth we also tune your Google Business Profile and set up call and form tracking. Starter texts you the lead. Pro and Growth can quote inside bands you set and book the window.',
   },
   {
-    title: 'About a week to go live',
-    body: 'Plan on about a week from the demo, once we have the services, the hours, and the rules. Missed calls get a text back. The lead has a place to land. You go back to the job.',
+    title: 'Live, then reported',
+    body: `Plan on ${GO_LIVE} from the demo, once we have the services, the hours, and the rules. Missed calls get a text back and the lead has a place to land. On Pro and Growth you get a monthly report of the calls, forms and bookings, including which calls came from the Google profile and the website.`,
   },
 ] as const
 
@@ -68,7 +70,12 @@ export const included = [
   {
     title: 'Website',
     plan: 'Every plan',
-    body: 'One page on Starter. A multi-page site on Pro and Growth, written around the work you do here. This is not a design-only studio.',
+    body: 'Built to turn visitors into calls and requests. One page on Starter. A multi-page site on Pro and Growth, written around the work you do here. Not a design-only studio.',
+  },
+  {
+    title: 'Google Business Profile',
+    plan: 'Pro and Growth',
+    body: 'Your listing is set up to get found: categories, services, photos, hours, and regular local posts. No ranking promises. Starter links the profile and matches the name, address and phone.',
   },
   {
     title: 'Business email',
@@ -78,7 +85,7 @@ export const included = [
   {
     title: 'AI voice receptionist',
     plan: 'Every plan',
-    body: 'It answers the number already on the truck, the site, and the Google listing. Starter takes a message and texts you. Pro and Growth quote inside bands you approve and book.',
+    body: 'The calls you cannot take still become leads. It answers the number already on the truck, the site, and the Google listing. Starter takes a message and texts you. Pro and Growth quote inside bands you approve and book.',
   },
   {
     title: 'Follow-up',
@@ -88,7 +95,7 @@ export const included = [
   {
     title: 'GoHighLevel CRM',
     plan: 'Pro and Growth',
-    body: 'Pipeline and review requests. A lead is a stage you can see, not a text you meant to answer between jobs.',
+    body: 'See every lead and what happened to it. Pipeline, call and form tracking, and review requests, so happy customers help the next one find you.',
   },
   {
     title: 'Dashboard',
@@ -113,9 +120,9 @@ export const before = [
 export const after = [
   'The same call is answered on the number you already publish.',
   'Starter texts you the lead. Pro and Growth can hold a window inside rules you set.',
-  'The site and the phone are one offer, for one monthly price.',
+  'The Google listing, the site and the phone work as one lead flow, for one monthly price.',
   'A missed call gets a text back. The lead is not left on a voicemail.',
-  'On Pro the lead sits in GoHighLevel. On Growth it is on the dashboard too.',
+  'On Pro the lead is tracked in GoHighLevel and in your monthly report. On Growth it is on the dashboard too.',
 ]
 
 export const homeDemos: DemoConfig = {
@@ -210,8 +217,10 @@ export const homeDemos: DemoConfig = {
 export const homeFaqs = [
   {
     q: 'What do I get for the monthly price?',
-    a: 'A website, an AI voice receptionist on the number you already use, and follow-up when a call is missed. Starter is $197 a month with a $297 setup: a one-page site, voice that takes a message and texts you the lead, missed-call text-back, and up to 2 site edits a month. Pro is $397 a month with a $497 setup: a multi-page site, voice that quotes and books, chat and text, GoHighLevel with pipeline and review requests, and up to 5 site edits a month. Growth starts at $797 a month with a $997 setup and is quoted up from there. It adds a custom dashboard, a monthly strategy call, and priority turnaround.',
+    a: 'A lead flow, not just a tool. A website that turns visits into calls and booking requests, an AI receptionist that answers when you cannot, and follow-up when a call is missed. Pro and Growth add Google Business Profile work and a monthly report of your calls, forms and bookings, including which calls came from your Google profile and website. Prices: Starter $197 a month ($297 setup), Pro $397 ($497), Growth from $797 ($997). Month-to-month after launch.',
   },
+  workingFaq(),
+  pageOneFaq(),
   {
     q: 'Which plan actually quotes and books?',
     a: 'Pro and Growth. Starter takes the message and texts you the lead. It does not quote a job or hold a calendar slot. The custom dashboard is on Growth only. If the company sits outside the three plans, the price is a custom quote after the demo.',
@@ -222,7 +231,7 @@ export const homeFaqs = [
   },
   {
     q: 'How long until it is live?',
-    a: 'Plan on about a week from the 15-minute demo, once we have your services, hours, and the rules for how calls should be handled. That week covers the site, the number forwarding, and test calls you hear before a customer does. You keep working while that happens.',
+    a: `Plan on ${GO_LIVE} from the 15-minute demo, once we have your services, hours, and the rules for how calls should be handled. That time covers the site, the number forwarding, and test calls you hear before a customer does. You keep working while that happens.`,
   },
   {
     q: 'Is there a long contract?',
@@ -242,8 +251,5 @@ export const homeFaqs = [
     q: 'Do you cover both sides of the state line?',
     a: 'Yes. FrontDesk is run from Olathe for the Kansas City metro, including Overland Park, Shawnee, Lenexa, Leawood, Prairie Village, Lee’s Summit, Independence, Liberty, and Blue Springs. Will is local. You can call him, and he can meet you.',
   },
-  {
-    q: 'What is the founding-client rate?',
-    a: 'The first five clients can ask about a founding-client rate on the demo. We do not publish that price. It is an offer, not a fourth plan, and it is not a discount we have invented a number for on this page.',
-  },
+  foundingPartnerFaq(),
 ]

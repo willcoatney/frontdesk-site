@@ -1,10 +1,10 @@
-import { Check } from 'lucide-react'
 import { PaperHeading, PaperPage, RelatedLinks } from '@/components/paper/shell'
 import { FaqList } from '@/components/trade/faq'
-import { BookDemo } from '@/components/trade/links'
+import { LeadFlow } from '@/components/trade/lead-flow'
+import { PlanCards } from '@/components/trade/plan-cards'
 import { FaqSchema, ServiceAndBusinessSchema } from '@/components/trade/schema'
-import styles from '@/components/trade/trade.module.css'
-import { PLANS, PRICING_NOTE } from '@/content/pricing'
+import { SEO_EDIT_NOTE } from '@/data/plan-scope'
+import { GO_LIVE } from '@/content/offer-timing'
 import { pageMeta } from '@/lib/page-meta'
 
 const PATH = '/websites'
@@ -12,7 +12,7 @@ const PATH = '/websites'
 const faqs = [
   {
     q: 'Is this Kansas City web design, or a phone product with a page attached?',
-    a: 'It is both, sold together. Every plan includes a site and an AI receptionist on the number you already use. Starter is a one-page site plus a voice line that takes messages and texts you the lead. Pro and Growth are a full multi-page site, and those plans quote and book. We are not a branding studio that hands you a design and leaves the phone on voicemail.',
+    a: 'It is a lead-generating website with the phone answered, sold together. Every plan includes a site and an AI receptionist on the number you already use. Starter is a one-page site plus a voice line that takes messages and texts you the lead. Pro and Growth are a full multi-page site, and those plans quote and book. We are not a branding studio that hands you a design and leaves the phone on voicemail.',
   },
   {
     q: 'Do you do web design in Overland Park?',
@@ -24,28 +24,28 @@ const faqs = [
   },
   {
     q: 'How many edits do I get?',
-    a: 'Starter includes up to 2 site edits a month. Pro and Growth include up to 5. Edits past that allowance are billed hourly or quoted before the work starts.',
+    a: `Starter includes up to 2 site edits a month. Pro and Growth include up to 5. Edits past that allowance are billed hourly or quoted before the work starts. ${SEO_EDIT_NOTE}`,
   },
   {
     q: 'Can I buy only the website?',
-    a: 'No. The published plans are a website and the front office together. If you want a design-only project, this is the wrong shop, and we would rather say that than pretend otherwise.',
+    a: 'No. The published plans are a website and the lead flow together: the site, the Google profile work the plan includes, and the AI receptionist. If you want a design-only project, this is the wrong shop, and we would rather say that than pretend otherwise.',
   },
   {
     q: 'How fast is it live?',
-    a: 'Plan on about two weeks after the demo. That covers the site, the number forwarding, the rules for how calls are handled, and test calls you hear before a customer does. Month-to-month after launch. Cancel anytime.',
+    a: `Plan on ${GO_LIVE} after the demo. That covers the site, the number forwarding, the rules for how calls are handled, and test calls you hear before a customer does. Month-to-month after launch. Cancel anytime.`,
   },
 ]
 
 export const metadata = pageMeta({
   path: PATH,
-  title: 'Kansas City web design with an AI receptionist — FrontDesk KC',
+  title: 'Kansas City Web Design That Generates Leads | FrontDesk KC',
   description:
-    'Web design in Overland Park and across Kansas City, sold as a website plus an AI receptionist. Built in Olathe. Starter $197 a month for a one-page site. Pro $397 for a multi-page site that quotes and books.',
-  ogTitle: 'Kansas City web design, with the phone answered.',
+    'Kansas City web design built to turn Google searches into calls and booked jobs, with an AI receptionist on the phone. Built in Olathe. From $197/mo.',
+  ogTitle: 'Kansas City Web Design That Generates Leads | FrontDesk KC',
   ogDescription:
-    'A website and an AI receptionist, built in Olathe for Overland Park and the Kansas City metro. Plans from $197 a month.',
+    'Kansas City web design built to turn Google searches into calls and booked jobs, with an AI receptionist on the phone. Built in Olathe. From $197/mo.',
   ogImage: '/og/websites.png',
-  ogAlt: 'Kansas City web design from FrontDesk KC: a website bundled with an AI receptionist, built in Olathe.',
+  ogAlt: 'Kansas City web design that turns searches into calls and booked jobs, with an AI receptionist.',
 })
 
 export default function WebsitesPage() {
@@ -53,8 +53,8 @@ export default function WebsitesPage() {
     <PaperPage
       currentHref={PATH}
       kicker="Kansas City web design"
-      title="Kansas City web design, with the phone answered."
-      lede="FrontDesk builds the site and the receptionist as one bundle, from a desk in Olathe, for Overland Park and the rest of the metro. Starter is a one-page site at $197 a month. Pro is a multi-page site at $397 a month, and that plan quotes and books. This is not a design-only studio."
+      title="Kansas City web design that turns searches into calls and booked jobs."
+      lede="A site is only worth paying for if it produces leads. FrontDesk builds the website, tunes how it shows up on Google, and answers the phone when the leads call, all from one desk in Olathe, for Overland Park and the rest of the metro. Will meets you in person. Starter is $197 a month; Pro is $397."
       schema={
         <>
           <FaqSchema path={PATH} faqs={faqs} />
@@ -67,19 +67,21 @@ export default function WebsitesPage() {
         </>
       }
     >
+      <LeadFlow />
+
       <section className="border-t border-[#E7E0D4] px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <PaperHeading
             kicker="Web design in Overland Park"
             title="A site for the cities you actually drive."
-            lede="Overland Park, Olathe, Shawnee, Lenexa, and Lee’s Summit show up on the pages because that is the map. The number on the site is the number already on the truck, 913 or 816, forwarded so a missed call still reaches the line. We are not ranking you with a promise, and we are not publishing a traffic figure."
+            lede="Overland Park, Olathe, Shawnee, Lenexa, and Lee’s Summit show up on the pages because that is the map. The number on the site is the number already on the truck, 913 or 816, forwarded so a missed call still reaches the line. We do not promise rankings or traffic. We promise the work, and we report the calls and leads it produces."
           />
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
-              ['The site', 'One page on Starter. A full multi-page site on Pro and Growth. Written around your services, not a generic template with the city name swapped in.'],
-              ['The phone', 'AI voice on your existing number. Starter takes the message and texts you the lead, and it texts the caller back when the call was missed.'],
-              ['Quoting and booking', 'Pro and Growth. Inside price bands you approve. Anything outside those bands is a message to you, not an invented bid.'],
-              ['The CRM', 'Pro and Growth include GoHighLevel with a pipeline and review requests. The custom dashboard is Growth only.'],
+              ['Found', 'A site and Google profile set up for the work you do and the cities you serve.'],
+              ['Answered', 'An AI receptionist on your existing number, so the calls the site brings in do not hit voicemail.'],
+              ['Booked', 'Pro and Growth quote inside bands you approve and book the window. Anything outside the bands is a message to you, not an invented bid.'],
+              ['Tracked', 'Pro and Growth include GoHighLevel, call and form tracking, review requests, and a monthly lead report. The custom dashboard is Growth only.'],
             ].map(([title, body]) => (
               <li key={title} className="rounded-2xl border border-[#DDD5C8] bg-[#FBF8F3] p-5">
                 <h3 className="font-semibold text-[#1C1915]">{title}</h3>
@@ -94,36 +96,10 @@ export default function WebsitesPage() {
         <div className="mx-auto max-w-6xl">
           <PaperHeading
             kicker="The bundle"
-            title="The website is priced with the front office."
+            title="One monthly price for the site that gets leads and the phone that answers them."
             lede="Same three plans as the rest of the site. If you only want a brochure and a logo, we are the wrong call."
           />
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {PLANS.map((plan) => (
-              <article
-                key={plan.name}
-                className={`flex flex-col rounded-2xl border p-5 sm:p-6 ${
-                  plan.highlight ? 'border-[#1B4332] bg-[#F4FAF6]' : 'border-[#DDD5C8] bg-[#FBF8F3]'
-                }`}
-              >
-                <h3 className="text-xl font-semibold">{plan.name}</h3>
-                <p className="mt-2 flex items-baseline gap-1">
-                  <span className={`${styles.nums} text-4xl font-semibold tracking-tight`}>{plan.priceLabel}</span>
-                  <span className="text-sm text-[#5C564E]">{plan.period}</span>
-                </p>
-                <p className="mt-1 text-sm text-[#5C564E]">One-time setup {plan.setupLabel}</p>
-                <ul className="mt-4 space-y-2">
-                  {plan.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2 text-sm text-[#1C1915]">
-                      <Check className="mt-0.5 size-4 shrink-0 text-[#1B4332]" aria-hidden />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-                <BookDemo className="mt-6 w-full" />
-              </article>
-            ))}
-          </div>
-          <p className="mt-4 text-sm leading-relaxed text-[#5C564E]">{PRICING_NOTE}</p>
+          <PlanCards />
           <RelatedLinks omit={PATH} />
         </div>
       </section>

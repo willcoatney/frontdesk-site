@@ -14,17 +14,19 @@ const trade: TradeConfig = {
   metadata: {
     title: 'AI Receptionist for Plumbers in Kansas City | FrontDesk AI',
     description:
-      'AI receptionist for Kansas City plumbers. Answers under a sink or in a crawlspace, on 913 and 816 numbers. Starter texts the lead. Pro books the window.',
+      'Plumber website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
     ogTitle: 'AI Receptionist for Plumbers in Kansas City | FrontDesk AI',
     ogDescription:
-      'AI receptionist for Kansas City plumbers. Answers under a sink or in a crawlspace, on 913 and 816 numbers. Starter texts the lead. Pro books the window.',
+      'Plumber website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
     ogImage: '/og/plumbers.png',
-    ogAlt: 'FrontDesk AI for Kansas City plumbers: the phone is answered while you are under the sink.',
+    ogAlt: 'A plumber website in Kansas City that turns Google searches into booked service calls.',
   },
+  answeredHeading: 'The phone gets answered while you are under the sink.',
+  offerTitle: 'Everything a plumbing company needs to turn a search into a booked job.',
   hero: {
     kicker: 'For Kansas City plumbers',
-    title: 'The phone gets answered while you are under the sink.',
-    lede: 'A shutoff, a crawlspace, a water heater that let go. You cannot pick up, and a homeowner with water on the floor will call the next truck. Will builds the front office from Olathe, for 913 and 816 numbers. Starter takes the message and texts you the lead. Pro quotes a service call inside your bands and books the window. It does not invent a repipe price.',
+    title: 'A plumber website in Kansas City that turns Google searches into booked service calls.',
+    lede: 'Your Google profile gets you found. Your website turns the visit into a call or a booking request. The AI receptionist for plumbers picks up while you are under the sink. On Pro and Growth, every call, form and booking is tracked and reported monthly.',
   },
   heroAside: {
     kicker: 'While the water is off',
@@ -200,7 +202,7 @@ const trade: TradeConfig = {
   ],
   will: [
     'I put this together for plumbers around Kansas City. You are under a sink or in a crawlspace when the next customer calls, whether their number is 913 or 816. They do not leave a voicemail. They call the next truck.',
-    'The demo is half an hour, on a plumbing company, with your service-call bands and the jobs you will not price until you see them. If it is not a fit, say so. I am in Olathe.',
+    'The demo is 15 minutes, on a plumbing company, with your service-call bands and the jobs you will not price until you see them. If it is not a fit, say so. I am in Olathe.',
   ],
   faqs: withSharedFaqs(
     [
@@ -227,7 +229,7 @@ const trade: TradeConfig = {
   ),
   finalTitle: 'See it on a call you are already on.',
   finalBody:
-    'Thirty minutes with Will in Olathe. A plumbing company on the screen, your service calls in the conversation. If it is not a fit, you still leave knowing what the missed calls are worth.',
+    'Fifteen minutes with Will in Olathe. A plumbing company on the screen, your service calls in the conversation. If it is not a fit, you still leave knowing what the missed calls are worth.',
 }
 
 export default trade
