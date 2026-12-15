@@ -132,12 +132,12 @@ test('homepage, pricing, and missed-call export have no real-data placeholder', 
   assert.ok(answer, 'missed-call FAQPage is missing the reply-rate question')
   assert.match(
     answer.acceptedAnswer.text,
-    /When the call is missed, the caller gets a text right away and can reply, so the conversation continues instead of ending at voicemail\. You get that lead texted to you\. Sample data, not a client result: an illustrative reply rate of about 40%/,
+    /^When a call goes unanswered, the caller gets a text right away and can reply, so the conversation keeps going instead of ending at voicemail\. That lead is texted to you, so you can follow up while you are still on the job\. We do not have a measured reply rate yet, and a text is not the same as a live answer\. Sample data, not a client result: an illustrative reply rate of about 40%\.$/,
   )
   assert.equal(answer.acceptedAnswer.text.includes(placeholder), false)
   assert.match(
     missed,
-    /When the call is missed, the caller gets a text right away and can reply, so the conversation continues instead of ending at voicemail/,
+    /When a call goes unanswered, the caller gets a text right away and can reply, so the conversation keeps going instead of ending at voicemail/,
   )
 })
 
