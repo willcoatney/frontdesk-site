@@ -83,6 +83,11 @@ test('sample figures replace the real-data placeholders', () => {
   assert.match(report, /value: '71'/)
 
   const missed = readFileSync(new URL('../src/app/(marketing)/missed-call-text-back/page.tsx', import.meta.url), 'utf8')
+  assert.match(
+    missed,
+    /When a call goes unanswered, the caller gets a text right away and can reply, so the conversation keeps going instead of ending at voicemail/,
+  )
+  assert.match(missed, /That lead is texted to you, so you can follow up while you are still on the job/)
+  assert.match(missed, /We do not have a measured reply rate yet, and a text is not the same as a live answer/)
   assert.match(missed, /Sample data, not a client result: an illustrative reply rate of about 40%/)
-  assert.match(missed, /It is not a published reply rate/)
 })
