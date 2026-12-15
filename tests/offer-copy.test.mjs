@@ -62,3 +62,27 @@ test('llms.txt copy has no dollar amounts', () => {
   const llms = readFileSync(new URL('../src/content/llms.ts', import.meta.url), 'utf8')
   assert.equal(/\$\d/.test(llms), false)
 })
+
+test('sample figures replace the real-data placeholders', () => {
+  const placeholder = '[placeholder needing real data]'
+  for (const file of files(SRC.pathname)) {
+    const text = readFileSync(file, 'utf8')
+    assert.equal(text.includes(placeholder), false, `${file} still has the placeholder`)
+  }
+
+  const report = readFileSync(new URL('../src/components/trade/sample-report.tsx', import.meta.url), 'utf8')
+  assert.match(report, /Not a client result/)
+  assert.match(report, /Sample data/)
+  assert.match(report, /48 calls answered for a Kansas City service business last month/)
+  assert.match(report, /value: '48'/)
+  assert.match(report, /value: '32'/)
+  assert.match(report, /value: '16'/)
+  assert.match(report, /value: '13'/)
+  assert.match(report, /value: '9'/)
+  assert.match(report, /value: '14'/)
+  assert.match(report, /value: '71'/)
+
+  const missed = readFileSync(new URL('../src/app/(marketing)/missed-call-text-back/page.tsx', import.meta.url), 'utf8')
+  assert.match(missed, /Sample data, not a client result: an illustrative reply rate of about 40%/)
+  assert.match(missed, /It is not a published reply rate/)
+})
