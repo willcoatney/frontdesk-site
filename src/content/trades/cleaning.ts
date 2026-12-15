@@ -7,10 +7,10 @@ const trade: TradeConfig = {
   vehicle: 'vans',
   keepDoing: 'cleaning',
   metadata: {
-    title: 'Cleaning Website + AI Receptionist, Kansas City | FrontDesk',
+    title: 'AI Receptionist for Cleaning Companies in KC | FrontDesk AI',
     description:
       'Cleaning website and AI receptionist for Kansas City. Get found on Google, turn visits into booked cleans, see every lead tracked. From $197/mo.',
-    ogTitle: 'Cleaning Website + AI Receptionist, Kansas City | FrontDesk',
+    ogTitle: 'AI Receptionist for Cleaning Companies in KC | FrontDesk AI',
     ogDescription:
       'Cleaning website and AI receptionist for Kansas City. Get found on Google, turn visits into booked cleans, see every lead tracked. From $197/mo.',
     ogImage: '/og/cleaning.png',

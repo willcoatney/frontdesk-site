@@ -1,22 +1,19 @@
 /**
- * DRAFT pending Will (SEO brief section 5, question 1).
- *
- * The booking button has always said 15 minutes. Body copy did not.
- * Go-live timing also disagreed across pages. This file is the single
- * answer until Will confirms it: 15-minute demo, and about two weeks to go live.
+ * Will confirmed these on Dec 15, 2026, 6:45 AM CT.
+ * A 15-minute demo, and go-live in about two weeks, everywhere.
  * Do not hardcode either value anywhere else.
+ * The monthly strategy call on Growth is a separate call, not this demo.
  */
 
-/** DRAFT pending Will. */
 export const DEMO_MINUTES = 15
 
-/** DRAFT pending Will. Button label and body copy. */
+/** Button label and body copy. */
 export const DEMO_LABEL = '15-minute demo'
 
-/** DRAFT pending Will. Use in sentences: "Plan on about two weeks". */
+/** Use in sentences: "Plan on about two weeks". */
 export const GO_LIVE = 'about two weeks'
 
-/** DRAFT pending Will. Hero reassurance line. */
+/** Hero reassurance line. */
 export const GO_LIVE_SHORT = 'about 2 weeks'
 
 export const DEMO_REASSURANCE = `${DEMO_LABEL} · You keep your number · Live in ${GO_LIVE_SHORT}`

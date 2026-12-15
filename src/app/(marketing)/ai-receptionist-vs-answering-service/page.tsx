@@ -34,7 +34,7 @@ const rows: { topic: string; front: string; service: string }[] = [
   {
     topic: 'How you see results',
     front:
-      'Pro and Growth: a monthly report of calls answered, missed calls texted back, forms, and booked appointments. Starter: every lead texted to you.',
+      'Pro and Growth: a monthly report of calls answered, missed calls texted back, forms, and booked appointments, showing which calls came from the Google profile and the website. Starter: every lead texted to you.',
     service: 'Ask what reporting they provide. We do not describe a vendor we have not named.',
   },
   {

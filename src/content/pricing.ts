@@ -85,7 +85,7 @@ export const RECEPTIONIST_COMPARE =
 export function workingFaq() {
   return {
     q: "How do I know it's working?",
-    a: 'On Pro and Growth you get a monthly report with the calls answered, missed calls texted back, form and chat requests, and booked appointments, plus what your Google profile drove. Starter texts you every lead as it comes in. We do not report rankings as the headline, because rankings are not jobs.',
+    a: 'On Pro and Growth you get a monthly report with the calls answered, missed calls texted back, form and chat requests, and booked appointments. The report shows which calls came from your Google profile and your website. Starter texts you every lead as it comes in. We do not report rankings as the headline, because rankings are not jobs.',
   }
 }
 

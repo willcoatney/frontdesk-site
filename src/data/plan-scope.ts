@@ -3,10 +3,17 @@
  * Prices stay in src/content/pricing.ts. Change a quantity here and the
  * rendered line changes with it.
  *
- * Source: SEO brief section 3 (Dec 14, 2026). Will answered two of those
- * questions on Dec 15, 2026: FrontDesk writes Growth's website posts, and
- * SEO work does not count toward the monthly edit limit.
+ * Source: SEO brief section 3, then Will's list where they differ.
+ * Dec 15, 2026: FrontDesk writes Growth's website posts; SEO work is outside
+ * the edit cap; Pro is 1-2 Google posts a month; Growth is up to 15 core pages.
+ * Pro and Growth include a tracking number so profile and website calls can be told apart.
  */
+
+export const TRACKED_CALLS =
+  'Tracked calls, so you see which calls came from your Google profile and website.'
+
+export const REPORT_LINE =
+  'Monthly report of calls, forms, and booked appointments, showing which calls came from your Google profile and website.'
 
 /** Public sentence. SEO and the posts on the card are outside the edit cap. */
 export const SEO_EDIT_NOTE = "SEO work doesn't count toward your monthly edit limit."
@@ -27,13 +34,14 @@ export const PLAN_SCOPE = {
   pro: {
     pagesAtLaunch: 6,
     pagesRefreshedPerQuarter: 2,
-    googlePostsPerMonth: 2,
+    /** Will, Dec 15: 1-2 local posts a month, shown as this label. */
+    googlePostsLabel: '1-2',
     keywordsResearched: 25,
     keywordsTracked: 10,
     siteEditsPerMonth: 5,
   },
   growth: {
-    pagesAtLaunch: 10,
+    pagesAtLaunch: 15,
     pagesRefreshedPerQuarter: 3,
     googlePostsPerMonth: 4,
     websitePostsPerMonth: 2,
@@ -71,15 +79,16 @@ export const PLAN_BULLETS: Record<PlanId, readonly string[]> = {
   ],
   pro: [
     `Up to ${pro.pagesAtLaunch} pages with internal links and FAQ schema, ${pro.pagesRefreshedPerQuarter} pages refreshed per quarter`,
-    `Full Google Business Profile optimization, ${pro.googlePostsPerMonth} Google posts/month`,
+    `Full Google Business Profile optimization, ${pro.googlePostsLabel} Google posts/month`,
     `${pro.keywordsResearched} keywords researched, ${pro.keywordsTracked} tracked`,
     'An AI receptionist that quotes inside your bands and books the window, plus chat and text',
     'GoHighLevel CRM with pipeline and review requests',
-    'Monthly report of calls, forms, booked appointments, and Google profile actions',
+    TRACKED_CALLS,
+    REPORT_LINE,
     editsLine(pro.siteEditsPerMonth),
   ],
   growth: [
-    `Up to ${growth.pagesAtLaunch} pages, ${growth.pagesRefreshedPerQuarter} refreshed per quarter`,
+    `Up to ${growth.pagesAtLaunch} core pages, ${growth.pagesRefreshedPerQuarter} refreshed per quarter`,
     `${growth.googlePostsPerMonth} Google posts/month, plus ${growth.websitePostsPerMonth} website posts/month, written by FrontDesk`,
     `${growth.serviceAreaPagesAtLaunch} service-area pages at launch, then ${growth.serviceAreaPagesPerMonth}/month`,
     `${growth.citationsFirst90Days} citations in the first 90 days`,
@@ -87,6 +96,7 @@ export const PLAN_BULLETS: Record<PlanId, readonly string[]> = {
     `${growth.competitorsReviewedQuarterly} competitors reviewed quarterly`,
     `${growth.keywordsTracked} keywords tracked`,
     'Automated review requests after each finished job',
+    TRACKED_CALLS,
     'Custom dashboard fed by the voice line and the CRM',
     `${growth.strategyCallMinutes}-minute strategy call monthly`,
     editsLine(growth.siteEditsPerMonth),

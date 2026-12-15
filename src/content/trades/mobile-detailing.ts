@@ -7,10 +7,10 @@ const trade: TradeConfig = {
   vehicle: 'van',
   keepDoing: 'on driveways',
   metadata: {
-    title: 'Mobile Detailing Website + AI Receptionist, KC | FrontDesk',
+    title: 'AI Receptionist for Mobile Detailing in KC | FrontDesk AI',
     description:
       'Mobile Detailing website and AI receptionist for Kansas City. Get found on Google, turn visits into booked details, see every lead tracked. From $197/mo.',
-    ogTitle: 'Mobile Detailing Website + AI Receptionist, KC | FrontDesk',
+    ogTitle: 'AI Receptionist for Mobile Detailing in KC | FrontDesk AI',
     ogDescription:
       'Mobile Detailing website and AI receptionist for Kansas City. Get found on Google, turn visits into booked details, see every lead tracked. From $197/mo.',
     ogImage: '/og/mobile-detailing.png',

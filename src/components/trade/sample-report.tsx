@@ -2,6 +2,8 @@ import styles from './trade.module.css'
 
 const ROWS = [
   'Calls answered',
+  'Calls from the Google profile',
+  'Calls from the website',
   'Missed calls texted back',
   'Form and chat requests',
   'Booked appointments',
@@ -14,8 +16,8 @@ export function SampleReport() {
       <h2 className={`${styles.display} text-2xl text-[#1C1915] sm:text-3xl`}>See every lead. Every month.</h2>
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#3C3832]">
         On Pro and Growth you get a plain-English report: calls answered, missed calls texted back, form and chat
-        requests, booked appointments, and what your Google profile drove. We report jobs in progress, not rankings.
-        Starter texts you every lead as it comes in.
+        requests, booked appointments, and which calls came from your Google profile and website. We report jobs in
+        progress, not rankings. Starter texts you every lead as it comes in.
       </p>
       <figure className="mt-5 rounded-2xl border border-dashed border-[#C9BFB0] bg-[#F6F3EC] p-4 sm:p-5">
         <figcaption className="text-sm font-semibold text-[#1C1915]">

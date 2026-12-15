@@ -7,10 +7,10 @@ const trade: TradeConfig = {
   vehicle: 'truck',
   keepDoing: 'on the tools',
   metadata: {
-    title: 'Handyman Website + AI Receptionist, Kansas City | FrontDesk',
+    title: 'AI Receptionist for Handymen in Kansas City | FrontDesk AI',
     description:
       'Handyman website and AI receptionist for Kansas City. Get found on Google, turn visits into booked jobs, see every lead tracked. From $197/mo.',
-    ogTitle: 'Handyman Website + AI Receptionist, Kansas City | FrontDesk',
+    ogTitle: 'AI Receptionist for Handymen in Kansas City | FrontDesk AI',
     ogDescription:
       'Handyman website and AI receptionist for Kansas City. Get found on Google, turn visits into booked jobs, see every lead tracked. From $197/mo.',
     ogImage: '/og/handyman.png',

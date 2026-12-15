@@ -7,10 +7,10 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'on the roof',
   metadata: {
-    title: 'Roofing Website + AI Receptionist, Kansas City | FrontDesk',
+    title: 'AI Receptionist for Roofing Companies in KC | FrontDesk AI',
     description:
       'Roofing website and AI receptionist for Kansas City. Get found on Google, turn visits into booked inspections, see every lead tracked. From $197/mo.',
-    ogTitle: 'Roofing Website + AI Receptionist, Kansas City | FrontDesk',
+    ogTitle: 'AI Receptionist for Roofing Companies in KC | FrontDesk AI',
     ogDescription:
       'Roofing website and AI receptionist for Kansas City. Get found on Google, turn visits into booked inspections, see every lead tracked. From $197/mo.',
     ogImage: '/og/roofing.png',

@@ -57,7 +57,7 @@ export function llmsTxt(): string {
 
 > Your website becomes a lead generator that actually produces leads. Your Google Business Profile brings people in, your website turns them into leads, and an AI receptionist answers every call. Built in Olathe by Will Coatney for Kansas City service businesses.
 
-FrontDesk KC (${SITE}) is a website and an AI receptionist for Kansas City service businesses, residential or commercial. The flow is: found on Google, turned into a call or a form, answered every time. The voice line uses the number the business already publishes. Starter texts the owner every lead. Pro and Growth can quote inside bands the owner sets, book a window, and send a monthly report of calls, forms, and booked appointments. We do not promise rankings. Month-to-month after launch. Run by Will Coatney from Olathe. He will meet you in the metro.
+FrontDesk KC (${SITE}) is a website and an AI receptionist for Kansas City service businesses, residential or commercial. The flow is: found on Google, turned into a call or a form, answered every time. The voice line uses the number the business already publishes. A demo is 15 minutes. Go-live is about two weeks. Starter texts the owner every lead. Pro and Growth can quote inside bands the owner sets, book a window, and send a monthly report of calls, forms, and booked appointments, including which calls came from the Google profile and the website. We do not promise rankings. Month-to-month after launch. Run by Will Coatney from Olathe. He will meet you in the metro.
 
 Phone: ${PHONE}
 
@@ -67,11 +67,11 @@ Kansas City metro, both sides of the state line (913 and 816). Built and run fro
 
 ## Services
 
-- Website on every plan. One page with basic on-page SEO on Starter. Up to 6 pages on Pro. Up to 10 pages on Growth, plus service-area pages.
-- Google Business Profile: linked, with name, address, and phone matched, on Starter. Optimization and posts on Pro and Growth.
+- Website on every plan. One page with basic on-page SEO on Starter. Up to 6 pages on Pro. Up to 15 core pages on Growth, plus service-area pages (3 at launch, then 1 a month).
+- Google Business Profile: linked, with name, address, and phone matched, on Starter. Pro adds optimization and 1-2 Google posts a month. Growth adds 4 Google posts a month.
 - AI voice receptionist on the number already on the truck, the site, and the Google listing. Starter takes a message and texts the owner. Pro and Growth quote inside bands the owner approves and can book.
 - Missed-call text-back on every plan. Chat and two-way text are on Pro and Growth.
-- Call and form tracking with a monthly report on Pro and Growth. Starter texts every lead. No ranking report.
+- Pro and Growth include a dedicated tracking number and a monthly report that shows which calls came from the Google profile and the website, plus forms and booked appointments. Starter texts every lead. No ranking report.
 - GoHighLevel CRM with pipeline and review requests on Pro and Growth. Growth adds automated review requests after a finished job, citations, link outreach with no placement guarantee, and a monthly strategy call.
 - Growth includes 2 website posts a month, written by FrontDesk, plus 4 Google posts a month.
 - Site edits: up to 2 a month on Starter, up to 5 a month on Pro and Growth. SEO work doesn't count toward the monthly edit limit. Edits past the allowance are quoted before the work starts.

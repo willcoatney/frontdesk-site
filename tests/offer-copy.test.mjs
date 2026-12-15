@@ -29,10 +29,10 @@ test('plan scope uses the SEO brief quantities', () => {
   assert.match(scope, /pagesOptimized: 1/)
   assert.match(scope, /pagesAtLaunch: 6/)
   assert.match(scope, /pagesRefreshedPerQuarter: 2/)
-  assert.match(scope, /googlePostsPerMonth: 2/)
+  assert.match(scope, /googlePostsLabel: '1-2'/)
   assert.match(scope, /keywordsResearched: 25/)
   assert.match(scope, /keywordsTracked: 10/)
-  assert.match(scope, /pagesAtLaunch: 10/)
+  assert.match(scope, /pagesAtLaunch: 15/)
   assert.match(scope, /googlePostsPerMonth: 4/)
   assert.match(scope, /websitePostsPerMonth: 2/)
   assert.match(scope, /serviceAreaPagesAtLaunch: 3/)
@@ -41,11 +41,11 @@ test('plan scope uses the SEO brief quantities', () => {
   assert.match(scope, /strategyCallMinutes: 30/)
 })
 
-test('demo length and go-live live in the draft timing file', () => {
+test('demo length and go-live are the confirmed values', () => {
   const timing = readFileSync(new URL('../src/content/offer-timing.ts', import.meta.url), 'utf8')
-  assert.match(timing, /DRAFT pending Will/)
   assert.match(timing, /DEMO_MINUTES = 15/)
   assert.match(timing, /GO_LIVE = 'about two weeks'/)
+  assert.equal(/DRAFT pending Will/.test(timing), false)
 })
 
 test('body copy does not keep the old demo or go-live answers', () => {

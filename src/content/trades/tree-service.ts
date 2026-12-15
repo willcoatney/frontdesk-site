@@ -7,10 +7,10 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'climbing',
   metadata: {
-    title: 'Tree Service Website + AI Receptionist, Kansas City | FrontDesk',
+    title: 'AI Receptionist for Tree Service in KC | FrontDesk AI',
     description:
       'Tree Service website and AI receptionist for Kansas City. Get found on Google, turn visits into booked estimates, see every lead tracked. From $197/mo.',
-    ogTitle: 'Tree Service Website + AI Receptionist, Kansas City | FrontDesk',
+    ogTitle: 'AI Receptionist for Tree Service in KC | FrontDesk AI',
     ogDescription:
       'Tree Service website and AI receptionist for Kansas City. Get found on Google, turn visits into booked estimates, see every lead tracked. From $197/mo.',
     ogImage: '/og/tree-service.png',

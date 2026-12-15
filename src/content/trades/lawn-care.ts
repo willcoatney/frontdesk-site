@@ -7,10 +7,10 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'mowing',
   metadata: {
-    title: 'Lawn Care Website + AI Receptionist, Kansas City | FrontDesk',
+    title: 'AI Receptionist for Lawn Care in Kansas City | FrontDesk AI',
     description:
       'Lawn Care website and AI receptionist for Kansas City. Get found on Google, turn visits into booked routes, see every lead tracked. From $197/mo.',
-    ogTitle: 'Lawn Care Website + AI Receptionist, Kansas City | FrontDesk',
+    ogTitle: 'AI Receptionist for Lawn Care in Kansas City | FrontDesk AI',
     ogDescription:
       'Lawn Care website and AI receptionist for Kansas City. Get found on Google, turn visits into booked routes, see every lead tracked. From $197/mo.',
     ogImage: '/og/lawn-care.png',

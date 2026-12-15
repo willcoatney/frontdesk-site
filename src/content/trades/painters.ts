@@ -7,10 +7,10 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'painting',
   metadata: {
-    title: 'Painter Website + AI Receptionist, Kansas City | FrontDesk',
+    title: 'AI Receptionist for Painters in Kansas City | FrontDesk AI',
     description:
       'Painter website and AI receptionist for Kansas City. Get found on Google, turn visits into booked estimates, see every lead tracked. From $197/mo.',
-    ogTitle: 'Painter Website + AI Receptionist, Kansas City | FrontDesk',
+    ogTitle: 'AI Receptionist for Painters in Kansas City | FrontDesk AI',
     ogDescription:
       'Painter website and AI receptionist for Kansas City. Get found on Google, turn visits into booked estimates, see every lead tracked. From $197/mo.',
     ogImage: '/og/painters.png',

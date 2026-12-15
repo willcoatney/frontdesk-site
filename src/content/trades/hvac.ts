@@ -7,10 +7,10 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'on the roof or in the attic',
   metadata: {
-    title: 'HVAC Website + AI Receptionist, Kansas City | FrontDesk',
+    title: 'AI Receptionist for HVAC Companies in KC | FrontDesk AI',
     description:
       'HVAC website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
-    ogTitle: 'HVAC Website + AI Receptionist, Kansas City | FrontDesk',
+    ogTitle: 'AI Receptionist for HVAC Companies in KC | FrontDesk AI',
     ogDescription:
       'HVAC website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
     ogImage: '/og/hvac.png',

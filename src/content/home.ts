@@ -61,7 +61,7 @@ export const howSteps = [
   },
   {
     title: 'Live, then reported',
-    body: `Plan on ${GO_LIVE} from the demo, once we have the services, the hours, and the rules. Missed calls get a text back and the lead has a place to land. On Pro and Growth you get a monthly report of the calls, forms and bookings.`,
+    body: `Plan on ${GO_LIVE} from the demo, once we have the services, the hours, and the rules. Missed calls get a text back and the lead has a place to land. On Pro and Growth you get a monthly report of the calls, forms and bookings, including which calls came from the Google profile and the website.`,
   },
 ] as const
 
@@ -216,7 +216,7 @@ export const homeDemos: DemoConfig = {
 export const homeFaqs = [
   {
     q: 'What do I get for the monthly price?',
-    a: 'A lead flow, not just a tool. A website that turns visits into calls and booking requests, an AI receptionist that answers when you cannot, and follow-up when a call is missed. Pro and Growth add Google Business Profile work and a monthly report of your calls, forms and bookings. Prices: Starter $197 a month ($297 setup), Pro $397 ($497), Growth from $797 ($997). Month-to-month after launch.',
+    a: 'A lead flow, not just a tool. A website that turns visits into calls and booking requests, an AI receptionist that answers when you cannot, and follow-up when a call is missed. Pro and Growth add Google Business Profile work and a monthly report of your calls, forms and bookings, including which calls came from your Google profile and website. Prices: Starter $197 a month ($297 setup), Pro $397 ($497), Growth from $797 ($997). Month-to-month after launch.',
   },
   workingFaq(),
   pageOneFaq(),

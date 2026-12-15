@@ -12,10 +12,10 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'on the call',
   metadata: {
-    title: 'Plumber Website + AI Receptionist, Kansas City | FrontDesk',
+    title: 'AI Receptionist for Plumbers in Kansas City | FrontDesk AI',
     description:
       'Plumber website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
-    ogTitle: 'Plumber Website + AI Receptionist, Kansas City | FrontDesk',
+    ogTitle: 'AI Receptionist for Plumbers in Kansas City | FrontDesk AI',
     ogDescription:
       'Plumber website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
     ogImage: '/og/plumbers.png',

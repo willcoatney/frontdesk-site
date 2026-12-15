@@ -7,10 +7,10 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'on routes',
   metadata: {
-    title: 'Pest Control Website + AI Receptionist, Kansas City | FrontDesk',
+    title: 'AI Receptionist for Pest Control in KC | FrontDesk AI',
     description:
       'Pest Control website and AI receptionist for Kansas City. Get found on Google, turn visits into booked visits, see every lead tracked. From $197/mo.',
-    ogTitle: 'Pest Control Website + AI Receptionist, Kansas City | FrontDesk',
+    ogTitle: 'AI Receptionist for Pest Control in KC | FrontDesk AI',
     ogDescription:
       'Pest Control website and AI receptionist for Kansas City. Get found on Google, turn visits into booked visits, see every lead tracked. From $197/mo.',
     ogImage: '/og/pest-control.png',

@@ -7,10 +7,10 @@ const trade: TradeConfig = {
   vehicle: 'trucks',
   keepDoing: 'running calls',
   metadata: {
-    title: 'Electrician Website + AI Receptionist, Kansas City | FrontDesk',
+    title: 'AI Receptionist for Electricians in KC | FrontDesk AI',
     description:
       'Electrician website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
-    ogTitle: 'Electrician Website + AI Receptionist, Kansas City | FrontDesk',
+    ogTitle: 'AI Receptionist for Electricians in KC | FrontDesk AI',
     ogDescription:
       'Electrician website and AI receptionist for Kansas City. Get found on Google, turn visits into booked service calls, see every lead tracked. From $197/mo.',
     ogImage: '/og/electricians.png',
