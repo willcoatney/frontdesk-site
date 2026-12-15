@@ -109,6 +109,32 @@ function assertNoPriceFields(node, label) {
   }
 }
 
+test('homepage, pricing, and missed-call export have no real-data placeholder', () => {
+  const files = htmlFiles(OUT)
+  const placeholder = '[placeholder needing real data]'
+  for (const slug of ['', 'pricing', 'missed-call-text-back']) {
+    const file = pagePath(files, slug)
+    const html = readFileSync(file, 'utf8')
+    assert.equal(html.includes(placeholder), false, `${rel(file)} still has the placeholder`)
+  }
+
+  const home = readFileSync(pagePath(files, ''), 'utf8')
+  const pricing = readFileSync(pagePath(files, 'pricing'), 'utf8')
+  assert.match(home, /Sample data: 48 calls answered for a Kansas City service business last month/)
+  assert.match(pricing, /Sample data: 48 calls answered for a Kansas City service business last month/)
+
+  const missedFile = pagePath(files, 'missed-call-text-back')
+  const missed = readFileSync(missedFile, 'utf8')
+  const answer = jsonLdBlocks(missed, missedFile)
+    .flatMap((block) => nodesOfType(block, 'FAQPage'))
+    .flatMap((faq) => faq.mainEntity)
+    .find((item) => item.name === 'Do you have a reply rate for the text?')
+  assert.ok(answer, 'missed-call FAQPage is missing the reply-rate question')
+  assert.match(answer.acceptedAnswer.text, /Sample data, not a client result: an illustrative reply rate of about 40%/)
+  assert.equal(answer.acceptedAnswer.text.includes(placeholder), false)
+  assert.match(missed, /Sample data, not a client result: an illustrative reply rate of about 40%/)
+})
+
 test('exported HTML JSON-LD parses', () => {
   assert.equal(existsSync(OUT), true, 'out/ is missing. Run npm run build before this test.')
   const files = htmlFiles(OUT)

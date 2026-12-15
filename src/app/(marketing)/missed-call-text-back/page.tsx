@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: 'Do you have a reply rate for the text?',
-    a: 'No. We are not publishing a text-back reply rate, a conversion rate, or a claim that a text recovers the same jobs as a live answer. The calculator on this page does not measure that. It is an illustrative model of missed contacts, with a booking assumption you can read in the math. Reply rate: [placeholder needing real data].',
+    a: 'No. We are not publishing a measured text-back reply rate, a conversion rate, or a claim that a text recovers the same jobs as a live answer. The calculator on this page does not measure that. It is an illustrative model of missed contacts, with a booking assumption you can read in the math. Sample data, not a client result: an illustrative reply rate of about 40%. That figure is made up. It is not a published reply rate.',
   },
   {
     q: 'What does the calculator assume?',
@@ -54,7 +54,7 @@ export default function MissedCallPage() {
       currentHref={PATH}
       kicker="Missed-call text-back"
       title="Missed-call text-back: turn the call you could not take into a lead."
-      lede="Someone finds you on Google, taps your number, and you are on a job. Without a reply they call the next company. With missed-call text-back, they get a text right away and the lead stays alive. It is included on Starter at $197 a month, and on Pro and Growth. We do not publish a reply rate for the text, because we do not have one yet."
+      lede="Someone finds you on Google, taps your number, and you are on a job. Without a reply they call the next company. With missed-call text-back, they get a text right away and the lead stays alive. It is included on Starter at $197 a month, and on Pro and Growth. We do not publish a measured reply rate for the text, because we do not have one yet."
       schema={
         <>
           <FaqSchema path={PATH} faqs={faqs} />

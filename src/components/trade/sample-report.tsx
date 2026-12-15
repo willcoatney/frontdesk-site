@@ -1,13 +1,13 @@
 import styles from './trade.module.css'
 
 const ROWS = [
-  'Calls answered',
-  'Calls from the Google profile',
-  'Calls from the website',
-  'Missed calls texted back',
-  'Form and chat requests',
-  'Booked appointments',
-  'Google profile actions',
+  { label: 'Calls answered', value: '48' },
+  { label: 'Calls from the Google profile', value: '32' },
+  { label: 'Calls from the website', value: '16' },
+  { label: 'Missed calls texted back', value: '13' },
+  { label: 'Form and chat requests', value: '9' },
+  { label: 'Booked appointments', value: '14' },
+  { label: 'Google profile actions', value: '71' },
 ] as const
 
 export function SampleReport() {
@@ -22,18 +22,21 @@ export function SampleReport() {
       </p>
       <figure className="mt-5 rounded-2xl border border-dashed border-[#C9BFB0] bg-[#F6F3EC] p-4 sm:p-5">
         <figcaption className="text-sm font-semibold text-[#1C1915]">
-          Sample report. Not a client result. Numbers are made up to show the layout.
+          Sample report. Not a client result. Sample data. Numbers are made up to show the layout.
         </figcaption>
         <dl className="mt-4 grid gap-2 sm:grid-cols-2">
-          {ROWS.map((label) => (
-            <div key={label} className="flex items-baseline justify-between gap-3 rounded-xl bg-white px-3 py-3">
-              <dt className="text-sm text-[#3C3832]">{label}</dt>
-              <dd className={`${styles.nums} text-sm font-semibold text-[#5C564E]`}>—</dd>
+          {ROWS.map((row) => (
+            <div key={row.label} className="flex items-baseline justify-between gap-3 rounded-xl bg-white px-3 py-3">
+              <dt className="text-sm text-[#3C3832]">{row.label}</dt>
+              <dd className={`${styles.nums} text-sm font-semibold text-[#1C1915]`}>{row.value}</dd>
             </div>
           ))}
         </dl>
         <p className="mt-4 text-sm leading-relaxed text-[#5C564E]">
-          [placeholder needing real data] [N] calls answered for [client type] last month
+          Sample data: 48 calls answered for a Kansas City service business last month. 32 came from the Google
+          profile and 16 from the website. The 13 missed-call texts were calls that were not answered. There were also
+          9 form and chat requests and 14 booked appointments. Google profile actions, 71, include those 32 calls plus
+          direction requests and website clicks.
         </p>
       </figure>
     </div>
