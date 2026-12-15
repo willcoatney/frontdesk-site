@@ -130,9 +130,15 @@ test('homepage, pricing, and missed-call export have no real-data placeholder', 
     .flatMap((faq) => faq.mainEntity)
     .find((item) => item.name === 'Do you have a reply rate for the text?')
   assert.ok(answer, 'missed-call FAQPage is missing the reply-rate question')
-  assert.match(answer.acceptedAnswer.text, /Sample data, not a client result: an illustrative reply rate of about 40%/)
+  assert.match(
+    answer.acceptedAnswer.text,
+    /When the call is missed, the caller gets a text right away and can reply, so the conversation continues instead of ending at voicemail\. You get that lead texted to you\. Sample data, not a client result: an illustrative reply rate of about 40%/,
+  )
   assert.equal(answer.acceptedAnswer.text.includes(placeholder), false)
-  assert.match(missed, /Sample data, not a client result: an illustrative reply rate of about 40%/)
+  assert.match(
+    missed,
+    /When the call is missed, the caller gets a text right away and can reply, so the conversation continues instead of ending at voicemail/,
+  )
 })
 
 test('exported HTML JSON-LD parses', () => {
