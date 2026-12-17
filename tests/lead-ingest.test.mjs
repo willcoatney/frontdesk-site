@@ -327,6 +327,54 @@ test('a public mockup request is saved as a new form lead without a bearer token
   assert.equal((await listProspects(store)).length, 1)
 })
 
+test('a public mockup without a business uses the person name as the card title', async () => {
+  const store = memoryStore()
+  const created = await handleRequest(
+    post(
+      {
+        name: 'Pat Example',
+        email: 'pat@example.com',
+        phone: '913-555-0144',
+        trade: 'HVAC',
+        source: 'form',
+      },
+      { token: null },
+    ),
+    { env, store, now },
+  )
+  assert.equal(created.status, 200)
+  assert.equal((await created.json()).action, 'created')
+  const [prospect] = await listProspects(store)
+  assert.equal(prospect.businessName, 'Pat Example')
+  assert.equal(prospect.email, 'pat@example.com')
+  assert.equal(prospect.phone, '913-555-0144')
+  assert.equal(prospect.trade, 'HVAC')
+  assert.equal(prospect.website, '')
+  assert.equal(prospect.source, 'form')
+  assert.equal(prospect.stage, 'new')
+  assert.equal(prospect.notes.includes('Name:'), false)
+  assert.match(prospect.notes, /Form\nRequested a free website mockup/)
+
+  const withBusiness = await handleRequest(
+    post(
+      {
+        name: 'Sam Owner',
+        business: 'Summit Plumbing',
+        email: 'owner@summit.example',
+        phone: '913-555-0199',
+        source: 'email',
+        notes: 'Asked for pricing.',
+      },
+      { token: env.FRONTDESK_LEAD_INGEST_TOKEN },
+    ),
+    { env, store, now },
+  )
+  assert.equal(withBusiness.status, 200)
+  const saved = (await listProspects(store)).find((item) => item.email === 'owner@summit.example')
+  assert.equal(saved.businessName, 'Summit Plumbing')
+  assert.match(saved.notes, /Name: Sam Owner/)
+})
+
 test('a public mockup does not move an existing booked prospect backward', async () => {
   const seeded = createProspectRecord(
     [],
@@ -348,4 +396,230 @@ test('a public mockup does not move an existing booked prospect backward', async
   assert.equal(prospect.trade, 'Plumbers')
   assert.match(prospect.notes, /Requested a free website mockup/)
   assert.equal(prospect.notes.includes('please overwrite'), false)
+})
+
+const shortForm = {
+  name: 'Pat Example',
+  email: 'pat@example.com',
+  phone: '913-555-0144',
+  trade: 'HVAC',
+  source: 'form',
+}
+
+test('an authenticated email match fills a mockup card and promotes the person name to a business', async () => {
+  const store = memoryStore()
+  const created = await handleRequest(post(shortForm, { token: null }), { env, store, now })
+  const first = await created.json()
+  assert.equal(first.action, 'created')
+
+  const merged = await handleRequest(
+    post(
+      {
+        name: 'Pat Example',
+        business: 'Summit Plumbing',
+        email: 'PAT@example.com',
+        phone: '',
+        website: 'https://summit.example/',
+        trade: '',
+        notes: 'Has a crew of four.',
+        source: 'form',
+      },
+      { token: env.FRONTDESK_LEAD_INGEST_TOKEN },
+    ),
+    { env, store, now: new Date('2026-10-16T12:00:00Z') },
+  )
+  assert.equal(merged.status, 200)
+  assert.equal((await merged.json()).action, 'updated')
+  const prospects = await listProspects(store)
+  assert.equal(prospects.length, 1)
+  const prospect = prospects[0]
+  assert.equal(prospect.id, first.id)
+  assert.equal(prospect.businessName, 'Summit Plumbing')
+  assert.equal(prospect.email, 'pat@example.com')
+  assert.equal(prospect.phone, '913-555-0144')
+  assert.equal(prospect.trade, 'HVAC')
+  assert.equal(prospect.website, 'https://summit.example/')
+  assert.equal(prospect.source, 'form')
+  assert.equal(prospect.stage, 'new')
+  assert.match(prospect.notes, /Name: Pat Example/)
+  assert.match(prospect.notes, /Has a crew of four/)
+  assert.equal(prospect.notes.includes('Alternate'), false)
+
+  const blanked = structuredClone(await listProspects(store))
+  const stored = (await updateProspects(store, (list) => {
+    list[0].businessName = ''
+    return { prospects: list, action: 'updated', id: list[0].id }
+  }))
+  assert.equal(stored.error, undefined)
+  const renamed = await handleRequest(
+    post(
+      { email: 'pat@example.com', business: 'Renamed Plumbing', source: 'form', notes: 'Named the shop.' },
+      { token: env.FRONTDESK_LEAD_INGEST_TOKEN },
+    ),
+    { env, store, now: new Date('2026-10-17T12:00:00Z') },
+  )
+  assert.equal((await renamed.json()).action, 'updated')
+  const afterBlank = (await listProspects(store))[0]
+  assert.equal(afterBlank.businessName, 'Renamed Plumbing')
+  assert.equal(afterBlank.phone, '913-555-0144')
+  assert.equal(blanked[0].email, 'pat@example.com')
+
+  const other = await handleRequest(
+    post(
+      {
+        name: 'Other Person',
+        business: 'Other Co',
+        email: 'pat@example.com',
+        source: 'form',
+        notes: 'Different shop.',
+      },
+      { token: env.FRONTDESK_LEAD_INGEST_TOKEN },
+    ),
+    { env, store, now: new Date('2026-10-18T12:00:00Z') },
+  )
+  assert.equal((await other.json()).action, 'updated')
+  const kept = (await listProspects(store))[0]
+  assert.equal(kept.businessName, 'Renamed Plumbing')
+  assert.match(kept.notes, /Alternate business: Other Co/)
+  assert.equal((await listProspects(store)).length, 1)
+})
+
+function webhookEnv(extra = {}) {
+  return {
+    ...env,
+    MOCKUP_AUTORESPONDER_WEBHOOK_URL: 'https://hooks.example/mockup',
+    MOCKUP_AUTORESPONDER_WEBHOOK_SECRET: 'webhook-secret',
+    ...extra,
+  }
+}
+
+test('the mockup autoresponder fires only for a new form lead when both secrets are set', async () => {
+  const calls = []
+  const fetchImpl = async (url, init) => {
+    calls.push({ url, init })
+    return new Response('ok', { status: 200 })
+  }
+  const store = memoryStore()
+  const created = await handleRequest(post(shortForm, { token: null }), {
+    env: webhookEnv(),
+    store,
+    now,
+    fetchImpl,
+  })
+  assert.equal(created.status, 200)
+  const body = await created.json()
+  assert.equal(body.action, 'created')
+  assert.equal(calls.length, 1)
+  assert.equal(calls[0].url, 'https://hooks.example/mockup')
+  assert.equal(calls[0].init.method, 'POST')
+  assert.equal(calls[0].init.headers.Authorization, 'Bearer webhook-secret')
+  assert.equal(calls[0].init.headers['Content-Type'], 'application/json')
+  assert.deepEqual(JSON.parse(calls[0].init.body), {
+    leadId: body.id,
+    source: 'form',
+    name: 'Pat Example',
+    email: 'pat@example.com',
+    phone: '913-555-0144',
+    trade: 'HVAC',
+  })
+
+  const again = await handleRequest(post(shortForm, { token: null }), {
+    env: webhookEnv(),
+    store,
+    now,
+    fetchImpl,
+  })
+  assert.equal((await again.json()).action, 'unchanged')
+  assert.equal(calls.length, 1)
+
+  const emailLead = await handleRequest(
+    post({ business: 'Mail Co', email: 'mail@example.com', source: 'email' }, { token: env.FRONTDESK_LEAD_INGEST_TOKEN }),
+    { env: webhookEnv(), store, now, fetchImpl },
+  )
+  assert.equal((await emailLead.json()).action, 'created')
+  assert.equal(calls.length, 1)
+
+  const quiet = []
+  const skipped = await handleRequest(post({ ...shortForm, email: 'quiet@example.com' }, { token: null }), {
+    env,
+    store: memoryStore(),
+    now,
+    fetchImpl: async () => {
+      quiet.push('called')
+      return new Response('no')
+    },
+  })
+  assert.equal((await skipped.json()).action, 'created')
+  assert.deepEqual(quiet, [])
+
+  const half = []
+  await handleRequest(post({ ...shortForm, email: 'half@example.com' }, { token: null }), {
+    env: webhookEnv({ MOCKUP_AUTORESPONDER_WEBHOOK_SECRET: '' }),
+    store: memoryStore(),
+    now,
+    fetchImpl: async () => {
+      half.push('called')
+      return new Response('no')
+    },
+  })
+  assert.deepEqual(half, [])
+
+  const trapped = []
+  const trapStore = memoryStore()
+  const honeypot = await handleRequest(post({ ...shortForm, email: 'bot@example.com', fd_hp: 'bot' }, { token: null }), {
+    env: webhookEnv(),
+    store: trapStore,
+    now,
+    fetchImpl: async () => {
+      trapped.push('called')
+      return new Response('no')
+    },
+  })
+  assert.equal(honeypot.status, 200)
+  assert.equal((await honeypot.json()).action, 'unchanged')
+  assert.equal((await listProspects(trapStore)).length, 0)
+  assert.deepEqual(trapped, [])
+})
+
+test('a webhook error or non-2xx response still saves the form lead', async () => {
+  const store = memoryStore()
+  const broken = await handleRequest(post(shortForm, { token: null }), {
+    env: webhookEnv(),
+    store,
+    now,
+    fetchImpl: async () => {
+      throw new Error('down')
+    },
+  })
+  assert.equal(broken.status, 200)
+  assert.equal((await broken.json()).action, 'created')
+  assert.equal((await listProspects(store)).length, 1)
+
+  const rejected = await handleRequest(
+    post({ ...shortForm, name: 'Other Example', email: 'other@example.com', phone: '913-555-0145' }, { token: null }),
+    {
+    env: webhookEnv(),
+    store,
+    now,
+    fetchImpl: async () => new Response('no', { status: 502 }),
+  })
+  assert.equal(rejected.status, 200)
+  assert.equal((await rejected.json()).ok, true)
+  assert.equal((await listProspects(store)).length, 2)
+
+  const slow = await handleRequest(
+    post({ ...shortForm, name: 'Slow Example', email: 'slow@example.com', phone: '913-555-0146' }, { token: null }),
+    {
+    env: webhookEnv(),
+    store,
+    now,
+    webhookTimeoutMs: 20,
+    fetchImpl: (_url, init) =>
+      new Promise((resolve, reject) => {
+        init.signal.addEventListener('abort', () => reject(new Error('aborted')))
+      }),
+  })
+  assert.equal(slow.status, 200)
+  assert.equal((await slow.json()).action, 'created')
+  assert.equal((await listProspects(store)).length, 3)
 })

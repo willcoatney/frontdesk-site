@@ -99,7 +99,6 @@ export function buildMockupLead(input) {
 
   const business = clip(source.business, 200)
   if (business.error) errors.business = 'Business name looks invalid'
-  else if (!business.value) errors.business = 'Business name is required'
 
   const phone = clip(source.phone, 160)
   if (phone.error) errors.phone = 'Phone looks invalid'
@@ -133,12 +132,12 @@ export function buildMockupLead(input) {
 
   const body = {
     name: name.value,
-    business: business.value,
     email: email.value,
     phone: phone.value,
     source: MOCKUP_SOURCE,
     notes: MOCKUP_NOTE,
   }
+  if (business.value) body.business = business.value
   if (website) body.website = website
   if (trade) body.trade = trade
   return { body }

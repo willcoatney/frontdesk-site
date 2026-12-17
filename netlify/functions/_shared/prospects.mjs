@@ -827,8 +827,11 @@ function rememberExternalId(prospect, externalId) {
 }
 
 function rememberBusiness(prospect, business, name) {
+  // A 3-field mockup stores the person's name as the card title. A later lead
+  // that names a real business replaces that title instead of keeping it.
+  const titleIsPerson = Boolean(name) && nameKey(prospect.businessName) === nameKey(name)
   if (business) {
-    if (isPlaceholderName(prospect.businessName)) prospect.businessName = business
+    if (isPlaceholderName(prospect.businessName) || titleIsPerson) prospect.businessName = business
     else if (nameKey(prospect.businessName) !== nameKey(business)) {
       prospect.notes = appendUnique(prospect.notes, `Alternate business: ${business}`)
     }

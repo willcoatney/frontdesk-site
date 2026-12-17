@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { trackEvent } from '@/components/analytics'
 import { PHONE, PHONE_HREF } from '@/components/trade/constants'
@@ -9,13 +9,11 @@ import {
   MOCKUP_CTA_LABEL,
   MOCKUP_FORM_ID,
   MOCKUP_FORM_NAME,
-  OTHER_TRADE,
-  TRADE_LABELS,
   buildMockupLead,
   tradeFromQuery,
 } from '@/lib/mockup-lead.mjs'
 
-const FIELD_ORDER = ['name', 'business', 'phone', 'email', 'website', 'trade'] as const
+const FIELD_ORDER = ['name', 'email', 'phone'] as const
 
 type FieldName = (typeof FIELD_ORDER)[number]
 
@@ -23,20 +21,14 @@ type Fields = Record<FieldName, string>
 
 const EMPTY: Fields = {
   name: '',
-  business: '',
-  phone: '',
   email: '',
-  website: '',
-  trade: '',
+  phone: '',
 }
 
 const LABELS: Record<FieldName, string> = {
   name: 'Name',
-  business: 'Business name',
-  phone: 'Phone',
   email: 'Email',
-  website: 'Current website',
-  trade: 'Trade',
+  phone: 'Phone',
 }
 
 const focus =
@@ -48,28 +40,19 @@ function fieldId(name: FieldName) {
 
 export function IntakeForm() {
   const params = useSearchParams()
-  const queryTrade = tradeFromQuery(params.get('trade') || '')
+  const trade = tradeFromQuery(params.get('trade') || '')
   const [fields, setFields] = useState<Fields>(EMPTY)
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({})
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle')
   const [banner, setBanner] = useState('')
-  const [tradeTouched, setTradeTouched] = useState(false)
   const honeypot = useRef('')
   const successRef = useRef<HTMLHeadingElement>(null)
-  const tradeHelpId = useId()
-
-  useEffect(() => {
-    if (!tradeTouched && queryTrade) {
-      setFields((current) => ({ ...current, trade: queryTrade }))
-    }
-  }, [queryTrade, tradeTouched])
 
   useEffect(() => {
     if (status === 'done') successRef.current?.focus()
   }, [status])
 
   function update(name: FieldName, value: string) {
-    if (name === 'trade') setTradeTouched(true)
     setFields((current) => ({ ...current, [name]: value }))
     setErrors((current) => {
       if (!current[name]) return current
@@ -83,7 +66,7 @@ export function IntakeForm() {
     event.preventDefault()
     if (status === 'submitting') return
 
-    const built = buildMockupLead(fields)
+    const built = buildMockupLead({ ...fields, trade })
     if (built.errors) {
       setErrors(built.errors)
       setStatus('error')
@@ -172,20 +155,14 @@ export function IntakeForm() {
       className="rounded-3xl border border-[#DDD5C8] bg-[#FBF8F3] px-5 py-6 sm:px-8 sm:py-8"
     >
       <div className="grid gap-4">
+        <Field name="name" value={fields.name} error={errors.name} autoComplete="name" onChange={update} />
         <Field
-          name="name"
-          value={fields.name}
-          error={errors.name}
-          autoComplete="name"
-          required
-          onChange={update}
-        />
-        <Field
-          name="business"
-          value={fields.business}
-          error={errors.business}
-          autoComplete="organization"
-          required
+          name="email"
+          value={fields.email}
+          error={errors.email}
+          type="email"
+          inputMode="email"
+          autoComplete="email"
           onChange={update}
         />
         <Field
@@ -195,61 +172,8 @@ export function IntakeForm() {
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          required
           onChange={update}
         />
-        <Field
-          name="email"
-          value={fields.email}
-          error={errors.email}
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          required
-          onChange={update}
-        />
-        <Field
-          name="website"
-          value={fields.website}
-          error={errors.website}
-          type="url"
-          inputMode="url"
-          autoComplete="url"
-          onChange={update}
-        />
-        <div>
-          <label htmlFor={fieldId('trade')} className="block text-sm font-semibold text-[#1C1915]">
-            {LABELS.trade} <span className="font-medium text-[#5C564E]">(optional)</span>
-          </label>
-          <select
-            id={fieldId('trade')}
-            name="trade"
-            value={fields.trade}
-            aria-invalid={errors.trade ? true : undefined}
-            aria-describedby={errors.trade ? 'mockup-trade-error' : queryTrade ? tradeHelpId : undefined}
-            onChange={(event) => update('trade', event.target.value)}
-            className={`mt-1.5 w-full min-h-12 rounded-xl border bg-white px-3 text-base text-[#1C1915] ${
-              errors.trade ? 'border-[#9C4221]' : 'border-[#DDD5C8]'
-            } ${focus}`}
-          >
-            <option value="">Select a trade</option>
-            {TRADE_LABELS.map((label: string) => (
-              <option key={label} value={label}>
-                {label === OTHER_TRADE ? 'Something else' : label}
-              </option>
-            ))}
-          </select>
-          {queryTrade && fields.trade === queryTrade && !errors.trade ? (
-            <p id={tradeHelpId} className="mt-1.5 text-sm text-[#5C564E]">
-              Filled in from the page you came from. Change it if that is wrong.
-            </p>
-          ) : null}
-          {errors.trade ? (
-            <p id="mockup-trade-error" className="mt-1.5 text-sm font-medium text-[#9C4221]">
-              {errors.trade}
-            </p>
-          ) : null}
-        </div>
       </div>
 
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -304,7 +228,6 @@ function Field({
   name,
   value,
   error,
-  required = false,
   type = 'text',
   inputMode,
   autoComplete,
@@ -313,18 +236,16 @@ function Field({
   name: FieldName
   value: string
   error?: string
-  required?: boolean
   type?: string
-  inputMode?: 'tel' | 'email' | 'url'
+  inputMode?: 'tel' | 'email'
   autoComplete: string
   onChange: (name: FieldName, value: string) => void
 }) {
   const errorId = `${fieldId(name)}-error`
-  const optional = name === 'website'
   return (
     <div>
       <label htmlFor={fieldId(name)} className="block text-sm font-semibold text-[#1C1915]">
-        {LABELS[name]} {optional ? <span className="font-medium text-[#5C564E]">(optional)</span> : null}
+        {LABELS[name]}
       </label>
       <input
         id={fieldId(name)}
@@ -332,10 +253,10 @@ function Field({
         type={type}
         inputMode={inputMode}
         autoComplete={autoComplete}
-        autoCapitalize={name === 'email' || name === 'website' ? 'none' : undefined}
-        spellCheck={name === 'email' || name === 'website' ? false : undefined}
-        required={required}
-        aria-required={required || undefined}
+        autoCapitalize={name === 'email' ? 'none' : undefined}
+        spellCheck={name === 'email' ? false : undefined}
+        required
+        aria-required="true"
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         value={value}

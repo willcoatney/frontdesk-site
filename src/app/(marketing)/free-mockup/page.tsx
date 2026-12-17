@@ -12,7 +12,7 @@ export const dynamic = 'force-static'
 const PATH = '/free-mockup'
 const TITLE = 'Request Your Free Website Mockup | FrontDesk KC'
 const DESCRIPTION =
-  'Send your name, business, phone, and email. Will sketches a free website mockup for your Kansas City service business. Call (913) 349-8507 if you would rather talk.'
+  'Send your name, email, and phone. Will sketches a free website mockup for your Kansas City service business. Call (913) 349-8507 if you would rather talk.'
 
 export const metadata = pageMeta({
   path: PATH,
@@ -66,8 +66,7 @@ export default function FreeMockupPage() {
           Request your free website mockup.
         </h1>
         <p className="mt-4 text-base leading-relaxed text-[#3C3832] sm:text-lg">
-          A short form. Will uses it to sketch a site around the work you do. If you already have a site, add the
-          address. If you would rather talk, call{' '}
+          A short form. Will uses it to sketch a site around the work you do. If you would rather talk, call{' '}
           <a href={PHONE_HREF} className="font-semibold text-[#1B4332] underline underline-offset-4">
             {PHONE}
           </a>

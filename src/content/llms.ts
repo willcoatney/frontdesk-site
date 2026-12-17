@@ -52,7 +52,7 @@ export function llmsTxt(): string {
     pageLine(
       '/free-mockup',
       'Free website mockup',
-      'Request a free website mockup. Name, business, phone, and email. Current website and trade are optional. No ranking promise.',
+      'Request a free website mockup. Name, email, and phone. A trade page can pass the trade along. No ranking promise.',
     ),
     ...siteNav.map((page) => pageLine(page.href, page.label, siteLines[page.href])),
     ...tradeNav.map((trade) => pageLine(`/${trade.slug}`, trade.label, tradeLines[trade.slug])),
