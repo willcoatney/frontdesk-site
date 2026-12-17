@@ -104,10 +104,8 @@ Set `FRONTDESK_LEAD_INGEST_TOKEN` in the Netlify UI (Functions scope). Do not co
 ```json
 {
   "name": "Pat Example",
-  "business": "Summit Plumbing",
   "email": "owner@summit.example",
   "phone": "913-555-0101",
-  "website": "https://summit.example/",
   "trade": "Plumbers",
   "source": "form",
   "notes": "Requested a free website mockup.",
@@ -115,6 +113,8 @@ Set `FRONTDESK_LEAD_INGEST_TOKEN` in the Netlify UI (Functions scope). Do not co
 }
 ```
 
-`name`, `business`, `email`, `phone`, and `source: "form"` are required. `website` and `trade` are optional. `trade` must be one of the site trade labels or `Other`. `notes`, when sent, must be a string; the stored note is always `Requested a free website mockup.` A non-empty `fd_hp` honeypot returns `{ "ok": true, "action": "unchanged" }` and does not save. `stage`, `externalId`, and any other key are rejected with 401 when there is no bearer token. A wrong bearer token is 401 even if the body is a mockup request. A valid bearer token still accepts every existing lead shape.
+`name`, `email`, `phone`, and `source: "form"` are required. `business`, `website`, and `trade` are optional. The public form sends `trade` only when the visitor arrived with `?trade=` set to a known trade. `trade` must be one of the site trade labels or `Other`. `notes`, when sent, must be a string; the stored note is always `Requested a free website mockup.` A non-empty `fd_hp` honeypot returns `{ "ok": true, "action": "unchanged" }` and does not save. `stage`, `externalId`, and any other key are rejected with 401 when there is no bearer token. A wrong bearer token is 401 even if the body is a mockup request. A valid bearer token still accepts every existing lead shape, including a required-looking `business` on email and outreach leads.
 
-A new prospect is stage `new` and source `form`. The business name is the card title. When the person name differs, notes include `Name: …`. There is no tag field. An existing prospect matched by email, phone, or business keeps its stage and source; empty fields are filled and the mockup note is appended once.
+A new prospect is stage `new` and source `form`. The card title is the business name when one was sent, otherwise the person's name. When the person name differs from that title, notes include `Name: …`. There is no tag field. An existing prospect matched by email, phone, or business keeps its stage and source. Empty fields are filled. A later authenticated lead with the same email and a real `business` replaces a title that is still the person's name (or blank). A different business on a card that already has its own business name is appended once as `Alternate business`. Non-empty `trade`, `website`, `phone`, and `notes` merge in. An empty value does not clear a stored field.
+
+When a new `source: "form"` lead is created (`action: "created"`, not a honeypot) and both `MOCKUP_AUTORESPONDER_WEBHOOK_URL` and `MOCKUP_AUTORESPONDER_WEBHOOK_SECRET` are set, the function POSTs `{ "leadId", "source": "form", "name", "email", "phone", "trade" }` to that URL with `Authorization: Bearer <secret>` and `Content-Type: application/json`. The fetch is aborted after 4.5 seconds. A timeout, network error, or non-2xx response is logged and does not change the `{ "ok": true }` response. If either variable is unset, no request is sent. This is the only webhook `lead-ingest` calls. The ElevenLabs alert webhook lives in `elevenlabs-call-alert.mjs` and is not used here.

@@ -59,11 +59,31 @@ test('a mockup lead keeps the pipeline fields and drops anything else', () => {
   assert.equal(JSON.stringify(built.body).includes('Owner@Summit.Example'), true)
 })
 
+test('the short form needs only name, email, and phone, and keeps a trade from the query', () => {
+  const built = buildMockupLead({
+    name: 'Pat Example',
+    email: 'pat@example.com',
+    phone: '913-555-0101',
+    trade: 'HVAC',
+  })
+  assert.equal(built.errors, undefined)
+  assert.deepEqual(built.body, {
+    name: 'Pat Example',
+    email: 'pat@example.com',
+    phone: '913-555-0101',
+    trade: 'HVAC',
+    source: 'form',
+    notes: MOCKUP_NOTE,
+  })
+  assert.equal('business' in built.body, false)
+  assert.equal('website' in built.body, false)
+})
+
 test('client validation names the missing and bad fields', () => {
   const missing = buildMockupLead({})
   assert.equal(missing.body, undefined)
   assert.equal(missing.errors.name, 'Name is required')
-  assert.equal(missing.errors.business, 'Business name is required')
+  assert.equal(missing.errors.business, undefined)
   assert.equal(missing.errors.phone, 'Phone is required')
   assert.equal(missing.errors.email, 'Email is required')
 
