@@ -54,7 +54,7 @@ Set `FRONTDESK_BOOKING_SYNC_TOKEN` in the Netlify UI. Do not commit it.
 
 `POST https://frontdeskkc.com/.netlify/functions/lead-ingest` adds or updates a prospect from an email lead or an outreach reply. Other methods return 405.
 
-Auth is `Authorization: Bearer <token>`, compared in constant time with `FRONTDESK_LEAD_INGEST_TOKEN`. A wrong or missing token is 401. If that env var is unset, the function returns 503. Every response sends `Cache-Control: no-store` and `X-Robots-Tag: noindex, nofollow, noarchive`. The body must be JSON and at most 100,000 characters.
+Auth for every lead shape except the public mockup form is `Authorization: Bearer <token>`, compared in constant time with `FRONTDESK_LEAD_INGEST_TOKEN`. A wrong token is 401. A missing token is 401 unless the body is the public mockup form described below. If that env var is unset, the function returns 503. Every response sends `Cache-Control: no-store` and `X-Robots-Tag: noindex, nofollow, noarchive`. The body must be JSON and at most 100,000 characters. No CORS headers are set; the site form is same-origin.
 
 ```json
 {
@@ -95,4 +95,26 @@ curl -X POST https://frontdeskkc.com/.netlify/functions/lead-ingest \
   -d '{"business":"Summit Plumbing","email":"owner@summit.example","source":"outreach","notes":"Replied yes to Thursday."}'
 ```
 
-Set `FRONTDESK_LEAD_INGEST_TOKEN` in the Netlify UI (Functions scope). Do not commit it. Changing it requires a redeploy. This endpoint does not add a form to the website.
+Set `FRONTDESK_LEAD_INGEST_TOKEN` in the Netlify UI (Functions scope). Do not commit it. Changing it requires a redeploy.
+
+### Public website mockup form
+
+`/free-mockup` posts JSON to this function with no bearer token. That path accepts only:
+
+```json
+{
+  "name": "Pat Example",
+  "business": "Summit Plumbing",
+  "email": "owner@summit.example",
+  "phone": "913-555-0101",
+  "website": "https://summit.example/",
+  "trade": "Plumbers",
+  "source": "form",
+  "notes": "Requested a free website mockup.",
+  "fd_hp": ""
+}
+```
+
+`name`, `business`, `email`, `phone`, and `source: "form"` are required. `website` and `trade` are optional. `trade` must be one of the site trade labels or `Other`. `notes`, when sent, must be a string; the stored note is always `Requested a free website mockup.` A non-empty `fd_hp` honeypot returns `{ "ok": true, "action": "unchanged" }` and does not save. `stage`, `externalId`, and any other key are rejected with 401 when there is no bearer token. A wrong bearer token is 401 even if the body is a mockup request. A valid bearer token still accepts every existing lead shape.
+
+A new prospect is stage `new` and source `form`. The business name is the card title. When the person name differs, notes include `Name: …`. There is no tag field. An existing prospect matched by email, phone, or business keeps its stage and source; empty fields are filled and the mockup note is appended once.

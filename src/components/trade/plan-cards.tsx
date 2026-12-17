@@ -1,10 +1,10 @@
 import { Check } from 'lucide-react'
 import { PLAN_BULLETS } from '@/data/plan-scope'
 import { PLANS, PRICING_NOTE, RANKING_HONESTY } from '@/content/pricing'
-import { BookDemo } from './links'
+import { RequestMockup } from './links'
 import styles from './trade.module.css'
 
-export function PlanCards() {
+export function PlanCards({ trade }: { trade?: string }) {
   return (
     <>
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
@@ -37,7 +37,7 @@ export function PlanCards() {
                 </li>
               ))}
             </ul>
-            <BookDemo className="mt-auto w-full pt-6" />
+            <RequestMockup trade={trade} className="mt-auto w-full pt-6" />
           </article>
         ))}
       </div>

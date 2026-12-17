@@ -1,3 +1,5 @@
+import { MOCKUP_PATH } from './mockup-lead.mjs'
+
 export const SCROLL_MARKS = [25, 50, 75, 90]
 
 export const GA_MEASUREMENT_ID = 'G-32PPW2Y56D'
@@ -27,6 +29,18 @@ export function isAdminPath(pathname) {
   )
 }
 
+export function hidesChatWidget(pathname) {
+  if (isAdminPath(pathname)) return true
+  if (typeof pathname !== 'string' || pathname.length === 0) return false
+  const path = pathname.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
+  return path === MOCKUP_PATH
+}
+
+export function shouldTrackSubmit(form) {
+  if (!form || typeof form.getAttribute !== 'function') return true
+  return form.getAttribute('data-ga-submit') !== 'success'
+}
+
 export function linkLocation(node) {
   let current = node
   while (current) {
@@ -54,7 +68,7 @@ function sameResource(left, right) {
   return left.origin === right.origin && pathOf(left) === pathOf(right)
 }
 
-export function classifyAnchor({ href, pageUrl, bookingUrl }) {
+export function classifyAnchor({ href, pageUrl, bookingUrl, mockupPath = MOCKUP_PATH }) {
   if (typeof href !== 'string') return null
   const raw = href.trim()
   if (!raw || raw.startsWith('#')) return null
@@ -86,6 +100,13 @@ export function classifyAnchor({ href, pageUrl, bookingUrl }) {
   } catch {
     return null
   }
+
+  const path = url.pathname.replace(/\/+$/, '') || '/'
+  if (url.origin === page.origin && path === mockupPath) {
+    url.hash = ''
+    return { event: 'click_request_mockup', link_url: url.href }
+  }
+
   if (url.origin !== page.origin) {
     return { event: 'click_outbound', link_url: url.href }
   }

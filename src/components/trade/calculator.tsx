@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CalculatorConfig } from '@/content/trades/types'
-import { BookDemo } from './links'
+import { RequestMockup } from './links'
 import { WEEKS_PER_MONTH, estimateLeak, formatCount, formatMoney, type LeakInput } from './leak'
 import styles from './trade.module.css'
 
@@ -157,7 +157,7 @@ function ResultCard({
   )
 }
 
-export function LeakCalculator({ config }: { config: CalculatorConfig }) {
+export function LeakCalculator({ config, trade }: { config: CalculatorConfig; trade?: string }) {
   const reduced = usePrefersReducedMotion()
   const starting = config.presets.find((preset) => preset.id === config.defaultPresetId) ?? config.presets[0]
   const [input, setInput] = useState<LeakInput>({
@@ -349,7 +349,7 @@ export function LeakCalculator({ config }: { config: CalculatorConfig }) {
         <div className="hidden lg:block">
           <div className="sticky top-24 space-y-4">
             {card}
-            <BookDemo className="w-full" />
+            <RequestMockup trade={trade} className="w-full" />
             <p className="text-sm leading-relaxed text-[#5C564E]">
               Illustrative only. Not a promise, and not a client result. Your close rate will differ. On the demo we
               will use a real week from your phone.
@@ -360,7 +360,7 @@ export function LeakCalculator({ config }: { config: CalculatorConfig }) {
 
       <div className="mt-4 space-y-4 lg:hidden">
         {card}
-        <BookDemo className="w-full" />
+        <RequestMockup trade={trade} className="w-full" />
         <p className="text-sm leading-relaxed text-[#5C564E]">
           Illustrative only. Not a promise, and not a client result. Your close rate will differ. On the demo we will
           use a real week from your phone.

@@ -58,6 +58,23 @@ test('body copy does not keep the old demo or go-live answers', () => {
   }
 })
 
+test('the primary CTA is the free website mockup and the phone number stays', () => {
+  const links = readFileSync(new URL('../src/components/trade/links.tsx', import.meta.url), 'utf8')
+  const lead = readFileSync(new URL('../src/lib/mockup-lead.mjs', import.meta.url), 'utf8')
+  const booking = readFileSync(new URL('../src/content/booking.ts', import.meta.url), 'utf8')
+  assert.match(lead, /Request Your Free Website Mockup/)
+  assert.match(links, /MOCKUP_CTA_LABEL/)
+  assert.match(links, /tel:\+19133498507/)
+  assert.equal(links.includes('Book a 15-minute demo'), false)
+  assert.equal(links.includes('BOOKING_URL'), false)
+  assert.match(booking, /https:\/\/calendar\.app\.google\/p9muXBgfH2vFVhUd7/)
+  for (const file of files(SRC.pathname)) {
+    const text = readFileSync(file, 'utf8')
+    assert.equal(text.includes('Book a Demo'), false, `${file} still says Book a Demo`)
+    assert.equal(text.includes('Book a 15-minute demo'), false, `${file} still uses the old button label`)
+  }
+})
+
 test('llms.txt copy has no dollar amounts', () => {
   const llms = readFileSync(new URL('../src/content/llms.ts', import.meta.url), 'utf8')
   assert.equal(/\$\d/.test(llms), false)

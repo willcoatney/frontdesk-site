@@ -7,7 +7,7 @@
 
 export const DEMO_MINUTES = 15
 
-/** Button label and body copy. */
+/** Body copy. The primary button is the free website mockup. */
 export const DEMO_LABEL = '15-minute demo'
 
 /** Use in sentences: "Plan on about two weeks". */

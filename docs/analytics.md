@@ -26,15 +26,18 @@ Event names are fixed so `click_call` and `click_book_demo` can be marked as key
 | --- | --- | --- |
 | `page_view` | First load and each App Router pathname change | `page_path`, `page_location`, `page_title` |
 | `click_call` | Click on a `tel:` link | `page_path`, `link_url`, `link_location` |
+| `click_request_mockup` | Click on a same-site link to `/free-mockup` | `page_path`, `link_url`, `link_location` |
 | `click_book_demo` | Click on a link to `BOOKING_URL` | `page_path`, `link_url`, `link_location` |
 | `click_outbound` | Click on an http(s) link to another site, except `BOOKING_URL` | `page_path`, `link_url`, `link_location` |
 | `chat_widget_open` | First click in `#elevenlabs-widget` or on an `elevenlabs-convai` element, per page | `page_path` |
-| `form_submit` | A form `submit` on a public page | `page_path`, `form_id`, `form_action` |
+| `form_submit` | A saved free-mockup request, or any other public form `submit` | See below |
 | `scroll_depth` | Scroll reaches 25, 50, 75, and 90 percent, once each per page | `page_path`, `percent_scrolled` |
 
 `link_location` is the nearest ancestor id (`top-cta`, `final-cta`, `sticky-cta`, …), otherwise `header`, `footer`, or `nav`, otherwise `page`.
 
-`form_id` is the form `id` or `name`. Field values are not sent. The public pages do not have forms today; the listener is there for a form added later. Admin forms are not tracked.
+`click_request_mockup` is the primary CTA. `link_url` is the `/free-mockup` URL, including `?trade=` when the link came from a trade page. `click_book_demo` still fires for `BOOKING_URL`, so a calendar link elsewhere keeps its event. Hash-only links are not click events.
+
+The free-mockup form sets `data-ga-submit="success"`, so the submit listener does not fire on the attempt. After lead-ingest returns `{ "ok": true }`, the page calls `trackEvent('form_submit', …)` with `form_name` `free_website_mockup`, `form_id` `free-mockup`, `page_path` (path plus query), and `trade` when one was selected. Name, business, phone, email, and website are not sent. Any other public form still emits `form_submit` on `submit` with `page_path`, `form_id`, and `form_action`. Admin forms are not tracked.
 
 `mailto:` and `sms:` links are not outbound events.
 
@@ -42,13 +45,13 @@ A page that fits in the viewport does not emit `scroll_depth`. Marks are based o
 
 ## Chat widget
 
-The listener is generic. It does not know how the widget is implemented. A click whose composed path includes `#elevenlabs-widget` or an `elevenlabs-convai` element sends `chat_widget_open` once per page. That element is the ConvAI embed in `src/components/elevenlabs-widget-slot.tsx`, mounted from the root layout on public pages.
+The listener is generic. It does not know how the widget is implemented. A click whose composed path includes `#elevenlabs-widget` or an `elevenlabs-convai` element sends `chat_widget_open` once per page. That element is the ConvAI embed in `src/components/elevenlabs-widget-slot.tsx`, mounted from the root layout on public pages except `/free-mockup`, where it is omitted so it does not cover the form.
 
 Clicks inside a cross-origin iframe do not reach the page. If the embed only opens from inside an iframe, call `trackEvent('chat_widget_open', { page_path: location.pathname })` from the embed code. `trackEvent` does nothing on `/admin`.
 
 ## Mark key events
 
-1. Deploy, then click a call link and a demo link on the live site. The default property is `G-32PPW2Y56D` unless a build override replaced it.
+1. Deploy, then click a call link and "Request Your Free Website Mockup" on the live site. The default property is `G-32PPW2Y56D` unless a build override replaced it.
 2. In GA4, open **Admin → Data display → Events** (or **Reports → Realtime** while testing).
-3. When `click_call` and `click_book_demo` appear, mark each as a **key event**. GA4 still labels these as conversions in some reports.
+3. When `click_call` and `click_request_mockup` appear, mark each as a **key event**. Mark `form_submit` as well if you want the saved mockup request. `click_book_demo` still applies when a calendar link is clicked. GA4 still labels these as conversions in some reports.
 4. Custom parameters (`link_location`, `percent_scrolled`, and the rest) show in reports after they are registered as custom dimensions if you need them broken out. The event counts do not wait on that.

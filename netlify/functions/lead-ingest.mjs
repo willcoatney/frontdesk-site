@@ -1,4 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
+import { gatePublicMockup } from '../../src/lib/mockup-lead.mjs'
 import { readEnv } from './_shared/env.mjs'
 import { applyLead, openBlobStore, updateProspects } from './_shared/prospects.mjs'
 
@@ -39,11 +40,22 @@ export async function handleRequest(request, { env, store, now = new Date() } = 
   if (request.method.toUpperCase() !== 'POST') return json(405, { error: 'Method not allowed' })
   const expected = env?.FRONTDESK_LEAD_INGEST_TOKEN || ''
   if (!expected) return json(503, { error: 'Lead ingest is not configured' })
-  if (!tokensMatch(expected, bearerToken(request.headers.get('authorization')))) return json(401, { error: 'Unauthorized' })
 
   const body = await readJson(request)
   if (body.error) return json(400, { error: body.error })
-  const saved = await updateProspects(store, (list) => applyLead(list, body.value, now))
+
+  const token = bearerToken(request.headers.get('authorization'))
+  let lead = body.value
+  if (token) {
+    if (!tokensMatch(expected, token)) return json(401, { error: 'Unauthorized' })
+  } else {
+    const gate = gatePublicMockup(body.value)
+    if (gate.honeypot) return json(200, { ok: true, action: 'unchanged' })
+    if (!gate.lead) return json(gate.status || 401, { error: gate.error || 'Unauthorized' })
+    lead = gate.lead
+  }
+
+  const saved = await updateProspects(store, (list) => applyLead(list, lead, now))
   if (saved.error === 'Could not save prospects. Try again.') return json(503, { error: saved.error })
   if (saved.error) return json(400, { error: saved.error })
   return json(200, { ok: true, action: saved.action, id: saved.id })

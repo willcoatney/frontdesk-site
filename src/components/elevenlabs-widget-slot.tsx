@@ -3,7 +3,7 @@
 import Script from 'next/script'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
-import { isAdminPath } from '@/lib/analytics-events.mjs'
+import { hidesChatWidget } from '@/lib/analytics-events.mjs'
 
 const AGENT_ID = 'agent_9401m50cjw2kfh2b4bskwbjds260'
 const FIRST_MESSAGE =
@@ -18,14 +18,14 @@ const STICKY_GAP_PX = 12
 /**
  * Site-wide ElevenLabs chat and voice widget.
  *
- * The root layout mounts this once. `/admin` does not render it.
+ * The root layout mounts this once. `/admin` and `/free-mockup` do not render it.
  * Analytics sends `chat_widget_open` on the first click inside
  * `#elevenlabs-widget` or on `elevenlabs-convai` (including its shadow tree).
  * See docs/analytics.md.
  */
 export function ElevenLabsWidgetSlot() {
   const pathname = usePathname()
-  const hidden = Boolean(pathname && isAdminPath(pathname))
+  const hidden = Boolean(pathname && hidesChatWidget(pathname))
 
   useEffect(() => {
     if (hidden) return

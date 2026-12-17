@@ -8,7 +8,7 @@ import { SiteFooter } from './footer'
 import { ProductDemos } from './demos'
 import { FaqList } from './faq'
 import { LeadFlow } from './lead-flow'
-import { BookDemo, CallWill } from './links'
+import { CallWill, RequestMockup } from './links'
 import { PlanCards } from './plan-cards'
 import { TradeSchema } from './schema'
 import { StickyCta } from './sticky'
@@ -84,7 +84,7 @@ function StepExtraView({ extra }: { extra: StepExtra }) {
 export function TradePage({ trade }: { trade: TradeConfig }) {
   const steps = timeline(trade.keepDoing)
   return (
-    <div className={`${styles.page} min-h-screen pb-24 md:pb-0`}>
+    <div className={`${styles.page} min-h-screen pb-44 md:pb-0`}>
       <TradeSchema trade={trade} />
       <a
         href="#content"
@@ -94,7 +94,7 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-[#DDD5C8] bg-[#F3EFE7]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6">
           <a href="#top" className="flex min-w-0 items-center gap-2.5">
             <span className={`${styles.display} grid size-8 shrink-0 place-items-center rounded-lg bg-[#1B4332] text-sm text-[#F6F3EC]`} aria-hidden>
               Fd
@@ -114,7 +114,7 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
             <a href="#offer" className="hover:text-[#1B4332]">Pricing</a>
             <a href="#faq" className="hover:text-[#1B4332]">FAQ</a>
           </nav>
-          <BookDemo header className="shrink-0" />
+          <RequestMockup header trade={trade.slug} />
         </div>
       </header>
 
@@ -126,8 +126,8 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
               {trade.hero.title}
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#3C3832] sm:text-lg">{trade.hero.lede}</p>
-            <div id="top-cta" className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <BookDemo className="w-full sm:w-auto" />
+            <div id="top-cta" className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <RequestMockup trade={trade.slug} className="w-full sm:w-auto" />
               <CallWill className="w-full sm:w-auto" />
             </div>
             <p className="mt-4 text-sm text-[#5C564E]">{DEMO_REASSURANCE}</p>
@@ -189,7 +189,7 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
             <h3 className={`${styles.display} text-2xl text-[#1C1915] sm:text-3xl`}>Put your own week in.</h3>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-[#3C3832]">{trade.calculatorIntro}</p>
             <div className="mt-6">
-              <LeakCalculator config={trade.calculator} />
+              <LeakCalculator config={trade.calculator} trade={trade.slug} />
             </div>
           </div>
         </div>
@@ -293,7 +293,7 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
               The same three plans on every FrontDesk page. The {DEMO_LABEL} confirms which one fits. If the company sits
               outside them, the price is a custom quote after the demo.
             </p>
-            <PlanCards />
+            <PlanCards trade={trade.slug} />
           </div>
         </div>
       </section>
@@ -349,8 +349,8 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
             {TRADE_CLOSING_TITLE}
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#D7E6DC] sm:text-lg">{TRADE_CLOSING_BODY}</p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <BookDemo tone="inverse" className="w-full sm:w-auto" />
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <RequestMockup tone="inverse" trade={trade.slug} className="w-full sm:w-auto" />
             <CallWill tone="inverse" className="w-full sm:w-auto" />
           </div>
           <p className="mt-5 text-sm text-[#D7E6DC]">
@@ -361,7 +361,7 @@ export function TradePage({ trade }: { trade: TradeConfig }) {
 
       <SiteFooter currentSlug={trade.slug} />
 
-      <StickyCta />
+      <StickyCta trade={trade.slug} />
     </div>
   )
 }

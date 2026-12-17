@@ -2,12 +2,14 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   classifyAnchor,
+  hidesChatWidget,
   hitsChatWidget,
   isAdminPath,
   linkLocation,
   measurementId,
   pendingScrollMarks,
   resolveMeasurementId,
+  shouldTrackSubmit,
   GA_MEASUREMENT_ID,
 } from '../src/lib/analytics-events.mjs'
 
@@ -61,6 +63,16 @@ test('clicks classify as call, demo, outbound, or nothing', () => {
     'click_outbound',
   )
   assert.equal(classifyAnchor({ href: '/pricing', pageUrl, bookingUrl }), null)
+  assert.equal(classifyAnchor({ href: '/free-mockup', pageUrl, bookingUrl }).event, 'click_request_mockup')
+  assert.equal(
+    classifyAnchor({ href: '/free-mockup?trade=hvac', pageUrl, bookingUrl }).link_url,
+    'https://frontdeskkc.com/free-mockup?trade=hvac',
+  )
+  assert.equal(
+    classifyAnchor({ href: 'https://frontdeskkc.com/free-mockup/#form', pageUrl, bookingUrl }).link_url,
+    'https://frontdeskkc.com/free-mockup/',
+  )
+  assert.equal(classifyAnchor({ href: '#mockup-form', pageUrl, bookingUrl }), null)
   assert.equal(classifyAnchor({ href: 'mailto:owner@example.com', pageUrl, bookingUrl }), null)
   assert.equal(classifyAnchor({ href: 'sms:+19133498507', pageUrl, bookingUrl }), null)
   assert.equal(classifyAnchor({ href: '#faq', pageUrl, bookingUrl }), null)
@@ -76,6 +88,21 @@ test('link location prefers the nearest id, then a landmark', () => {
   const heroLink = { tagName: 'A', id: '', parentElement: section }
   assert.equal(linkLocation(heroLink), 'top-cta')
   assert.equal(linkLocation({ tagName: 'A', id: '', parentElement: null }), 'page')
+})
+
+test('the chat widget stays off admin and the mockup form', () => {
+  assert.equal(hidesChatWidget('/admin'), true)
+  assert.equal(hidesChatWidget('/free-mockup'), true)
+  assert.equal(hidesChatWidget('/free-mockup/'), true)
+  assert.equal(hidesChatWidget('/free-mockup?trade=plumbers'), true)
+  assert.equal(hidesChatWidget('/pricing'), false)
+  assert.equal(hidesChatWidget('/'), false)
+})
+
+test('the mockup form waits to record form_submit until the lead is saved', () => {
+  assert.equal(shouldTrackSubmit({ getAttribute: (name) => (name === 'data-ga-submit' ? 'success' : null) }), false)
+  assert.equal(shouldTrackSubmit({ getAttribute: () => null }), true)
+  assert.equal(shouldTrackSubmit(null), true)
 })
 
 test('chat clicks are the widget mount or the convai element', () => {
