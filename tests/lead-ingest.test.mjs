@@ -8,6 +8,7 @@ import {
   listProspects,
   memoryStore,
   updateProspectRecord,
+  updateProspects,
 } from '../netlify/functions/_shared/prospects.mjs'
 
 const env = { FRONTDESK_LEAD_INGEST_TOKEN: 'lead-ingest-token' }
@@ -275,4 +276,76 @@ test('an explicit stage is kept, and other sources do not auto-advance', () => {
   assert.equal(call.prospects[0].source, 'inbound call')
   assert.equal(call.prospects[0].stage, 'new')
   assert.equal(call.prospects[0].businessName, 'Sam')
+})
+
+const mockup = {
+  name: 'Pat Example',
+  business: 'Summit Plumbing',
+  email: 'owner@summit.example',
+  phone: '913-555-0101',
+  website: 'https://summit.example/',
+  trade: 'Plumbers',
+  source: 'form',
+  notes: 'Requested a free website mockup.',
+}
+
+test('a public mockup request is saved as a new form lead without a bearer token', async () => {
+  const store = memoryStore()
+  const created = await handleRequest(post(mockup, { token: null }), { env, store, now })
+  assert.equal(created.status, 200)
+  const body = await created.json()
+  assert.equal(body.ok, true)
+  assert.equal(body.action, 'created')
+
+  const [prospect] = await listProspects(store)
+  assert.equal(prospect.businessName, 'Summit Plumbing')
+  assert.equal(prospect.email, 'owner@summit.example')
+  assert.equal(prospect.phone, '913-555-0101')
+  assert.equal(prospect.website, 'https://summit.example/')
+  assert.equal(prospect.trade, 'Plumbers')
+  assert.equal(prospect.source, 'form')
+  assert.equal(prospect.stage, 'new')
+  assert.match(prospect.notes, /Name: Pat Example/)
+  assert.match(prospect.notes, /Form\nRequested a free website mockup/)
+
+  const replay = await handleRequest(post(mockup, { token: null }), { env, store, now: new Date('2026-10-16T12:00:00Z') })
+  assert.equal((await replay.json()).action, 'unchanged')
+
+  const wrongToken = await handleRequest(post(mockup, { token: 'nope' }), { env, store })
+  assert.equal(wrongToken.status, 401)
+
+  const staged = await handleRequest(post({ ...mockup, stage: 'won' }, { token: null }), { env, store })
+  assert.equal(staged.status, 401)
+  assert.equal((await listProspects(store)).length, 1)
+
+  const trap = await handleRequest(post({ ...mockup, email: 'other@summit.example', fd_hp: 'bot' }, { token: null }), {
+    env,
+    store,
+  })
+  assert.equal(trap.status, 200)
+  assert.equal((await trap.json()).action, 'unchanged')
+  assert.equal((await listProspects(store)).length, 1)
+})
+
+test('a public mockup does not move an existing booked prospect backward', async () => {
+  const seeded = createProspectRecord(
+    [],
+    { businessName: 'Kept Co', email: 'kept@summit.example', stage: 'demo booked', source: 'booking' },
+    now,
+  )
+  const store = memoryStore()
+  const saved = await updateProspects(store, () => ({ prospects: seeded.prospects, action: 'created', id: seeded.prospect.id }))
+  assert.equal(saved.error, undefined)
+  const filled = await handleRequest(
+    post({ ...mockup, business: 'Kept Co', email: 'kept@summit.example', notes: 'please overwrite' }, { token: null }),
+    { env, store, now: new Date('2026-10-16T12:00:00Z') },
+  )
+  assert.equal(filled.status, 200)
+  assert.equal((await filled.json()).action, 'updated')
+  const [prospect] = await listProspects(store)
+  assert.equal(prospect.stage, 'demo booked')
+  assert.equal(prospect.source, 'booking')
+  assert.equal(prospect.trade, 'Plumbers')
+  assert.match(prospect.notes, /Requested a free website mockup/)
+  assert.equal(prospect.notes.includes('please overwrite'), false)
 })

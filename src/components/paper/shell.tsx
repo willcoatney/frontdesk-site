@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { CLOSING_TITLE, DEMO_LABEL } from '@/content/offer-timing'
 import { siteNav } from '@/content/site-nav'
 import { SiteFooter } from '@/components/trade/footer'
-import { BookDemo, CallWill } from '@/components/trade/links'
+import { CallWill, RequestMockup } from '@/components/trade/links'
 import { StickyCta } from '@/components/trade/sticky'
 import styles from '@/components/trade/trade.module.css'
 
@@ -58,7 +58,7 @@ export function PaperPage({
   children: ReactNode
 }) {
   return (
-    <div className={`${styles.page} min-h-screen pb-24 md:pb-0`}>
+    <div className={`${styles.page} min-h-screen pb-44 md:pb-0`}>
       {schema}
       <a
         href="#content"
@@ -68,7 +68,7 @@ export function PaperPage({
       </a>
 
       <header className="sticky top-0 z-40 border-b border-[#DDD5C8] bg-[#F3EFE7]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6">
           <Link href="/" className="flex min-w-0 items-center gap-2.5">
             <span className={`${styles.display} grid size-8 shrink-0 place-items-center rounded-lg bg-[#1B4332] text-sm text-[#F6F3EC]`} aria-hidden>
               Fd
@@ -92,7 +92,7 @@ export function PaperPage({
               ),
             )}
           </nav>
-          <BookDemo header className="shrink-0" />
+          <RequestMockup header />
         </div>
       </header>
 
@@ -103,8 +103,8 @@ export function PaperPage({
             {title}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#3C3832] sm:text-lg">{lede}</p>
-          <div id="top-cta" className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <BookDemo className="w-full sm:w-auto" />
+          <div id="top-cta" className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <RequestMockup className="w-full sm:w-auto" />
             <CallWill className="w-full sm:w-auto" />
           </div>
           <p className="mt-4 text-sm text-[#5C564E]">
@@ -124,8 +124,8 @@ export function PaperPage({
             The {DEMO_LABEL} is where we match a plan to the calls you actually get, on a call or in person in the metro.
             No slide deck, and no invented close rate.
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <BookDemo tone="inverse" className="w-full sm:w-auto" />
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <RequestMockup tone="inverse" className="w-full sm:w-auto" />
             <CallWill tone="inverse" className="w-full sm:w-auto" />
           </div>
           <p className="mt-5 text-sm text-[#D7E6DC]">

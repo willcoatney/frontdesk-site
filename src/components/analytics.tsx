@@ -12,6 +12,7 @@ import {
   pendingScrollMarks,
   resolveMeasurementId,
   SCROLL_MARKS,
+  shouldTrackSubmit,
 } from '@/lib/analytics-events.mjs'
 
 const GA_MEASUREMENT_ID = resolveMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID)
@@ -127,6 +128,7 @@ function AnalyticsListeners({ id, pathname }: { id: string; pathname: string }) 
     const onSubmit = (event: Event) => {
       const form = event.target
       if (!(form instanceof HTMLFormElement)) return
+      if (!shouldTrackSubmit(form)) return
       window.gtag?.('event', 'form_submit', {
         page_path: pagePath(),
         form_id: form.id || form.getAttribute('name') || '',

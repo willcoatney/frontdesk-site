@@ -16,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
     },
+    {
+      url: `${SITE}/free-mockup`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
     ...siteNav.map((page) => ({
       url: `${SITE}${page.href}`,
       lastModified,

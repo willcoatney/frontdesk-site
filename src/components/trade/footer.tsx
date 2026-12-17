@@ -1,14 +1,16 @@
 import Link from 'next/link'
 import { siteNav } from '@/content/site-nav'
 import { tradeNav } from '@/content/trades/nav'
-import { BookDemo, CallWill } from './links'
+import { CallWill, RequestMockup } from './links'
 
 export function SiteFooter({
   currentSlug,
   currentHref,
+  ctaHref,
 }: {
   currentSlug?: string
   currentHref?: string
+  ctaHref?: string
 }) {
   return (
     <footer className="border-t border-[#E7E0D4] px-4 py-8 sm:px-6">
@@ -39,8 +41,8 @@ export function SiteFooter({
             ),
           )}
         </nav>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <BookDemo className="w-full sm:w-auto" />
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <RequestMockup trade={currentSlug} href={ctaHref} className="w-full sm:w-auto" />
           <CallWill className="w-full sm:w-auto" />
         </div>
         <div className="mt-4 flex flex-col gap-3 text-sm text-[#5C564E] sm:flex-row sm:items-center sm:justify-between">

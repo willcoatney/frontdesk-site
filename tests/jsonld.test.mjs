@@ -168,6 +168,40 @@ test('HVAC and roofing H1s are unique and trade-specific', () => {
   assert.match(roofingHtml, /The phone gets answered while you are on the roof/)
 })
 
+test('the free mockup page is in the sitemap with its own title and WebPage schema', () => {
+  const files = htmlFiles(OUT)
+  const file = pagePath(files, 'free-mockup')
+  const html = readFileSync(file, 'utf8')
+  assert.equal(h1Text(html, file), 'Request your free website mockup.')
+  assert.match(html, /Request Your Free Website Mockup \| FrontDesk KC/)
+  assert.match(html, /<link rel="canonical" href="[^"]*\/free-mockup"/)
+  const pages = jsonLdBlocks(html, file).flatMap((block) => nodesOfType(block, 'WebPage'))
+  assert.equal(pages.length, 1)
+  assert.equal(pages[0].name, 'Request Your Free Website Mockup')
+  assert.equal(pages[0].url, 'https://frontdeskkc.com/free-mockup')
+  assertNoPriceFields(pages[0], 'free-mockup WebPage')
+  assert.match(html, /Request Your Free Website Mockup/)
+  assert.match(html, /tel:\+19133498507/)
+
+  const sitemap = readFileSync(join(OUT, 'sitemap.xml'), 'utf8')
+  assert.match(sitemap, /https:\/\/frontdeskkc.com\/free-mockup/)
+})
+
+test('exported pages use the mockup CTA and keep the phone number', () => {
+  const files = htmlFiles(OUT)
+  for (const slug of ['', 'pricing', 'websites', 'hvac', 'plumbers']) {
+    const file = pagePath(files, slug)
+    const html = readFileSync(file, 'utf8')
+    assert.match(html, /Request Your Free Website Mockup/, rel(file))
+    assert.equal(html.includes('Book a 15-minute demo'), false, rel(file))
+    assert.match(html, /tel:\+19133498507/, rel(file))
+  }
+  const hvac = readFileSync(pagePath(files, 'hvac'), 'utf8')
+  assert.match(hvac, /href="\/free-mockup\?trade=hvac"/)
+  const home = readFileSync(pagePath(files, ''), 'utf8')
+  assert.match(home, /href="\/free-mockup"/)
+})
+
 test('keyword pages keep FAQ schema and add Service plus LocalBusiness', () => {
   const files = htmlFiles(OUT)
 

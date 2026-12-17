@@ -283,3 +283,28 @@ export function ServiceAndBusinessSchema({
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
 }
+
+export function MockupPageSchema({ description }: { description: string }) {
+  const url = `${SITE}/free-mockup`
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    name: 'Request Your Free Website Mockup',
+    description,
+    url,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'FrontDesk KC',
+      url: SITE,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'FrontDesk KC',
+      url: SITE,
+      telephone: PHONE_E164,
+    },
+  }
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
+}

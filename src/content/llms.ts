@@ -49,6 +49,11 @@ export function llmsTxt(): string {
       'Home',
       'Your website becomes a lead generator that actually produces leads. Google profile, website, and an AI receptionist for Kansas City service businesses. Built in Olathe by Will Coatney.',
     ),
+    pageLine(
+      '/free-mockup',
+      'Free website mockup',
+      'Request a free website mockup. Name, business, phone, and email. Current website and trade are optional. No ranking promise.',
+    ),
     ...siteNav.map((page) => pageLine(page.href, page.label, siteLines[page.href])),
     ...tradeNav.map((trade) => pageLine(`/${trade.slug}`, trade.label, tradeLines[trade.slug])),
   ]
